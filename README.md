@@ -32,11 +32,12 @@ A push to `main` runs the checks and then deploys.
   `next-themes`. Cloudflare serves the files; there is no server code.
 - **No accounts or database.** Everything is in the browser's `localStorage`
   (`src/lib/store.ts`). It is health data, and nothing needs it elsewhere.
+  The settings can save a copy to a file and open one (`src/lib/backup.ts`).
 - **Installing and offline use:** `src/sw.js` keeps a copy of the app in the
   visitor's language. `scripts/offline.mjs` lists the built files and their
   hashes in it, so a copy is always one whole version. Pages come from the
   network when there is one. On an iPhone the installed app has its own storage
-  and starts without what was done in Safari.
+  and starts without what was done in Safari, which such a copy can bring along.
 - **Languages** are one file each in `src/content`. To add one: write the file,
   then add it to `src/content/index.ts` and `src/lib/i18n.ts`. The tests check
   that nothing is missing. Right-to-left scripts are not supported: the

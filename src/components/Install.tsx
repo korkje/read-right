@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button, Dialog, Flex, Heading, Text } from "@radix-ui/themes";
 import { Download, X } from "lucide-react";
 import { askToInstall, isIos, useInstalled } from "@/lib/install";
-import { totalPractice, update, useData } from "@/lib/store";
+import { hasUsed, update, useData } from "@/lib/store";
 import { useApp } from "./AppProvider";
 
 /**
@@ -50,7 +50,6 @@ function InstallButton() {
   const data = useData();
   const [explaining, setExplaining] = useState(false);
   const ios = isIos();
-  const used = data.checks.length > 0 || data.texts.length > 0 || totalPractice(data) > 0;
   return (
     <>
       <Button size="4" variant="soft" onClick={() => setExplaining(!askToInstall())}>
@@ -61,7 +60,7 @@ function InstallButton() {
         <Dialog.Content maxWidth="32rem">
           <Dialog.Title size="7">{t.install.title}</Dialog.Title>
           <Dialog.Description size="5">{ios ? t.install.ios : t.install.menu}</Dialog.Description>
-          {ios && used && (
+          {ios && hasUsed(data) && (
             <Text as="p" size="5" mt="3">
               {t.install.iosData}
             </Text>

@@ -169,6 +169,11 @@ export function totalPractice(data: Data): number {
   return Object.values(data.days).reduce((sum, ms) => sum + ms, 0);
 }
 
+/** Whether there is anything here that someone would miss. */
+export function hasUsed(data: Data): boolean {
+  return data.checks.length > 0 || data.texts.length > 0 || totalPractice(data) > 0;
+}
+
 /** The tests taken in one language. Results are only comparable within it. */
 export function checksIn(data: Data, locale: Locale): Check[] {
   return data.checks.filter((check) => check.locale === locale);

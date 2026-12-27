@@ -95,6 +95,13 @@ export type Dictionary = {
     system: string;
     light: string;
     dark: string;
+    data: string;
+    backup: string;
+    restore: string;
+    restoreExplain: string;
+    restoreConfirm: string;
+    restored: string;
+    restoreInvalid: string;
     delete: string;
     deleteExplain: string;
     deleteConfirm: string;

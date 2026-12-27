@@ -1,11 +1,11 @@
-import { AlertDialog, Button, Flex, Heading, Text } from "@radix-ui/themes";
-import { Monitor, Moon, Sun, Trash2 } from "lucide-react";
+import { Button, Flex, Heading } from "@radix-ui/themes";
+import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { clearAll } from "@/lib/store";
 import { useApp } from "./AppProvider";
 import { InstallSection } from "./Install";
 import { LanguageSelect } from "./LanguageSelect";
 import { Screen } from "./Screen";
+import { YourData } from "./YourData";
 
 const APPEARANCES = [
   ["system", Monitor],
@@ -46,33 +46,7 @@ export function SettingsScreen() {
             </div>
           </Flex>
           <InstallSection />
-          <div className="row section">
-            <AlertDialog.Root>
-              <AlertDialog.Trigger>
-                <Button size="4" variant="outline" color="red">
-                  <Trash2 />
-                  {t.settings.delete}
-                </Button>
-              </AlertDialog.Trigger>
-              <AlertDialog.Content maxWidth="32rem">
-                <AlertDialog.Title size="7">{t.settings.delete}</AlertDialog.Title>
-                <AlertDialog.Description size="5">{t.settings.deleteExplain}</AlertDialog.Description>
-                <Flex gap="3" mt="5" wrap="wrap">
-                  <AlertDialog.Cancel>
-                    <Button size="4" variant="soft">
-                      {t.settings.cancel}
-                    </Button>
-                  </AlertDialog.Cancel>
-                  <AlertDialog.Action>
-                    <Button size="4" color="red" onClick={clearAll}>
-                      {t.settings.deleteConfirm}
-                    </Button>
-                  </AlertDialog.Action>
-                </Flex>
-              </AlertDialog.Content>
-            </AlertDialog.Root>
-          </div>
-          <Text size="4">{t.about.privacy}</Text>
+          <YourData />
         </>
       )}
     </Screen>
