@@ -115,7 +115,7 @@ const nl: Dictionary = {
     privacyTitle: "Privacy",
     privacy: "Teksten, oefentijd en resultaten worden alleen op dit apparaat bewaard. Als u op Wikipedia zoekt, wordt de zoekopdracht naar Wikipedia gestuurd.",
     creditTitle: "Met dank aan",
-    credit: "De methode is gebaseerd op gepubliceerd onderzoek van het team achter Read-Right aan University College London (UCL). Dit is een onafhankelijk project dat niet door UCL is gemaakt of goedgekeurd.",
+    credit: "De methode is gebaseerd op gepubliceerd onderzoek van het team achter het oorspronkelijke Read-Right aan University College London (UCL). Dit is een onafhankelijk project dat niet door UCL is gemaakt of goedgekeurd.",
   },
   starter: {
     title: "De sleutel van het huisje",

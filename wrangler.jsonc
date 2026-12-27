@@ -1,5 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // The app's first name; renaming it would create a second Worker.
   "name": "next-word",
   "compatibility_date": "2026-08-01",
   // Static files only, no Worker script.

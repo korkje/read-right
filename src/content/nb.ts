@@ -115,7 +115,7 @@ const nb: Dictionary = {
     privacyTitle: "Personvern",
     privacy: "Tekster, treningstid og resultater lagres bare på denne enheten. Hvis du søker på Wikipedia, sendes søket til Wikipedia.",
     creditTitle: "Takk til",
-    credit: "Metoden bygger på publisert forskning fra gruppen bak Read-Right ved University College London (UCL). Dette er et uavhengig prosjekt som ikke er laget eller godkjent av UCL.",
+    credit: "Metoden bygger på publisert forskning fra gruppen bak det opprinnelige Read-Right ved University College London (UCL). Dette er et uavhengig prosjekt som ikke er laget eller godkjent av UCL.",
   },
   starter: {
     title: "Nøkkelen til hytta",

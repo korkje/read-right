@@ -16,7 +16,7 @@ export function HomeScreen() {
           return (
             <>
               <Heading as="h1" size="8">
-                Next Word
+                Read-Right
               </Heading>
               <Text size="6">{t.common.tagline}</Text>
               <Heading as="h2" size="7">
@@ -35,7 +35,7 @@ export function HomeScreen() {
         return (
           <>
             <Heading as="h1" size="8">
-              Next Word
+              Read-Right
             </Heading>
             <Flex direction="column" gap="3" className="block">
               <Text size="6">{fill(t.home.today, { n: minutes })}</Text>

@@ -1,18 +1,23 @@
-# Next Word
+# Read-Right
 
 Reading practice for people who are missing part of their field of vision
 (hemianopic alexia). A line of text moves from right to left, and a separate
 check measures reading speed on ordinary, still text.
 
-"Next Word" is a working title; the folder is called `read-right` after the UCL
-program that inspired it.
+Live at [read-right.ola.dev](https://read-right.ola.dev). This is an independent
+project, named after the program from University College London (UCL) that
+inspired it. It shares no code or texts with it, and UCL has not made or
+approved it.
 
 ## Commands
 
 - `npm run dev`: development server
 - `npm test`, `npm run typecheck`, `npm run lint`
 - `npm run preview`: build, then serve it the way Cloudflare will
-- `npm run deploy`: build and deploy to Cloudflare
+- `npm run deploy`: build and deploy to Cloudflare by hand
+
+A push to `main` runs the checks and then deploys, once the repository has the
+secret `CLOUDFLARE_API_TOKEN` and the variable `DEPLOY_ENABLED` set to `true`.
 
 ## How it is built
 
@@ -45,6 +50,9 @@ syndrome-specific](https://discovery.ucl.ac.uk/id/eprint/1514493/):
 Left out: the visual field test, which needs clinical validation. Unlike the
 study, the first check is three texts, not six.
 
-This is an independent project, not made or approved by UCL. It is not a medical
-device. Offering it to the public as a treatment could make it one under the EU
+It is not a medical device. Offering it to the public as a treatment could make it one under the EU
 MDR, so look into that first.
+
+## Licence
+
+[MIT](LICENSE)

@@ -115,7 +115,7 @@ const sv: Dictionary = {
     privacyTitle: "Integritet",
     privacy: "Texter, träningstid och resultat sparas bara på den här enheten. Om du söker på Wikipedia skickas sökningen till Wikipedia.",
     creditTitle: "Tack till",
-    credit: "Metoden bygger på publicerad forskning från gruppen bakom Read-Right vid University College London (UCL). Detta är ett oberoende projekt som inte är gjort eller godkänt av UCL.",
+    credit: "Metoden bygger på publicerad forskning från gruppen bakom det ursprungliga Read-Right vid University College London (UCL). Detta är ett oberoende projekt som inte är gjort eller godkänt av UCL.",
   },
   starter: {
     title: "Nyckeln till stugan",

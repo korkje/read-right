@@ -115,7 +115,7 @@ const de: Dictionary = {
     privacyTitle: "Datenschutz",
     privacy: "Texte, Trainingszeit und Ergebnisse werden nur auf diesem Gerät gespeichert. Wenn Sie auf Wikipedia suchen, wird die Suche an Wikipedia gesendet.",
     creditTitle: "Dank an",
-    credit: "Die Methode beruht auf veröffentlichter Forschung des Teams hinter Read-Right am University College London (UCL). Dies ist ein unabhängiges Projekt, das nicht vom UCL stammt oder geprüft wurde.",
+    credit: "Die Methode beruht auf veröffentlichter Forschung des Teams hinter dem ursprünglichen Read-Right am University College London (UCL). Dies ist ein unabhängiges Projekt, das nicht vom UCL stammt oder geprüft wurde.",
   },
   starter: {
     title: "Der Schlüssel zur Hütte",

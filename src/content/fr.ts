@@ -115,7 +115,7 @@ const fr: Dictionary = {
     privacyTitle: "Vie privée",
     privacy: "Vos textes, votre temps d'entraînement et vos résultats restent sur cet appareil. Si vous cherchez sur Wikipédia, la recherche est envoyée à Wikipédia.",
     creditTitle: "Remerciements",
-    credit: "La méthode s'appuie sur les recherches publiées par l'équipe de Read-Right à University College London (UCL). Ce projet est indépendant : il n'est ni réalisé ni approuvé par UCL.",
+    credit: "La méthode s'appuie sur les recherches publiées par l'équipe du Read-Right original à University College London (UCL). Ce projet est indépendant : il n'est ni réalisé ni approuvé par UCL.",
   },
   starter: {
     title: "La clé du chalet",

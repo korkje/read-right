@@ -115,7 +115,7 @@ const es: Dictionary = {
     privacyTitle: "Privacidad",
     privacy: "Sus textos, el tiempo de práctica y los resultados se guardan solo en este dispositivo. Si busca en Wikipedia, la búsqueda se envía a Wikipedia.",
     creditTitle: "Agradecimientos",
-    credit: "El método se basa en investigaciones publicadas por el equipo de Read-Right en University College London (UCL). Este es un proyecto independiente, no realizado ni aprobado por UCL.",
+    credit: "El método se basa en investigaciones publicadas por el equipo del Read-Right original en University College London (UCL). Este es un proyecto independiente, no realizado ni aprobado por UCL.",
   },
   starter: {
     title: "La llave de la cabaña",

@@ -115,7 +115,7 @@ const en: Dictionary = {
     privacyTitle: "Privacy",
     privacy: "Your texts, practice time and results are stored only on this device. If you search Wikipedia, the search is sent to Wikipedia.",
     creditTitle: "Credit",
-    credit: "The method is based on published research by the team behind Read-Right at University College London (UCL). This is an independent project, not made or approved by UCL.",
+    credit: "The method is based on published research by the team behind the original Read-Right at University College London (UCL). This is an independent project, not made or approved by UCL.",
   },
   starter: {
     title: "The key to the cabin",

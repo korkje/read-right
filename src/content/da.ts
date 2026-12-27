@@ -115,7 +115,7 @@ const da: Dictionary = {
     privacyTitle: "Privatliv",
     privacy: "Tekster, træningstid og resultater gemmes kun på denne enhed. Hvis du søger på Wikipedia, sendes søgningen til Wikipedia.",
     creditTitle: "Tak til",
-    credit: "Metoden bygger på offentliggjort forskning fra gruppen bag Read-Right ved University College London (UCL). Dette er et uafhængigt projekt, som ikke er lavet eller godkendt af UCL.",
+    credit: "Metoden bygger på offentliggjort forskning fra gruppen bag det oprindelige Read-Right ved University College London (UCL). Dette er et uafhængigt projekt, som ikke er lavet eller godkendt af UCL.",
   },
   starter: {
     title: "Nøglen til hytten",

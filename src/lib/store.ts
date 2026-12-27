@@ -46,6 +46,7 @@ export const SIZE = { min: 32, max: 128, step: 8 };
 export const DAILY_GOAL_MS = 20 * 60_000;
 export const CHECK_INTERVAL_MS = 5 * 60 * 60_000;
 
+// The app's first name. Changing these keys would lose people's progress.
 const KEY = "next-word";
 export const LOCALE_KEY = "next-word-locale";
 
