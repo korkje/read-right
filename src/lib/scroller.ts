@@ -1,5 +1,7 @@
 const WORDS_PER_CHUNK = 8;
 
+type Chunk = { el: HTMLSpanElement; start: number; count: number; width: number };
+
 /**
  * Moves a text from right to left on one line.
  *
@@ -9,7 +11,7 @@ const WORDS_PER_CHUNK = 8;
  * the offset that makes up for it, or the text visibly jumps.
  */
 export class Scroller {
-  private chunks: { el: HTMLSpanElement; start: number; count: number; width: number }[] = [];
+  private chunks: Chunk[] = [];
   private nextWord = 0;
   private x = 0;
 
@@ -55,18 +57,52 @@ export class Scroller {
     return this.chunks.length > 0;
   }
 
+  /** Call when the text size has changed. What is mid-screen stays there. */
+  resize(): void {
+    const middle = this.viewport.clientWidth / 2;
+    let before = this.x;
+    let after = this.x;
+    let shift = 0;
+    for (const chunk of this.chunks) {
+      const width = chunk.el.getBoundingClientRect().width;
+      if (before <= middle) {
+        const passed = Math.min(1, (middle - before) / chunk.width);
+        shift = before + passed * chunk.width - (after + passed * width);
+      }
+      before += chunk.width;
+      after += width;
+      chunk.width = width;
+    }
+    this.x += shift;
+    // Smaller text leaves room at the left for words that had already passed.
+    while (this.x > 0 && this.chunks.length > 0 && this.chunks[0].start > 0) {
+      const end = this.chunks[0].start;
+      const start = Math.max(0, end - WORDS_PER_CHUNK);
+      const chunk = this.chunk(start, end, (el) => this.track.prepend(el));
+      this.chunks.unshift(chunk);
+      this.x -= chunk.width;
+    }
+    this.fill();
+    this.draw();
+  }
+
+  private chunk(start: number, end: number, place: (el: HTMLSpanElement) => void): Chunk {
+    const words = this.words.slice(start, end);
+    const el = document.createElement("span");
+    el.textContent = words.join(" ") + " ";
+    place(el);
+    return { el, start, count: words.length, width: el.getBoundingClientRect().width };
+  }
+
   private fill(): void {
     let right = this.x + this.chunks.reduce((sum, chunk) => sum + chunk.width, 0);
     const limit = this.viewport.clientWidth * 2;
     while (right < limit && this.nextWord < this.words.length) {
-      const words = this.words.slice(this.nextWord, this.nextWord + WORDS_PER_CHUNK);
-      const el = document.createElement("span");
-      el.textContent = words.join(" ") + " ";
-      this.track.append(el);
-      const width = el.getBoundingClientRect().width;
-      this.chunks.push({ el, start: this.nextWord, count: words.length, width });
-      this.nextWord += words.length;
-      right += width;
+      const end = this.nextWord + WORDS_PER_CHUNK;
+      const chunk = this.chunk(this.nextWord, end, (el) => this.track.append(el));
+      this.chunks.push(chunk);
+      this.nextWord += chunk.count;
+      right += chunk.width;
     }
   }
 

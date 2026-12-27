@@ -40,12 +40,14 @@ export function Player() {
     pace.current = { speed: data.speed, size: data.size };
   }, [data.speed, data.size]);
 
-  // Chunk widths depend on the text size, so a new size means measuring again.
   useEffect(() => {
-    const created = new Scroller(viewport.current!, track.current!, words);
-    created.seek(scroller.current?.position ?? startAt.current);
-    scroller.current = created;
-  }, [words, data.size]);
+    scroller.current = new Scroller(viewport.current!, track.current!, words);
+    scroller.current.seek(startAt.current);
+  }, [words]);
+
+  useEffect(() => {
+    scroller.current!.resize();
+  }, [data.size]);
 
   useEffect(() => {
     if (!playing) return;
