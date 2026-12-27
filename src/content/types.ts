@@ -119,7 +119,6 @@ export type Dictionary = {
     limits: string;
     privacyTitle: string;
     privacy: string;
-    creditTitle: string;
     credit: string;
     contactTitle: string;
     contact: string;

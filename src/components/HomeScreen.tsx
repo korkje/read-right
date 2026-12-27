@@ -66,7 +66,7 @@ export function HomeScreen() {
               </Heading>
               <Text size="5">{t.common.tagline}</Text>
               <Text size="4">
-                <Link href={`/${locale}/about/#credit`} underline="always">
+                <Link href={`/${locale}/about/#research`} underline="always">
                   {t.home.independent}
                 </Link>
               </Text>

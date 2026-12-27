@@ -13,45 +13,53 @@ export function AboutScreen() {
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, []);
 
-  const sections = [
-    [t.about.methodTitle, t.about.method],
-    [t.about.evidenceTitle, t.about.evidence],
-    [t.about.limitsTitle, t.about.limits],
-    [t.about.privacyTitle, t.about.privacy],
-    [t.about.creditTitle, t.about.credit, "credit"],
-  ];
   return (
     <Screen title={t.about.title}>
       {() => (
         <>
-          {sections.map(([title, text, id]) => (
-            <Flex key={title} id={id} direction="column" gap="2">
-              <Heading as="h2" size="6">
-                {title}
-              </Heading>
-              <Text size="5">{text}</Text>
-            </Flex>
-          ))}
-          <Text size="4" lang="en">
-            Woodhead ZVJ, Ong Y-H, Leff AP.{" "}
-            <Link href="https://discovery.ucl.ac.uk/id/eprint/1514493/" target="_blank" rel="noreferrer">
-              Web-based therapy for hemianopic alexia is syndrome-specific
-            </Link>
-            . University College London.
-          </Text>
-          <Flex direction="column" gap="2">
-            <Heading as="h2" size="6">
-              {t.about.contactTitle}
-            </Heading>
+          <Section title={t.about.methodTitle}>
+            <Text size="5">{t.about.method}</Text>
+          </Section>
+          <Section title={t.about.evidenceTitle} id="research">
+            <Text size="5">{t.about.credit}</Text>
+            <Text size="5">{t.about.evidence}</Text>
+            <Text size="4" lang="en">
+              Woodhead ZVJ, Ong Y-H, Leff AP.{" "}
+              <Link href="https://discovery.ucl.ac.uk/id/eprint/1514493/" target="_blank" rel="noreferrer">
+                Web-based therapy for hemianopic alexia is syndrome-specific
+              </Link>
+              . University College London.
+            </Text>
+          </Section>
+          <Section title={t.about.limitsTitle}>
+            <Text size="5">{t.about.limits}</Text>
+          </Section>
+          <Section title={t.about.privacyTitle}>
+            <Text size="5">{t.about.privacy}</Text>
+          </Section>
+          <Section title={t.about.contactTitle}>
             <Text size="5">{t.about.contact}</Text>
             <Text size="5">
               <Link href={`https://${REPOSITORY}`} target="_blank" rel="noreferrer">
                 {REPOSITORY}
               </Link>
             </Text>
-          </Flex>
+          </Section>
         </>
       )}
     </Screen>
+  );
+}
+
+type SectionProps = { title: string; id?: string; children: React.ReactNode };
+
+function Section({ title, id, children }: SectionProps) {
+  return (
+    <Flex id={id} direction="column" gap="3">
+      <Heading as="h2" size="6">
+        {title}
+      </Heading>
+      {children}
+    </Flex>
   );
 }
