@@ -146,7 +146,7 @@ export function Player() {
   return (
     <main className="player">
       <div className="player-top">
-        <Button asChild size="4" variant="soft">
+        <Button asChild size="3" variant="soft">
           <a href={`/${locale}/`}>
             <ArrowLeft />
             {t.common.back}
@@ -176,7 +176,7 @@ export function Player() {
                 <Text size="5" align="center">
                   {t.home[reason]}
                 </Text>
-                <Button asChild size="4">
+                <Button asChild size="3">
                   <a href={`/${locale}/check/`}>
                     <Timer />
                     {t.home.check}
@@ -201,7 +201,7 @@ export function Player() {
               {next ? (
                 <Button
                   className="primary"
-                  size="4"
+                  size="3"
                   variant={reason ? "soft" : "solid"}
                   onClick={() => update(() => ({ currentId: next.id }))}
                 >
@@ -209,32 +209,32 @@ export function Player() {
                   {t.practice.next}
                 </Button>
               ) : (
-                <Button asChild className="primary" size="4" variant={reason ? "soft" : "solid"}>
+                <Button asChild className="primary" size="3" variant={reason ? "soft" : "solid"}>
                   <a href={`/${locale}/texts/`}>
                     <BookOpen />
                     {t.home.changeText}
                   </a>
                 </Button>
               )}
-              <Button size="4" variant="soft" onClick={startOver}>
+              <Button size="3" variant="soft" onClick={startOver}>
                 <RotateCcw />
                 {t.practice.readAgain}
               </Button>
             </>
           ) : (
             <>
-              <Button className="primary" size="4" onClick={toggle}>
+              <Button className="primary" size="3" onClick={toggle}>
                 {playing ? <Pause /> : <Play />}
                 {playing ? t.practice.pause : t.practice.resume}
               </Button>
               {undoTo !== null ? (
-                <Button size="4" variant="soft" onClick={() => undo(undoTo)}>
+                <Button size="3" variant="soft" onClick={() => undo(undoTo)}>
                   <Undo2 />
                   {t.practice.undo}
                 </Button>
               ) : (
                 !playing && (
-                  <Button size="4" variant="soft" onClick={startOver}>
+                  <Button size="3" variant="soft" onClick={startOver}>
                     <RotateCcw />
                     {t.common.startOver}
                   </Button>
@@ -286,7 +286,7 @@ function Stepper({ label, value, range, less, more, onChange }: StepperProps) {
       </Text>
       <div className="stepper-buttons">
         <Button
-          size="4"
+          size="3"
           variant="outline"
           disabled={value <= range.min}
           onClick={() => onChange(clamp(value - range.step, range))}
@@ -295,7 +295,7 @@ function Stepper({ label, value, range, less, more, onChange }: StepperProps) {
           {less}
         </Button>
         <Button
-          size="4"
+          size="3"
           variant="outline"
           disabled={value >= range.max}
           onClick={() => onChange(clamp(value + range.step, range))}

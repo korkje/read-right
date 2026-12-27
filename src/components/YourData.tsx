@@ -35,11 +35,11 @@ export function YourData() {
       </Heading>
       <Text size="4">{t.about.privacy}</Text>
       <div className="row">
-        <Button size="4" variant="soft" onClick={() => saveFile(backupName(), toBackup(data))}>
+        <Button size="3" variant="soft" onClick={() => saveFile(backupName(), toBackup(data))}>
           <Download />
           {t.settings.backup}
         </Button>
-        <Button size="4" variant="soft" onClick={() => input.current!.click()}>
+        <Button size="3" variant="soft" onClick={() => input.current!.click()}>
           <FolderOpen />
           {t.settings.restore}
         </Button>
@@ -52,7 +52,7 @@ export function YourData() {
             clearAll();
           }}
         >
-          <Button size="4" variant="outline" color="red">
+          <Button size="3" variant="outline" color="red">
             <Trash2 />
             {t.settings.delete}
           </Button>
@@ -106,12 +106,12 @@ function Confirm({ title, explain, yes, onYes, open, onOpenChange, children }: C
         <AlertDialog.Description size="4">{explain}</AlertDialog.Description>
         <Flex gap="3" mt="5" wrap="wrap">
           <AlertDialog.Cancel>
-            <Button size="4" variant="soft">
+            <Button size="3" variant="soft">
               {t.settings.cancel}
             </Button>
           </AlertDialog.Cancel>
           <AlertDialog.Action>
-            <Button size="4" color="red" onClick={onYes}>
+            <Button size="3" color="red" onClick={onYes}>
               {yes}
             </Button>
           </AlertDialog.Action>

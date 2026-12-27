@@ -19,7 +19,7 @@ export function InstallBanner() {
       <Text size="4">{t.install.offer}</Text>
       <div className="row">
         <InstallButton />
-        <Button size="4" variant="outline" onClick={() => update(() => ({ installHidden: true }))}>
+        <Button size="3" variant="outline" onClick={() => update(() => ({ installHidden: true }))}>
           <X />
           {t.install.hide}
         </Button>
@@ -52,7 +52,7 @@ function InstallButton() {
   const ios = isIos();
   return (
     <>
-      <Button size="4" variant="soft" onClick={() => setExplaining(!askToInstall())}>
+      <Button size="3" variant="soft" onClick={() => setExplaining(!askToInstall())}>
         <Download />
         {t.install.button}
       </Button>
@@ -67,7 +67,7 @@ function InstallButton() {
           )}
           <Flex mt="5">
             <Dialog.Close>
-              <Button size="4">OK</Button>
+              <Button size="3">OK</Button>
             </Dialog.Close>
           </Flex>
         </Dialog.Content>

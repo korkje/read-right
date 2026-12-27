@@ -115,7 +115,7 @@ export function CheckScreen() {
         <Text size="4">{t.check.sizeHint}</Text>
         <div className="row">
           <Button
-            size="4"
+            size="3"
             variant="outline"
             disabled={data.checkSize <= CHECK_SIZE.min}
             onClick={() => changeSize(-CHECK_SIZE.step)}
@@ -124,7 +124,7 @@ export function CheckScreen() {
             {t.practice.smaller}
           </Button>
           <Button
-            size="4"
+            size="3"
             variant="outline"
             disabled={data.checkSize >= CHECK_SIZE.max}
             onClick={() => changeSize(CHECK_SIZE.step)}
@@ -148,7 +148,7 @@ export function CheckScreen() {
             <Steps steps={t.check.steps} />
             {first && size}
             <div className="row">
-              <Button className="primary" size="4" onClick={begin}>
+              <Button className="primary" size="3" onClick={begin}>
                 <Play />
                 {t.check.start}
               </Button>
@@ -181,13 +181,13 @@ export function CheckScreen() {
             </Text>
             <Text size="4">{t.check.resultHint}</Text>
             <div className="row">
-              <Button asChild size="4">
+              <Button asChild size="3">
                 <a href={`/${locale}/`}>
                   <House />
                   {t.check.home}
                 </a>
               </Button>
-              <Button size="4" variant="soft" onClick={begin}>
+              <Button size="3" variant="soft" onClick={begin}>
                 <RotateCcw />
                 {t.check.again}
               </Button>
@@ -215,7 +215,7 @@ export function CheckScreen() {
                 {current.text}
               </p>
               <div className="row check-done">
-                <Button className="primary" size="4" onClick={doneReading}>
+                <Button className="primary" size="3" onClick={doneReading}>
                   <Check />
                   {t.check.done}
                 </Button>
@@ -226,7 +226,7 @@ export function CheckScreen() {
             <>
               <Text size="6">{t.check.interrupted}</Text>
               <div className="row">
-                <Button className="primary" size="4" onClick={countDown}>
+                <Button className="primary" size="3" onClick={countDown}>
                   <Play />
                   {t.check.start}
                 </Button>
@@ -239,18 +239,18 @@ export function CheckScreen() {
                 {current.question}
               </Heading>
               <div className="row">
-                <Button className="primary" size="4" onClick={() => answer(true)}>
+                <Button className="primary" size="3" onClick={() => answer(true)}>
                   <ThumbsUp />
                   {t.check.yes}
                 </Button>
-                <Button className="primary" size="4" onClick={() => answer(false)}>
+                <Button className="primary" size="3" onClick={() => answer(false)}>
                   <ThumbsDown />
                   {t.check.no}
                 </Button>
               </div>
               <div className="row">
                 <Text size="4">{t.check.problem}</Text>
-                <Button size="4" variant="soft" onClick={countDown}>
+                <Button size="3" variant="soft" onClick={countDown}>
                   <RotateCcw />
                   {t.practice.readAgain}
                 </Button>
@@ -258,11 +258,11 @@ export function CheckScreen() {
             </>
           )}
           <div className="row check-exit">
-            <Button size="4" variant="outline" onClick={begin}>
+            <Button size="3" variant="outline" onClick={begin}>
               <RotateCcw />
               {t.common.startOver}
             </Button>
-            <Button size="4" variant="outline" onClick={() => setPhase("intro")}>
+            <Button size="3" variant="outline" onClick={() => setPhase("intro")}>
               <X />
               {t.common.stop}
             </Button>

@@ -16,7 +16,7 @@ export function Screen({ title, children }: Props) {
         {title && (
           <>
             <div className="row">
-              <Button asChild size="4" variant="soft">
+              <Button asChild size="3" variant="soft">
                 <a href={`/${locale}/`}>
                   <ArrowLeft />
                   {t.common.back}

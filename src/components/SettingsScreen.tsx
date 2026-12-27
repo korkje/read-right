@@ -34,7 +34,7 @@ export function SettingsScreen() {
               {APPEARANCES.map(([appearance, Icon]) => (
                 <Button
                   key={appearance}
-                  size="4"
+                  size="3"
                   variant={theme === appearance ? "solid" : "soft"}
                   aria-pressed={theme === appearance}
                   onClick={() => setTheme(appearance)}

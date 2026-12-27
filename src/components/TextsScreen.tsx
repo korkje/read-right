@@ -111,7 +111,7 @@ export function TextsScreen() {
             </Text>
           )}
           <Flex direction="column" gap="3" className="block">
-            <Button size="4" disabled={fresh === "busy"} onClick={() => surprise(data)}>
+            <Button size="3" disabled={fresh === "busy"} onClick={() => surprise(data)}>
               <Sparkles />
               {t.texts.fresh}
             </Button>
@@ -151,7 +151,7 @@ export function TextsScreen() {
             </Heading>
             <div className="row">
               {t.texts.topics.map((topic) => (
-                <Button key={topic} size="4" variant="soft" onClick={() => search(topic)}>
+                <Button key={topic} size="3" variant="soft" onClick={() => search(topic)}>
                   {topic}
                 </Button>
               ))}
@@ -169,12 +169,11 @@ export function TextsScreen() {
                 <TextField.Root
                   id="wiki-term"
                   size="3"
-                  style={{ height: "var(--space-8)", fontSize: "var(--font-size-4)" }}
                   value={term}
                   onChange={(event) => setTerm(event.target.value)}
                 />
                 <div className="row">
-                  <Button size="4" type="submit" disabled={wiki === "busy"}>
+                  <Button size="3" type="submit" disabled={wiki === "busy"}>
                     <Search />
                     {t.texts.search}
                   </Button>
@@ -190,7 +189,7 @@ export function TextsScreen() {
               {hits.map((hit) => (
                 <Button
                   key={hit.pageid}
-                  size="4"
+                  size="3"
                   variant="outline"
                   disabled={wiki === "busy"}
                   onClick={() => open(hit)}
@@ -222,7 +221,6 @@ export function TextsScreen() {
                   id="own-name"
                   autoFocus
                   size="3"
-                  style={{ height: "var(--space-8)", fontSize: "var(--font-size-4)" }}
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                 />
@@ -233,12 +231,11 @@ export function TextsScreen() {
                   id="own-text"
                   size="3"
                   rows={6}
-                  style={{ fontSize: "var(--font-size-4)" }}
                   value={body}
                   onChange={(event) => setBody(event.target.value)}
                 />
                 <div className="row">
-                  <Button size="4" type="submit" disabled={!body.trim()}>
+                  <Button size="3" type="submit" disabled={!body.trim()}>
                     <BookOpen />
                     {t.texts.ownSave}
                   </Button>
@@ -247,7 +244,7 @@ export function TextsScreen() {
             </form>
           ) : (
             <div className="row section">
-              <Button size="4" variant="soft" onClick={() => setAdding(true)}>
+              <Button size="3" variant="soft" onClick={() => setAdding(true)}>
                 <Plus />
                 {t.texts.ownTitle}
               </Button>
@@ -298,7 +295,7 @@ function RemoveButton({ title, onRemove }: { title: string; onRemove: () => void
   return (
     <AlertDialog.Root>
       <AlertDialog.Trigger>
-        <Button size="4" variant="outline" color="gray">
+        <Button size="3" variant="outline" color="gray">
           <Trash2 />
           {t.texts.remove}
         </Button>
@@ -309,12 +306,12 @@ function RemoveButton({ title, onRemove }: { title: string; onRemove: () => void
         </AlertDialog.Title>
         <Flex gap="3" mt="5" wrap="wrap">
           <AlertDialog.Cancel>
-            <Button size="4" variant="soft">
+            <Button size="3" variant="soft">
               {t.settings.cancel}
             </Button>
           </AlertDialog.Cancel>
           <AlertDialog.Action>
-            <Button size="4" color="red" onClick={onRemove}>
+            <Button size="3" color="red" onClick={onRemove}>
               <Trash2 />
               {t.texts.remove}
             </Button>

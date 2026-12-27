@@ -42,7 +42,7 @@ export type Data = {
 };
 
 /** Phones start smaller, so that more than a couple of words fit. */
-export const onPhone = typeof screen !== "undefined" && Math.min(screen.width, screen.height) < 600;
+const onPhone = typeof screen !== "undefined" && Math.min(screen.width, screen.height) < 600;
 
 export const DEFAULTS: Data = {
   speed: 70,

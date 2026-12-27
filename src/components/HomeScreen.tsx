@@ -25,13 +25,13 @@ export function HomeScreen() {
             <Text size="4">
               {t.home.text}: <strong>{text.title}</strong>
             </Text>
-            <Button asChild size="4" variant={reason ? "soft" : "solid"}>
+            <Button asChild size="3" variant={reason ? "soft" : "solid"}>
               <a href={`/${locale}/practice/`}>
                 <Play />
                 {started ? t.practice.resume : t.practice.start}
               </a>
             </Button>
-            <Button asChild size="4" variant={reason ? "outline" : "soft"}>
+            <Button asChild size="3" variant={reason ? "outline" : "soft"}>
               <a href={`/${locale}/texts/`}>
                 <BookOpen />
                 {t.home.changeText}
@@ -50,7 +50,7 @@ export function HomeScreen() {
               </Callout.Root>
             )}
             <Text size="4">{t.home.checkHint}</Text>
-            <Button asChild size="4" variant={reason ? "solid" : "soft"}>
+            <Button asChild size="3" variant={reason ? "solid" : "soft"}>
               <a href={`/${locale}/check/`}>
                 <Timer />
                 {t.home.check}
@@ -76,19 +76,19 @@ export function HomeScreen() {
             {reason ? check : practice}
             {reason ? practice : check}
             <div className="row menu section">
-              <Button asChild size="4" variant="outline">
+              <Button asChild size="3" variant="outline">
                 <a href={`/${locale}/progress/`}>
                   <ChartLine />
                   {t.home.progress}
                 </a>
               </Button>
-              <Button asChild size="4" variant="outline">
+              <Button asChild size="3" variant="outline">
                 <a href={`/${locale}/settings/`}>
                   <Settings />
                   {t.home.settings}
                 </a>
               </Button>
-              <Button asChild size="4" variant="outline">
+              <Button asChild size="3" variant="outline">
                 <a href={`/${locale}/about/`}>
                   <Info />
                   {t.home.about}

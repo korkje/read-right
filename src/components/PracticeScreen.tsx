@@ -38,11 +38,11 @@ export function PracticeScreen() {
               </Text>
             )}
             <div className="row">
-              <Button className="primary" size="4" onClick={() => setPlaying(true)}>
+              <Button className="primary" size="3" onClick={() => setPlaying(true)}>
                 <Play />
                 {t.practice.start}
               </Button>
-              <Button asChild size="4" variant="soft">
+              <Button asChild size="3" variant="soft">
                 <a href={`/${locale}/texts/`}>
                   <BookOpen />
                   {t.home.changeText}
