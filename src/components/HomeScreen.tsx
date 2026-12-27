@@ -1,4 +1,5 @@
 import { Button, Callout, Flex, Heading, Text } from "@radix-ui/themes";
+import { BookOpen, ChartLine, Info, Play, Settings, Timer } from "lucide-react";
 import { fill } from "@/lib/i18n";
 import { checkReason, dayKey } from "@/lib/store";
 import { currentText, useApp } from "./AppProvider";
@@ -25,10 +26,16 @@ export function HomeScreen() {
               {t.home.text}: <strong>{text.title}</strong>
             </Text>
             <Button asChild size="4" variant={reason ? "soft" : "solid"}>
-              <a href={`/${locale}/practice/`}>{started ? t.home.continue : t.home.start}</a>
+              <a href={`/${locale}/practice/`}>
+                <Play />
+                {started ? t.home.continue : t.home.start}
+              </a>
             </Button>
             <Button asChild size="4" variant={reason ? "outline" : "soft"}>
-              <a href={`/${locale}/texts/`}>{t.home.changeText}</a>
+              <a href={`/${locale}/texts/`}>
+                <BookOpen />
+                {t.home.changeText}
+              </a>
             </Button>
           </Flex>
         );
@@ -44,7 +51,10 @@ export function HomeScreen() {
             )}
             <Text size="5">{t.home.checkHint}</Text>
             <Button asChild size="4" variant={reason ? "solid" : "soft"}>
-              <a href={`/${locale}/check/`}>{t.home.check}</a>
+              <a href={`/${locale}/check/`}>
+                <Timer />
+                {t.home.check}
+              </a>
             </Button>
           </Flex>
         );
@@ -61,13 +71,22 @@ export function HomeScreen() {
             {reason ? practice : check}
             <div className="row">
               <Button asChild size="4" variant="outline">
-                <a href={`/${locale}/progress/`}>{t.home.progress}</a>
+                <a href={`/${locale}/progress/`}>
+                  <ChartLine />
+                  {t.home.progress}
+                </a>
               </Button>
               <Button asChild size="4" variant="outline">
-                <a href={`/${locale}/settings/`}>{t.home.settings}</a>
+                <a href={`/${locale}/settings/`}>
+                  <Settings />
+                  {t.home.settings}
+                </a>
               </Button>
               <Button asChild size="4" variant="outline">
-                <a href={`/${locale}/about/`}>{t.home.about}</a>
+                <a href={`/${locale}/about/`}>
+                  <Info />
+                  {t.home.about}
+                </a>
               </Button>
               <LanguageSelect />
             </div>

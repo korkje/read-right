@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Flex, Text } from "@radix-ui/themes";
+import { BookOpen, House, Minus, Pause, Play, Plus, RotateCcw, Timer } from "lucide-react";
 import { fill } from "@/lib/i18n";
 import { Scroller } from "@/lib/scroller";
 import { checkReason, DAILY_GOAL_MS, dayKey, SIZE, SPEED, update, useData } from "@/lib/store";
@@ -127,7 +128,10 @@ export function Player() {
                   {t.home[reason]}
                 </Text>
                 <Button asChild size="4">
-                  <a href={`/${locale}/check/`}>{t.home.check}</a>
+                  <a href={`/${locale}/check/`}>
+                    <Timer />
+                    {t.home.check}
+                  </a>
                 </Button>
               </>
             )}
@@ -140,24 +144,33 @@ export function Player() {
           {finished ? (
             <>
               <Button asChild className="primary" size="4" variant={reason ? "soft" : "solid"}>
-                <a href={`/${locale}/texts/`}>{t.home.changeText}</a>
+                <a href={`/${locale}/texts/`}>
+                  <BookOpen />
+                  {t.home.changeText}
+                </a>
               </Button>
               <Button size="4" variant="soft" onClick={startOver}>
+                <RotateCcw />
                 {t.practice.readAgain}
               </Button>
             </>
           ) : (
             <>
               <Button className="primary" size="4" onClick={() => setPlaying(!playing)}>
+                {playing ? <Pause /> : <Play />}
                 {playing ? t.practice.pause : t.practice.resume}
               </Button>
               <Button size="4" variant="soft" onClick={startOver}>
+                <RotateCcw />
                 {t.common.startOver}
               </Button>
             </>
           )}
           <Button asChild size="4" variant="soft">
-            <a href={`/${locale}/`}>{t.common.stop}</a>
+            <a href={`/${locale}/`}>
+              <House />
+              {t.common.stop}
+            </a>
           </Button>
         </div>
         {!finished && (
@@ -167,18 +180,22 @@ export function Player() {
                 {t.practice.speed}: {data.speed}
               </Text>
               <Button size="4" variant="outline" disabled={data.speed <= SPEED.min} onClick={() => changeSpeed(-SPEED.step)}>
+                <Minus />
                 {t.practice.slower}
               </Button>
               <Button size="4" variant="outline" disabled={data.speed >= SPEED.max} onClick={() => changeSpeed(SPEED.step)}>
+                <Plus />
                 {t.practice.faster}
               </Button>
             </div>
             <div className="group" role="group" aria-label={t.practice.size}>
               <Text size="5">{t.practice.size}</Text>
               <Button size="4" variant="outline" disabled={data.size <= SIZE.min} onClick={() => changeSize(-SIZE.step)}>
+                <Minus />
                 {t.practice.smaller}
               </Button>
               <Button size="4" variant="outline" disabled={data.size >= SIZE.max} onClick={() => changeSize(SIZE.step)}>
+                <Plus />
                 {t.practice.larger}
               </Button>
             </div>

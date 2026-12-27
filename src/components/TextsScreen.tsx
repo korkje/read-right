@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AlertDialog, Button, Card, Flex, Heading, Text, TextArea, TextField } from "@radix-ui/themes";
+import { BookOpen, Search, Trash2 } from "lucide-react";
 import { type SavedText, update } from "@/lib/store";
 import { fetchArticle, searchWikipedia, type WikiHit } from "@/lib/wikipedia";
 import { starterText, useApp } from "./AppProvider";
@@ -86,6 +87,7 @@ export function TextsScreen() {
                   <Text size="6">{text.title}</Text>
                   <div className="row">
                     <Button size="4" onClick={() => choose(text.id)}>
+                      <BookOpen />
                       {t.texts.read}
                     </Button>
                     {!text.id.startsWith("starter-") && (
@@ -127,6 +129,7 @@ export function TextsScreen() {
                 />
                 <div className="row">
                   <Button size="4" type="submit" disabled={wiki === "busy"}>
+                    <Search />
                     {t.texts.search}
                   </Button>
                 </div>
@@ -182,6 +185,7 @@ export function TextsScreen() {
               />
               <div className="row">
                 <Button size="4" type="submit" disabled={!body.trim()}>
+                  <BookOpen />
                   {t.texts.ownSave}
                 </Button>
               </div>
@@ -200,6 +204,7 @@ function RemoveButton({ title, onRemove }: { title: string; onRemove: () => void
     <AlertDialog.Root>
       <AlertDialog.Trigger>
         <Button size="4" variant="outline" color="gray">
+          <Trash2 />
           {t.texts.remove}
         </Button>
       </AlertDialog.Trigger>
@@ -215,6 +220,7 @@ function RemoveButton({ title, onRemove }: { title: string; onRemove: () => void
           </AlertDialog.Cancel>
           <AlertDialog.Action>
             <Button size="4" color="red" onClick={onRemove}>
+              <Trash2 />
               {t.texts.remove}
             </Button>
           </AlertDialog.Action>

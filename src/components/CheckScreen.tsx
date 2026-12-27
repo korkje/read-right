@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Flex, Heading, Text } from "@radix-ui/themes";
+import { Check, House, Play, RotateCcw, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { fill } from "@/lib/i18n";
 import { totalPractice, update, useData } from "@/lib/store";
 import { countWords, wordsPerMinute } from "@/lib/text";
@@ -97,6 +98,7 @@ export function CheckScreen() {
             <Steps steps={t.check.steps} />
             <div className="row">
               <Button className="primary" size="4" onClick={begin}>
+                <Play />
                 {t.check.start}
               </Button>
             </div>
@@ -124,9 +126,13 @@ export function CheckScreen() {
             <Text size="5">{t.check.resultHint}</Text>
             <div className="row">
               <Button asChild size="4">
-                <a href={`/${locale}/`}>{t.check.home}</a>
+                <a href={`/${locale}/`}>
+                  <House />
+                  {t.check.home}
+                </a>
               </Button>
               <Button size="4" variant="soft" onClick={begin}>
+                <RotateCcw />
                 {t.check.again}
               </Button>
             </div>
@@ -152,6 +158,7 @@ export function CheckScreen() {
               <p className="check-text">{current.text}</p>
               <div className="row">
                 <Button className="primary" size="4" onClick={doneReading}>
+                  <Check />
                   {t.check.done}
                 </Button>
               </div>
@@ -163,15 +170,18 @@ export function CheckScreen() {
                 {current.question}
               </Heading>
               <div className="row">
-                <Button size="4" onClick={() => answer(true)}>
+                <Button className="primary" size="4" onClick={() => answer(true)}>
+                  <ThumbsUp />
                   {t.check.yes}
                 </Button>
-                <Button size="4" onClick={() => answer(false)}>
+                <Button className="primary" size="4" onClick={() => answer(false)}>
+                  <ThumbsDown />
                   {t.check.no}
                 </Button>
               </div>
               <div className="row">
                 <Button size="4" variant="soft" onClick={countDown}>
+                  <RotateCcw />
                   {t.check.readAgain}
                 </Button>
               </div>
@@ -179,9 +189,11 @@ export function CheckScreen() {
           )}
           <div className="row check-exit">
             <Button size="4" variant="outline" onClick={begin}>
+              <RotateCcw />
               {t.common.startOver}
             </Button>
             <Button size="4" variant="outline" onClick={() => setPhase("intro")}>
+              <X />
               {t.common.stop}
             </Button>
           </div>

@@ -1,11 +1,16 @@
 import { AlertDialog, Button, Flex, Heading, Text } from "@radix-ui/themes";
+import { Monitor, Moon, Sun, Trash2 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { clearAll } from "@/lib/store";
 import { useApp } from "./AppProvider";
 import { LanguageSelect } from "./LanguageSelect";
 import { Screen } from "./Screen";
 
-const APPEARANCES = ["system", "light", "dark"] as const;
+const APPEARANCES = [
+  ["system", Monitor],
+  ["light", Sun],
+  ["dark", Moon],
+] as const;
 
 export function SettingsScreen() {
   const { t } = useApp();
@@ -25,7 +30,7 @@ export function SettingsScreen() {
               {t.settings.appearance}
             </Heading>
             <div className="row">
-              {APPEARANCES.map((appearance) => (
+              {APPEARANCES.map(([appearance, Icon]) => (
                 <Button
                   key={appearance}
                   size="4"
@@ -33,6 +38,7 @@ export function SettingsScreen() {
                   aria-pressed={theme === appearance}
                   onClick={() => setTheme(appearance)}
                 >
+                  <Icon />
                   {t.settings[appearance]}
                 </Button>
               ))}
@@ -42,6 +48,7 @@ export function SettingsScreen() {
             <AlertDialog.Root>
               <AlertDialog.Trigger>
                 <Button size="4" variant="outline" color="red">
+                  <Trash2 />
                   {t.settings.delete}
                 </Button>
               </AlertDialog.Trigger>

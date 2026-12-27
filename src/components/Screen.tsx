@@ -1,5 +1,5 @@
-import { ArrowLeftIcon } from "@radix-ui/react-icons";
 import { Button, Flex, Heading } from "@radix-ui/themes";
+import { ArrowLeft } from "lucide-react";
 import { type Data, useData } from "@/lib/store";
 import { useApp } from "./AppProvider";
 
@@ -17,7 +17,8 @@ export function Screen({ title, children }: Props) {
             <div className="row">
               <Button asChild size="4" variant="soft">
                 <a href={`/${locale}/`}>
-                  <ArrowLeftIcon width={24} height={24} /> {t.common.back}
+                  <ArrowLeft />
+                  {t.common.back}
                 </a>
               </Button>
             </div>

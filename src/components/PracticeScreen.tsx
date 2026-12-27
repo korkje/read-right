@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button, Callout, Heading, Text } from "@radix-ui/themes";
+import { BookOpen, Play } from "lucide-react";
 import { currentText, useApp } from "./AppProvider";
 import { Player } from "./Player";
 import { Screen } from "./Screen";
@@ -35,10 +36,14 @@ export function PracticeScreen() {
             )}
             <div className="row">
               <Button className="primary" size="4" onClick={() => setPlaying(true)}>
+                <Play />
                 {t.practice.start}
               </Button>
               <Button asChild size="4" variant="soft">
-                <a href={`/${locale}/texts/`}>{t.home.changeText}</a>
+                <a href={`/${locale}/texts/`}>
+                  <BookOpen />
+                  {t.home.changeText}
+                </a>
               </Button>
             </div>
           </>

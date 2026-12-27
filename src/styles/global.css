@@ -26,6 +26,13 @@ body {
   padding-block: 0.5rem;
   font-size: 1.375rem;
   line-height: 1.3;
+  max-width: 100%;
+  white-space: normal;
+}
+.rt-BaseButton svg {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 .block .rt-BaseButton {
   width: 100%;
@@ -93,4 +100,19 @@ body {
 /* Kept away from the button that ends the reading. */
 .check-exit {
   margin-top: 3rem;
+}
+
+/* On a narrow phone the text needs the room more than the controls do. */
+@media (max-width: 30rem) {
+  .player-controls {
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+  .player .rt-BaseButton {
+    padding-inline: 0.75rem;
+    font-size: 1.125rem;
+  }
+  .player .group svg {
+    display: none;
+  }
 }
