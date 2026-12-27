@@ -4,9 +4,6 @@
   "compatibility_date": "2026-08-01",
   // Static files only, no Worker script.
   "assets": { "directory": "dist", "not_found_handling": "404-page" },
-  // The personal account that holds ola.dev, so that a deploy with another
-  // login fails instead of ending up in the wrong place.
-  "account_id": "3dbff0e84ca32a86bfd31ecd6768b24f",
   // A redirect rule in the zone sends *.ola.dev to the tailnet. It has an
   // exception for this name.
   "routes": [{ "pattern": "read-right.ola.dev", "custom_domain": true }],

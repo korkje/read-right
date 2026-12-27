@@ -27,7 +27,7 @@ jobs:
   deploy:
     needs: checks
     # DEPLOY_ENABLED is a repository variable, set to 'true' once the
-    # CLOUDFLARE_API_TOKEN secret is in place.
+    # Cloudflare secrets are in place.
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     concurrency:
@@ -43,3 +43,4 @@ jobs:
       - run: npm run deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

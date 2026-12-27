@@ -16,8 +16,14 @@ approved it.
 - `npm run preview`: build, then serve it the way Cloudflare will
 - `npm run deploy`: build and deploy to Cloudflare by hand
 
-A push to `main` runs the checks and then deploys, once the repository has the
-secret `CLOUDFLARE_API_TOKEN` and the variable `DEPLOY_ENABLED` set to `true`.
+A push to `main` runs the checks and then deploys.
+
+## Running your own copy
+
+1. In `wrangler.jsonc`, replace the domain in `routes` with your own. For a free
+   `workers.dev` address, remove `routes` and set `workers_dev` to `true`.
+2. To deploy from GitHub, add the secrets `CLOUDFLARE_API_TOKEN` and
+   `CLOUDFLARE_ACCOUNT_ID`, and set the variable `DEPLOY_ENABLED` to `true`.
 
 ## How it is built
 
