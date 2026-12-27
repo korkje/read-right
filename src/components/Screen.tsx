@@ -10,7 +10,7 @@ export function Screen({ title, children }: Props) {
   const { locale, t } = useApp();
   const data = useData();
   return (
-    <main className="screen" data-side={data.side ?? "none"}>
+    <main className="screen">
       <Flex direction="column" gap="5">
         {title && (
           <>

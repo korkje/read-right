@@ -10,8 +10,8 @@ const da: Dictionary = {
     wpm: "{n} ord i minuttet",
   },
   home: {
-    sideQuestion: "Hvilken side ser du dårligst i?",
-    sideHelp: "Vi placerer knapperne i den side, hvor du ser bedst.",
+    text: "Tekst",
+    checkFirst: "Tag den, før du begynder at træne, så kan du se din fremgang senere.",
     start: "Start træningen",
     continue: "Fortsæt træningen",
     today: "{n} af 20 minutter i dag",
@@ -23,7 +23,6 @@ const da: Dictionary = {
     settings: "Indstillinger",
     about: "Om appen og kilder",
   },
-  side: { left: "Venstre", right: "Højre", none: "Ved ikke" },
   practice: {
     title: "Træning",
     steps: [
@@ -98,7 +97,6 @@ const da: Dictionary = {
     system: "Som enheden",
     light: "Lyst",
     dark: "Mørkt",
-    side: "Den side, du ser dårligst i",
     delete: "Slet alt",
     deleteExplain: "Sletter tekster, træningstid og resultater fra denne enhed. Det kan ikke fortrydes.",
     deleteConfirm: "Ja, slet",

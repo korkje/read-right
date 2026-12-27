@@ -10,8 +10,8 @@ const en: Dictionary = {
     wpm: "{n} words per minute",
   },
   home: {
-    sideQuestion: "On which side do you miss things?",
-    sideHelp: "We'll put the buttons on the side you see best.",
+    text: "Text",
+    checkFirst: "Take this before you start practising, so you can see your progress later.",
     start: "Start practice",
     continue: "Continue practice",
     today: "{n} of 20 minutes today",
@@ -23,7 +23,6 @@ const en: Dictionary = {
     settings: "Settings",
     about: "About and sources",
   },
-  side: { left: "Left", right: "Right", none: "Not sure" },
   practice: {
     title: "Practice",
     steps: [
@@ -98,7 +97,6 @@ const en: Dictionary = {
     system: "Same as device",
     light: "Light",
     dark: "Dark",
-    side: "Side where you miss things",
     delete: "Delete everything",
     deleteExplain: "Deletes your texts, practice time and results from this device. This can't be undone.",
     deleteConfirm: "Yes, delete",

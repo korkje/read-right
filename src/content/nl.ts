@@ -10,8 +10,8 @@ const nl: Dictionary = {
     wpm: "{n} woorden per minuut",
   },
   home: {
-    sideQuestion: "Aan welke kant ziet u slechter?",
-    sideHelp: "We zetten de knoppen aan de kant waar u het best ziet.",
+    text: "Tekst",
+    checkFirst: "Doe deze test voordat u begint met oefenen. Dan ziet u later uw voortgang.",
     start: "Training starten",
     continue: "Verder trainen",
     today: "{n} van 20 minuten vandaag",
@@ -23,7 +23,6 @@ const nl: Dictionary = {
     settings: "Instellingen",
     about: "Over de app en bronnen",
   },
-  side: { left: "Links", right: "Rechts", none: "Weet ik niet" },
   practice: {
     title: "Training",
     steps: [
@@ -98,7 +97,6 @@ const nl: Dictionary = {
     system: "Zoals het apparaat",
     light: "Licht",
     dark: "Donker",
-    side: "Kant waar u slechter ziet",
     delete: "Alles wissen",
     deleteExplain: "Wist teksten, oefentijd en resultaten van dit apparaat. Dit kan niet ongedaan worden gemaakt.",
     deleteConfirm: "Ja, wissen",

@@ -11,8 +11,8 @@ export type Dictionary = {
     wpm: string;
   };
   home: {
-    sideQuestion: string;
-    sideHelp: string;
+    text: string;
+    checkFirst: string;
     start: string;
     continue: string;
     today: string;
@@ -24,7 +24,6 @@ export type Dictionary = {
     settings: string;
     about: string;
   };
-  side: { left: string; right: string; none: string };
   practice: {
     title: string;
     steps: string[];
@@ -85,7 +84,6 @@ export type Dictionary = {
     system: string;
     light: string;
     dark: string;
-    side: string;
     delete: string;
     deleteExplain: string;
     deleteConfirm: string;

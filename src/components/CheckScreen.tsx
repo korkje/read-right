@@ -96,7 +96,7 @@ export function CheckScreen() {
           <>
             <Steps steps={t.check.steps} />
             <div className="row">
-              <Button size="4" onClick={begin}>
+              <Button className="primary" size="4" onClick={begin}>
                 {t.check.start}
               </Button>
             </div>
@@ -151,7 +151,7 @@ export function CheckScreen() {
             <>
               <p className="check-text">{current.text}</p>
               <div className="row">
-                <Button size="4" onClick={doneReading}>
+                <Button className="primary" size="4" onClick={doneReading}>
                   {t.check.done}
                 </Button>
               </div>
@@ -177,7 +177,7 @@ export function CheckScreen() {
               </div>
             </>
           )}
-          <div className="row">
+          <div className="row check-exit">
             <Button size="4" variant="outline" onClick={begin}>
               {t.common.startOver}
             </Button>

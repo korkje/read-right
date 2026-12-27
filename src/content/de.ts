@@ -10,8 +10,8 @@ const de: Dictionary = {
     wpm: "{n} Wörter pro Minute",
   },
   home: {
-    sideQuestion: "Auf welcher Seite sehen Sie schlechter?",
-    sideHelp: "Wir setzen die Tasten auf die Seite, auf der Sie besser sehen.",
+    text: "Text",
+    checkFirst: "Machen Sie den Test vor dem ersten Training. So sehen Sie später Ihren Fortschritt.",
     start: "Training starten",
     continue: "Training fortsetzen",
     today: "{n} von 20 Minuten heute",
@@ -23,7 +23,6 @@ const de: Dictionary = {
     settings: "Einstellungen",
     about: "Über die App und Quellen",
   },
-  side: { left: "Links", right: "Rechts", none: "Weiß nicht" },
   practice: {
     title: "Training",
     steps: [
@@ -98,7 +97,6 @@ const de: Dictionary = {
     system: "Wie das Gerät",
     light: "Hell",
     dark: "Dunkel",
-    side: "Seite, auf der Sie schlechter sehen",
     delete: "Alles löschen",
     deleteExplain: "Löscht Texte, Trainingszeit und Ergebnisse von diesem Gerät. Das lässt sich nicht rückgängig machen.",
     deleteConfirm: "Ja, löschen",

@@ -11,7 +11,7 @@ export function PracticeScreen() {
   const { locale, t } = app;
   const [playing, setPlaying] = useState(false);
   return playing ? (
-    <Player onStop={() => setPlaying(false)} />
+    <Player />
   ) : (
     <Screen title={t.practice.title}>
       {(data) => {
@@ -23,7 +23,7 @@ export function PracticeScreen() {
               <Callout.Text size="5">{t.practice.warning}</Callout.Text>
             </Callout.Root>
             <Heading as="h2" size="6">
-              {text.title}
+              {t.home.text}: {text.title}
             </Heading>
             {text.source && (
               <Text size="4">
@@ -34,7 +34,7 @@ export function PracticeScreen() {
               </Text>
             )}
             <div className="row">
-              <Button size="4" onClick={() => setPlaying(true)}>
+              <Button className="primary" size="4" onClick={() => setPlaying(true)}>
                 {t.practice.start}
               </Button>
               <Button asChild size="4" variant="soft">

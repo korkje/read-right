@@ -2,8 +2,7 @@ body {
   margin: 0;
 }
 
-/* Nothing sits above the content, and the page leans towards the side where
-   the person sees best. data-side is the side where vision is missing. */
+/* Nothing sits above the content. */
 .screen {
   box-sizing: border-box;
   max-width: 44rem;
@@ -11,21 +10,12 @@ body {
   margin-inline: auto;
   padding: 1rem 1.5rem 2rem;
 }
-.screen[data-side="right"] {
-  margin-inline: 0 auto;
-}
-.screen[data-side="left"] {
-  margin-inline: auto 0;
-}
 
 .row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-}
-[data-side="left"] .row {
-  justify-content: flex-end;
 }
 
 /* Bigger targets than Radix's largest size, and room for labels that wrap. */
@@ -81,6 +71,7 @@ body {
 }
 .player-controls {
   display: grid;
+  justify-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1.5rem 1rem;
   border-top: 1px solid var(--gray-a5);
@@ -90,12 +81,16 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.75rem;
-  margin-inline-end: 1rem;
 }
-[data-side="left"] .player-controls .group {
-  justify-content: flex-end;
-  margin-inline: 1rem 0;
+.player-controls .row {
+  justify-content: center;
+  column-gap: 1rem;
 }
-.player-controls .primary {
+.rt-BaseButton.primary {
   min-width: 12rem;
+}
+
+/* Kept away from the button that ends the reading. */
+.check-exit {
+  margin-top: 3rem;
 }

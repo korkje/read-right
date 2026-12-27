@@ -7,8 +7,9 @@ describe("matchLocale", () => {
   it("takes the first supported language", () => {
     expect(matchLocale(["fi-FI", "sv-SE", "en"])).toBe("sv");
   });
-  it("treats every Norwegian tag as Norwegian", () => {
-    for (const tag of ["no", "nn-NO", "nb-NO"]) expect(matchLocale([tag])).toBe("nb");
+  it("tells bokmål and nynorsk apart, with bokmål for plain Norwegian", () => {
+    for (const tag of ["no", "nb-NO"]) expect(matchLocale([tag])).toBe("nb");
+    expect(matchLocale(["nn-NO", "nb-NO"])).toBe("nn");
   });
   it("falls back to English", () => {
     expect(matchLocale(["ja"])).toBe("en");

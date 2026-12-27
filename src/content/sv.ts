@@ -10,8 +10,8 @@ const sv: Dictionary = {
     wpm: "{n} ord per minut",
   },
   home: {
-    sideQuestion: "På vilken sida ser du sämst?",
-    sideHelp: "Vi lägger knapparna på den sida där du ser bäst.",
+    text: "Text",
+    checkFirst: "Gör det här innan du börjar träna, så kan du se dina framsteg senare.",
     start: "Starta träningen",
     continue: "Fortsätt träningen",
     today: "{n} av 20 minuter i dag",
@@ -23,7 +23,6 @@ const sv: Dictionary = {
     settings: "Inställningar",
     about: "Om appen och källor",
   },
-  side: { left: "Vänster", right: "Höger", none: "Vet inte" },
   practice: {
     title: "Träning",
     steps: [
@@ -98,7 +97,6 @@ const sv: Dictionary = {
     system: "Som enheten",
     light: "Ljust",
     dark: "Mörkt",
-    side: "Sidan där du ser sämst",
     delete: "Radera allt",
     deleteExplain: "Raderar texter, träningstid och resultat från den här enheten. Det går inte att ångra.",
     deleteConfirm: "Ja, radera",

@@ -30,7 +30,7 @@ secret `CLOUDFLARE_API_TOKEN` and the variable `DEPLOY_ENABLED` set to `true`.
   then add it to `src/content/index.ts` and `src/lib/i18n.ts`. The tests check
   that nothing is missing. Right-to-left scripts also need the scroll direction
   reversed in `src/lib/scroller.ts`.
-- **Layout:** no header, and the controls sit on the side the person sees best.
+- **Layout:** no header, one centred column, and big buttons with words on them.
   The practice screen is exactly as tall as the visible screen.
 
 The translations and check texts were written by an AI and need review by native

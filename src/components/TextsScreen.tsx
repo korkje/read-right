@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Button, Card, Flex, Heading, Text, TextArea, TextField } from "@radix-ui/themes";
+import { useEffect, useRef, useState } from "react";
+import { AlertDialog, Button, Card, Flex, Heading, Text, TextArea, TextField } from "@radix-ui/themes";
 import { type SavedText, update } from "@/lib/store";
 import { fetchArticle, searchWikipedia, type WikiHit } from "@/lib/wikipedia";
 import { starterText, useApp } from "./AppProvider";
@@ -16,6 +16,11 @@ export function TextsScreen() {
   const [name, setName] = useState("");
   const [body, setBody] = useState("");
   const [full, setFull] = useState(false);
+  const results = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (hits.length > 0) results.current?.scrollIntoView({ block: "center" });
+  }, [hits]);
 
   const choose = (id: string) => {
     update(() => ({ currentId: id }));
@@ -84,9 +89,7 @@ export function TextsScreen() {
                       {t.texts.read}
                     </Button>
                     {!text.id.startsWith("starter-") && (
-                      <Button size="4" variant="outline" color="gray" onClick={() => remove(text.id)}>
-                        {t.texts.remove}
-                      </Button>
+                      <RemoveButton title={text.title} onRemove={() => remove(text.id)} />
                     )}
                   </div>
                 </Flex>
@@ -134,7 +137,7 @@ export function TextsScreen() {
               {wiki === "empty" && t.texts.noResults}
               {wiki === "error" && t.texts.error}
             </Text>
-            <Flex direction="column" gap="2" className="block">
+            <Flex ref={results} direction="column" gap="2" className="block">
               {hits.map((hit) => (
                 <Button key={hit.pageid} size="4" variant="outline" disabled={wiki === "busy"} onClick={() => open(hit)}>
                   {hit.title}
@@ -187,5 +190,36 @@ export function TextsScreen() {
         </>
       )}
     </Screen>
+  );
+}
+
+/** Asks first: a text someone pasted in can't be brought back. */
+function RemoveButton({ title, onRemove }: { title: string; onRemove: () => void }) {
+  const { t } = useApp();
+  return (
+    <AlertDialog.Root>
+      <AlertDialog.Trigger>
+        <Button size="4" variant="outline" color="gray">
+          {t.texts.remove}
+        </Button>
+      </AlertDialog.Trigger>
+      <AlertDialog.Content maxWidth="32rem" aria-describedby={undefined}>
+        <AlertDialog.Title size="7">
+          {t.texts.remove}: {title}
+        </AlertDialog.Title>
+        <Flex gap="3" mt="5" wrap="wrap">
+          <AlertDialog.Cancel>
+            <Button size="4" variant="soft">
+              {t.settings.cancel}
+            </Button>
+          </AlertDialog.Cancel>
+          <AlertDialog.Action>
+            <Button size="4" color="red" onClick={onRemove}>
+              {t.texts.remove}
+            </Button>
+          </AlertDialog.Action>
+        </Flex>
+      </AlertDialog.Content>
+    </AlertDialog.Root>
   );
 }

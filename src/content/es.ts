@@ -10,8 +10,8 @@ const es: Dictionary = {
     wpm: "{n} palabras por minuto",
   },
   home: {
-    sideQuestion: "¿De qué lado ve peor?",
-    sideHelp: "Pondremos los botones en el lado donde ve mejor.",
+    text: "Texto",
+    checkFirst: "Haga esta prueba antes de empezar a practicar para ver después su progreso.",
     start: "Empezar a practicar",
     continue: "Seguir practicando",
     today: "{n} de 20 minutos hoy",
@@ -23,7 +23,6 @@ const es: Dictionary = {
     settings: "Ajustes",
     about: "Información y fuentes",
   },
-  side: { left: "Izquierda", right: "Derecha", none: "No lo sé" },
   practice: {
     title: "Práctica",
     steps: [
@@ -98,7 +97,6 @@ const es: Dictionary = {
     system: "Como el dispositivo",
     light: "Claro",
     dark: "Oscuro",
-    side: "Lado donde ve peor",
     delete: "Borrar todo",
     deleteExplain: "Borra de este dispositivo sus textos, el tiempo de práctica y los resultados. No se puede deshacer.",
     deleteConfirm: "Sí, borrar",

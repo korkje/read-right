@@ -13,9 +13,9 @@ const MAX_FRAME_MS = 100;
 const clamp = (value: number, { min, max }: { min: number; max: number }) =>
   Math.min(max, Math.max(min, value));
 
-export function Player({ onStop }: { onStop: () => void }) {
+export function Player() {
   const app = useApp();
-  const { t } = app;
+  const { locale, t } = app;
   const data = useData();
   const text = currentText(app, data);
   const words = useMemo(() => splitWords(text.text), [text.text]);
@@ -74,6 +74,9 @@ export function Player({ onStop }: { onStop: () => void }) {
       if (document.hidden) setPlaying(false);
     };
     document.addEventListener("visibilitychange", pauseWhenHidden);
+    // Leaving the page doesn't run the cleanup below, so save here too.
+    const saveOnLeave = () => save(scroller.current!.position);
+    window.addEventListener("pagehide", saveOnLeave);
 
     let lock: WakeLockSentinel | null = null;
     let ended = false;
@@ -91,6 +94,7 @@ export function Player({ onStop }: { onStop: () => void }) {
       ended = true;
       cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", pauseWhenHidden);
+      window.removeEventListener("pagehide", saveOnLeave);
       void lock?.release();
       const position = scroller.current!.position;
       save(position >= words.length ? 0 : position);
@@ -109,10 +113,10 @@ export function Player({ onStop }: { onStop: () => void }) {
   const changeSize = (by: number) => update((d) => ({ size: clamp(d.size + by, SIZE) }));
 
   return (
-    <main className="player" data-side={data.side ?? "none"}>
+    <main className="player">
       <div className="player-line" ref={viewport} style={{ fontSize: data.size }}>
         {finished && (
-          <Text size="8" style={{ padding: "0 1.5rem" }}>
+          <Text size="8" align="center" style={{ flex: 1, padding: "0 1.5rem" }}>
             {t.practice.finished}
           </Text>
         )}
@@ -121,9 +125,14 @@ export function Player({ onStop }: { onStop: () => void }) {
       <div className="player-controls">
         <div className="row">
           {finished ? (
-            <Button className="primary" size="4" onClick={startOver}>
-              {t.practice.readAgain}
-            </Button>
+            <>
+              <Button asChild className="primary" size="4">
+                <a href={`/${locale}/texts/`}>{t.home.changeText}</a>
+              </Button>
+              <Button size="4" variant="soft" onClick={startOver}>
+                {t.practice.readAgain}
+              </Button>
+            </>
           ) : (
             <>
               <Button className="primary" size="4" onClick={() => setPlaying(!playing)}>
@@ -134,32 +143,34 @@ export function Player({ onStop }: { onStop: () => void }) {
               </Button>
             </>
           )}
-          <Button size="4" variant="soft" onClick={onStop}>
-            {t.common.stop}
+          <Button asChild size="4" variant="soft">
+            <a href={`/${locale}/`}>{t.common.stop}</a>
           </Button>
         </div>
-        <div className="row">
-          <div className="group" role="group" aria-label={t.practice.speed}>
-            <Text size="5">
-              {t.practice.speed}: {data.speed}
-            </Text>
-            <Button size="4" variant="outline" disabled={data.speed <= SPEED.min} onClick={() => changeSpeed(-SPEED.step)}>
-              {t.practice.slower}
-            </Button>
-            <Button size="4" variant="outline" disabled={data.speed >= SPEED.max} onClick={() => changeSpeed(SPEED.step)}>
-              {t.practice.faster}
-            </Button>
+        {!finished && (
+          <div className="row">
+            <div className="group" role="group" aria-label={t.practice.speed}>
+              <Text size="5">
+                {t.practice.speed}: {data.speed}
+              </Text>
+              <Button size="4" variant="outline" disabled={data.speed <= SPEED.min} onClick={() => changeSpeed(-SPEED.step)}>
+                {t.practice.slower}
+              </Button>
+              <Button size="4" variant="outline" disabled={data.speed >= SPEED.max} onClick={() => changeSpeed(SPEED.step)}>
+                {t.practice.faster}
+              </Button>
+            </div>
+            <div className="group" role="group" aria-label={t.practice.size}>
+              <Text size="5">{t.practice.size}</Text>
+              <Button size="4" variant="outline" disabled={data.size <= SIZE.min} onClick={() => changeSize(-SIZE.step)}>
+                {t.practice.smaller}
+              </Button>
+              <Button size="4" variant="outline" disabled={data.size >= SIZE.max} onClick={() => changeSize(SIZE.step)}>
+                {t.practice.larger}
+              </Button>
+            </div>
           </div>
-          <div className="group" role="group" aria-label={t.practice.size}>
-            <Text size="5">{t.practice.size}</Text>
-            <Button size="4" variant="outline" disabled={data.size <= SIZE.min} onClick={() => changeSize(-SIZE.step)}>
-              {t.practice.smaller}
-            </Button>
-            <Button size="4" variant="outline" disabled={data.size >= SIZE.max} onClick={() => changeSize(SIZE.step)}>
-              {t.practice.larger}
-            </Button>
-          </div>
-        </div>
+        )}
         <div className="row">
           <Text size="5">
             {today >= DAILY_GOAL_MS

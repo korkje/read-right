@@ -4,7 +4,6 @@ import { dayKey, isCheckDue } from "@/lib/store";
 import { currentText, useApp } from "./AppProvider";
 import { LanguageSelect } from "./LanguageSelect";
 import { Screen } from "./Screen";
-import { SideChoice } from "./SideChoice";
 
 export function HomeScreen() {
   const app = useApp();
@@ -12,53 +11,51 @@ export function HomeScreen() {
   return (
     <Screen>
       {(data) => {
-        if (data.side === null) {
-          return (
-            <>
-              <Heading as="h1" size="8">
-                Read-Right
-              </Heading>
-              <Text size="6">{t.common.tagline}</Text>
-              <Heading as="h2" size="7">
-                {t.home.sideQuestion}
-              </Heading>
-              <Text size="5">{t.home.sideHelp}</Text>
-              <SideChoice value={null} />
-              <LanguageSelect />
-            </>
-          );
-        }
         const text = currentText(app, data);
         const started = (data.positions[text.id] ?? 0) > 0;
         const minutes = Math.floor((data.days[dayKey()] ?? 0) / 60_000);
-        const due = isCheckDue(data);
+        const neverChecked = data.checks.length === 0;
+        const suggestion = neverChecked
+          ? t.home.checkFirst
+          : isCheckDue(data)
+            ? t.home.checkDue
+            : null;
         return (
           <>
-            <Heading as="h1" size="8">
-              Read-Right
-            </Heading>
+            <Flex direction="column" gap="2">
+              <Heading as="h1" size="8">
+                Read-Right
+              </Heading>
+              <Text size="5">{t.common.tagline}</Text>
+            </Flex>
             <Flex direction="column" gap="3" className="block">
-              <Text size="6">{fill(t.home.today, { n: minutes })}</Text>
+              <Heading as="h2" size="6">
+                {t.practice.title}
+              </Heading>
+              <Text size="5">{fill(t.home.today, { n: minutes })}</Text>
+              <Text size="5">
+                {t.home.text}: <strong>{text.title}</strong>
+              </Text>
               <Button asChild size="4">
-                <a href={`/${locale}/practice/`}>
-                  {started ? t.home.continue : t.home.start}
-                </a>
+                <a href={`/${locale}/practice/`}>{started ? t.home.continue : t.home.start}</a>
               </Button>
-              <Text size="5">{text.title}</Text>
               <Button asChild size="4" variant="soft">
                 <a href={`/${locale}/texts/`}>{t.home.changeText}</a>
               </Button>
             </Flex>
             <Flex direction="column" gap="3" className="block">
-              {due && (
-                <Callout.Root size="3">
-                  <Callout.Text size="5">{t.home.checkDue}</Callout.Text>
+              <Heading as="h2" size="6">
+                {t.check.title}
+              </Heading>
+              {suggestion && (
+                <Callout.Root size="2" highContrast>
+                  <Callout.Text size="5">{suggestion}</Callout.Text>
                 </Callout.Root>
               )}
+              <Text size="5">{t.home.checkHint}</Text>
               <Button asChild size="4" variant="soft">
                 <a href={`/${locale}/check/`}>{t.home.check}</a>
               </Button>
-              <Text size="4">{t.home.checkHint}</Text>
             </Flex>
             <div className="row">
               <Button asChild size="4" variant="outline">
@@ -70,6 +67,7 @@ export function HomeScreen() {
               <Button asChild size="4" variant="outline">
                 <a href={`/${locale}/about/`}>{t.home.about}</a>
               </Button>
+              <LanguageSelect />
             </div>
           </>
         );

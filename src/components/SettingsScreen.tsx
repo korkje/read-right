@@ -4,7 +4,6 @@ import { clearAll } from "@/lib/store";
 import { useApp } from "./AppProvider";
 import { LanguageSelect } from "./LanguageSelect";
 import { Screen } from "./Screen";
-import { SideChoice } from "./SideChoice";
 
 const APPEARANCES = ["system", "light", "dark"] as const;
 
@@ -13,7 +12,7 @@ export function SettingsScreen() {
   const { theme, setTheme } = useTheme();
   return (
     <Screen title={t.settings.title}>
-      {(data) => (
+      {() => (
         <>
           <Flex direction="column" gap="3" align="start">
             <Heading as="h2" size="6">
@@ -38,12 +37,6 @@ export function SettingsScreen() {
                 </Button>
               ))}
             </div>
-          </Flex>
-          <Flex direction="column" gap="3">
-            <Heading as="h2" size="6">
-              {t.settings.side}
-            </Heading>
-            <SideChoice value={data.side} />
           </Flex>
           <div className="row">
             <AlertDialog.Root>

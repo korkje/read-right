@@ -1,7 +1,6 @@
 import { useSyncExternalStore } from "react";
 import type { Locale } from "./i18n";
 
-export type Side = "left" | "right" | "none";
 export type SavedText = { id: string; title: string; text: string; source?: string };
 export type Check = {
   at: number;
@@ -15,8 +14,6 @@ export type Check = {
 };
 
 export type Data = {
-  /** The side where vision is missing. Null until the person has answered. */
-  side: Side | null;
   /** Practice speed in words per minute. */
   speed: number;
   /** Practice text size in pixels. */
@@ -31,7 +28,6 @@ export type Data = {
 };
 
 export const DEFAULTS: Data = {
-  side: null,
   speed: 80,
   size: 56,
   texts: [],

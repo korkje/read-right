@@ -1,10 +1,11 @@
-export const LOCALES = ["en", "nb", "sv", "da", "de", "nl", "fr", "es"] as const;
+export const LOCALES = ["en", "nb", "nn", "sv", "da", "de", "nl", "fr", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /** Each language in its own words, so it can be found from any other one. */
 export const LOCALE_NAMES: Record<Locale, string> = {
   en: "English",
-  nb: "Norsk",
+  nb: "Norsk bokmål",
+  nn: "Norsk nynorsk",
   sv: "Svenska",
   da: "Dansk",
   de: "Deutsch",
@@ -21,7 +22,7 @@ export function isLocale(value: string): value is Locale {
 export function matchLocale(preferred: readonly string[]): Locale {
   for (const tag of preferred) {
     const base = tag.toLowerCase().split("-")[0];
-    if (base === "no" || base === "nn") return "nb";
+    if (base === "no") return "nb";
     if (isLocale(base)) return base;
   }
   return "en";

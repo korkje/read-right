@@ -7,6 +7,7 @@ import es from "./es";
 import fr from "./fr";
 import nb from "./nb";
 import nl from "./nl";
+import nn from "./nn";
 import sv from "./sv";
 
-export const dictionaries: Record<Locale, Dictionary> = { en, nb, sv, da, de, nl, fr, es };
+export const dictionaries: Record<Locale, Dictionary> = { en, nb, nn, sv, da, de, nl, fr, es };
