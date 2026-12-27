@@ -288,6 +288,9 @@ astro-island:empty::after {
   line-height: 1.5;
   will-change: transform;
 }
+.player-track .passed {
+  opacity: 0.4;
+}
 .player-track[hidden] {
   display: none;
 }

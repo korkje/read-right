@@ -14,6 +14,8 @@ export class Scroller {
   private chunks: Chunk[] = [];
   private nextWord = 0;
   private x = 0;
+  /** Where this reading began. Words before it are only shown for context. */
+  private from = 0;
 
   constructor(
     private viewport: HTMLElement,
@@ -21,23 +23,25 @@ export class Scroller {
     private words: string[],
   ) {}
 
-  /** Shows the text from `word`, a little in from the side it enters on. */
+  /** Goes on from `word`, past mid-screen, with the words before it faded. */
   seek(word: number): void {
     this.track.replaceChildren();
     this.chunks = [];
-    this.nextWord = Math.max(0, Math.min(word, this.words.length - 1));
+    this.from = Math.max(0, Math.min(word, this.words.length - 1));
+    this.nextWord = this.from;
     this.x = this.viewport.clientWidth * 0.6;
     this.fill();
+    this.fillLeft();
     this.draw();
   }
 
-  /** Index of the first word still on screen. */
+  /** Index of the first word still on screen, not counting the faded ones. */
   get position(): number {
     let left = this.x;
     for (const chunk of this.chunks) {
       if (left + chunk.width > 0) {
         const passed = Math.max(0, -left / chunk.width);
-        return chunk.start + Math.floor(passed * chunk.count);
+        return Math.max(this.from, chunk.start + Math.floor(passed * chunk.count));
       }
       left += chunk.width;
     }
@@ -74,14 +78,7 @@ export class Scroller {
       chunk.width = width;
     }
     this.x += shift;
-    // Smaller text leaves room at the left for words that had already passed.
-    while (this.x > 0 && this.chunks.length > 0 && this.chunks[0].start > 0) {
-      const end = this.chunks[0].start;
-      const start = Math.max(0, end - WORDS_PER_CHUNK);
-      const chunk = this.chunk(start, end, (el) => this.track.prepend(el));
-      this.chunks.unshift(chunk);
-      this.x -= chunk.width;
-    }
+    this.fillLeft();
     this.fill();
     this.draw();
   }
@@ -90,8 +87,20 @@ export class Scroller {
     const words = this.words.slice(start, end);
     const el = document.createElement("span");
     el.textContent = words.join(" ") + " ";
+    if (start < this.from) el.className = "passed";
     place(el);
     return { el, start, count: words.length, width: el.getBoundingClientRect().width };
+  }
+
+  /** Puts back earlier words where there is room for them at the left. */
+  private fillLeft(): void {
+    while (this.x > 0 && this.chunks.length > 0 && this.chunks[0].start > 0) {
+      const end = this.chunks[0].start;
+      const start = Math.max(0, end - WORDS_PER_CHUNK);
+      const chunk = this.chunk(start, end, (el) => this.track.prepend(el));
+      this.chunks.unshift(chunk);
+      this.x -= chunk.width;
+    }
   }
 
   private fill(): void {
