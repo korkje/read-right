@@ -1,0 +1,37 @@
+import { describe, expect, it } from "vitest";
+import { fill, matchLocale } from "./i18n";
+import { DEFAULTS, isCheckDue } from "./store";
+import { cleanExtract, countWords, wordsPerMinute } from "./text";
+
+describe("matchLocale", () => {
+  it("takes the first supported language", () => {
+    expect(matchLocale(["fi-FI", "sv-SE", "en"])).toBe("sv");
+  });
+  it("treats every Norwegian tag as Norwegian", () => {
+    for (const tag of ["no", "nn-NO", "nb-NO"]) expect(matchLocale([tag])).toBe("nb");
+  });
+  it("falls back to English", () => {
+    expect(matchLocale(["ja"])).toBe("en");
+  });
+});
+
+it("fills placeholders", () => {
+  expect(fill("{n} of 3 {x}", { n: 0 })).toBe("0 of 3 {x}");
+});
+
+it("measures reading speed", () => {
+  expect(countWords("Est-elle allée au café ?")).toBe(4);
+  expect(wordsPerMinute(50, 30_000)).toBe(100);
+});
+
+it("removes headings from Wikipedia text", () => {
+  expect(cleanExtract("Intro.\n\n\n== History ==\nMore.\n=== See also ===\n")).toBe("Intro. More.");
+});
+
+it("asks for a new check after five more hours of practice", () => {
+  const hour = 3_600_000;
+  const check = { at: 0, locale: "nb" as const, wpm: 100, correct: 3, practicedMs: 2 * hour, set: 0 as const };
+  expect(isCheckDue({ ...DEFAULTS, days: { a: 9 * hour } })).toBe(false);
+  expect(isCheckDue({ ...DEFAULTS, days: { a: 6 * hour }, checks: [check] })).toBe(false);
+  expect(isCheckDue({ ...DEFAULTS, days: { a: 7 * hour }, checks: [check] })).toBe(true);
+});

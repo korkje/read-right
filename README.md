@@ -1,0 +1,50 @@
+# Next Word
+
+Reading practice for people who are missing part of their field of vision
+(hemianopic alexia). A line of text moves from right to left, and a separate
+check measures reading speed on ordinary, still text.
+
+"Next Word" is a working title; the folder is called `read-right` after the UCL
+program that inspired it.
+
+## Commands
+
+- `npm run dev`: development server
+- `npm test`, `npm run typecheck`, `npm run lint`
+- `npm run preview`: build, then serve it the way Cloudflare will
+- `npm run deploy`: build and deploy to Cloudflare
+
+## How it is built
+
+- Astro builds one static page per language and screen. Each page is a single
+  React island (`src/components/App.tsx`) using Radix UI Themes and
+  `next-themes`. Cloudflare serves the files; there is no server code.
+- **No accounts or database.** Everything is in the browser's `localStorage`
+  (`src/lib/store.ts`). It is health data, and nothing needs it elsewhere.
+- **Languages** are one file each in `src/content`. To add one: write the file,
+  then add it to `src/content/index.ts` and `src/lib/i18n.ts`. The tests check
+  that nothing is missing. Right-to-left scripts also need the scroll direction
+  reversed in `src/lib/scroller.ts`.
+- **Layout:** no header, and the controls sit on the side the person sees best.
+  The practice screen is exactly as tall as the visible screen.
+
+The translations and check texts were written by an AI and need review by native
+speakers. The check texts are not standardised, so compare a person only with
+themselves, in the same language.
+
+## What it takes from the research
+
+From Woodhead, Ong and Leff, [Web-based therapy for hemianopic alexia is
+syndrome-specific](https://discovery.ucl.ac.uk/id/eprint/1514493/):
+
+- text scrolling right to left, for loss on either side
+- user-controlled speed and content, about 20 minutes a day
+- a check of three still texts of about 49 words, each followed by a yes/no
+  question, repeated after every 5 hours of practice
+
+Left out: the visual field test, which needs clinical validation. Unlike the
+study, the first check is three texts, not six.
+
+This is an independent project, not made or approved by UCL. It is not a medical
+device. Offering it to the public as a treatment could make it one under the EU
+MDR, so look into that first.

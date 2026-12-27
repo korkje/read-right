@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "next-word",
+  "compatibility_date": "2026-08-01",
+  // Static files only, no Worker script.
+  "assets": { "directory": "dist", "not_found_handling": "404-page" },
+  // ola.dev is in Ola's personal Cloudflare account. The zone also redirects
+  // *.ola.dev to the tailnet, and that rule has to leave this name out.
+  "routes": [{ "pattern": "read-right.ola.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

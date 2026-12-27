@@ -1,0 +1,32 @@
+---
+import { LOCALE_NAMES, LOCALES } from "@/lib/i18n";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Next Word</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      import { isLocale, matchLocale } from "@/lib/i18n";
+      import { LOCALE_KEY } from "@/lib/store";
+
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem(LOCALE_KEY);
+      } catch {
+        // Storage is blocked; go by the browser's languages.
+      }
+      const locale = saved && isLocale(saved) ? saved : matchLocale(navigator.languages);
+      window.location.replace(`/${locale}/`);
+    </script>
+  </head>
+  <body style="font: 1.5rem system-ui, sans-serif; margin: 1.5rem">
+    <!-- Only seen if the script above can't run. -->
+    {LOCALES.map((locale) => <p><a href={`/${locale}/`} lang={locale}>{LOCALE_NAMES[locale]}</a></p>)}
+  </body>
+</html>

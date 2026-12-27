@@ -1,0 +1,49 @@
+---
+import "@radix-ui/themes/styles.css";
+import "@/styles/global.css";
+import { App, PAGES } from "@/components/App";
+import { dictionaries } from "@/content";
+import { LOCALES } from "@/lib/i18n";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) =>
+    PAGES.map((page) => ({
+      params: { locale, page: page === "home" ? undefined : page },
+      props: { locale, page },
+    })),
+  );
+}
+
+const { locale, page } = Astro.props;
+const t = dictionaries[locale];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={t.common.tagline} />
+    <title>Next Word</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script is:inline>
+      // Sets the appearance before the first paint, from the key next-themes
+      // writes, so that a dark screen never flashes white.
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (e) {}
+        var dark =
+          stored === "dark" ||
+          (stored !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.add(dark ? "dark" : "light");
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      })();
+    </script>
+  </head>
+  <body>
+    <App client:only="react" locale={locale} t={t} page={page} />
+  </body>
+</html>

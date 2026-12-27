@@ -1,0 +1,129 @@
+import { useSyncExternalStore } from "react";
+import type { Locale } from "./i18n";
+
+export type Side = "left" | "right" | "none";
+export type SavedText = { id: string; title: string; text: string; source?: string };
+export type Check = {
+  at: number;
+  locale: Locale;
+  wpm: number;
+  correct: number;
+  /** Total practice time when the check was taken. */
+  practicedMs: number;
+  /** Which three of the six texts were used. */
+  set: 0 | 1;
+};
+
+export type Data = {
+  /** The side where vision is missing. Null until the person has answered. */
+  side: Side | null;
+  /** Practice speed in words per minute. */
+  speed: number;
+  /** Practice text size in pixels. */
+  size: number;
+  texts: SavedText[];
+  currentId: string | null;
+  /** Word index reached in each text. */
+  positions: Record<string, number>;
+  /** Practice milliseconds per local date (YYYY-MM-DD). */
+  days: Record<string, number>;
+  checks: Check[];
+};
+
+export const DEFAULTS: Data = {
+  side: null,
+  speed: 80,
+  size: 56,
+  texts: [],
+  currentId: null,
+  positions: {},
+  days: {},
+  checks: [],
+};
+
+export const SPEED = { min: 20, max: 300, step: 10 };
+export const SIZE = { min: 32, max: 128, step: 8 };
+export const DAILY_GOAL_MS = 20 * 60_000;
+export const CHECK_INTERVAL_MS = 5 * 60 * 60_000;
+
+const KEY = "next-word";
+export const LOCALE_KEY = "next-word-locale";
+
+let current: Data | null = null;
+const listeners = new Set<() => void>();
+
+function read(): Data {
+  if (current) return current;
+  try {
+    const raw = localStorage.getItem(KEY);
+    current = raw ? { ...DEFAULTS, ...(JSON.parse(raw) as Partial<Data>) } : DEFAULTS;
+  } catch {
+    current = DEFAULTS;
+  }
+  return current;
+}
+
+/** Saves a change. Returns false, changing nothing, if storage refused it. */
+export function update(change: (data: Data) => Partial<Data>): boolean {
+  const before = read();
+  const next = { ...before, ...change(before) };
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    return false;
+  }
+  current = next;
+  listeners.forEach((listener) => listener());
+  return true;
+}
+
+export function clearAll(): void {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    // Storage is blocked, so nothing was stored either.
+  }
+  current = DEFAULTS;
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener: () => void): () => void {
+  const onStorage = (event: StorageEvent) => {
+    if (event.key !== KEY && event.key !== null) return;
+    current = null;
+    listener();
+  };
+  listeners.add(listener);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+/** The saved data. Screens only render in the browser, so it is always there. */
+export function useData(): Data {
+  return useSyncExternalStore(subscribe, read);
+}
+
+export function dayKey(date = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+export function totalPractice(data: Data): number {
+  return Object.values(data.days).reduce((sum, ms) => sum + ms, 0);
+}
+
+export function isCheckDue(data: Data): boolean {
+  const last = data.checks.at(-1);
+  return last !== undefined && totalPractice(data) - last.practicedMs >= CHECK_INTERVAL_MS;
+}
+
+export function saveLocale(locale: Locale): void {
+  try {
+    localStorage.setItem(LOCALE_KEY, locale);
+  } catch {
+    // The choice then only lasts as long as the address does.
+  }
+}
