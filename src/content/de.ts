@@ -1,3 +1,4 @@
+import { stories } from "./stories/de";
 import type { Dictionary } from "./types";
 
 const de: Dictionary = {
@@ -123,6 +124,7 @@ const de: Dictionary = {
     title: "Der Schlüssel zur Hütte",
     text: "Jeden Sommer ruderte Ingrid zu der kleinen Insel, auf der ihre Familie eine Hütte hatte. Der Schlüssel hing immer an einem Nagel unter der Treppe. In diesem Jahr war der Nagel leer. Sie suchte unter der Fußmatte, im Holzschuppen und in den alten Stiefeln an der Tür. Da hörte sie ein Geräusch vom Dach. Eine Elster saß am Schornstein und hatte etwas Glänzendes im Schnabel. Ingrid legte ein Stück Brot auf die Treppe und setzte sich hin, um zu warten. Nach einer Weile flog der Vogel herunter, ließ den Schlüssel fallen und nahm das Brot. Seitdem liegt immer eine Scheibe Brot auf der Treppe, und der Schlüssel hängt immer an seinem Nagel.",
   },
+  stories,
   checkTexts: [
     { text: "Anna geht jeden Samstagmorgen auf den Markt. Sie kauft Brot, Äpfel und einen kleinen Strauß Blumen. Letzte Woche regnete es so stark, dass die meisten Stände geschlossen waren. Da ging sie stattdessen in das Café an der Ecke und sprach zwei Stunden lang mit einem alten Freund.", question: "Ging Anna in das Café?", answer: true },
     { text: "Unser Nachbar hat einen braunen Hund, der Max heißt. Jeden Nachmittag wartet er am Tor, bis die Kinder aus der Schule kommen. Eines Tages lief er auf die Straße und war die ganze Nacht weg. Am Morgen saß er auf der Treppe, nass und sehr hungrig.", question: "War der Hund eine ganze Woche weg?", answer: false },

@@ -109,8 +109,8 @@ export type Dictionary = {
   };
   /** The text everyone starts with. */
   starter: { title: string; text: string };
-  /** More to read. Not every language has any yet. */
-  stories?: Story[];
+  /** More to read. Each language has its own. */
+  stories: Story[];
   /** Six texts: checks alternate between the first three and the last three. */
   checkTexts: CheckText[];
 };

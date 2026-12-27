@@ -22,7 +22,7 @@ function starterText({ locale, t }: App): SavedText {
 
 /** Every text there is to read, in the order they are listed. */
 export function allTexts(app: App, data: Data): SavedText[] {
-  const stories = (app.t.stories ?? []).map((story) => ({
+  const stories = app.t.stories.map((story) => ({
     ...story,
     id: `story-${app.locale}-${story.id}`,
   }));

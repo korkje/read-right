@@ -1,3 +1,4 @@
+import { stories } from "./stories/sv";
 import type { Dictionary } from "./types";
 
 const sv: Dictionary = {
@@ -123,6 +124,7 @@ const sv: Dictionary = {
     title: "Nyckeln till stugan",
     text: "Varje sommar rodde Ingrid ut till den lilla ön där familjen hade en stuga. Nyckeln hängde alltid på en spik under trappan. I år var spiken tom. Hon letade under dörrmattan, i vedboden och i de gamla stövlarna vid dörren. Då hörde hon ett ljud från taket. En skata satt vid skorstenen med något blankt i näbben. Ingrid lade en brödbit på trappan och satte sig ner för att vänta. Efter en stund flög fågeln ner, släppte nyckeln och tog brödet. Sedan dess har det alltid legat en brödskiva på trappan, och nyckeln har alltid hängt på sin spik.",
   },
+  stories,
   checkTexts: [
     { text: "Anna går till torget varje lördagsmorgon. Hon köper bröd, äpplen och en liten bukett blommor. Förra veckan regnade det så mycket att de flesta stånden var stängda. Då gick hon till kaféet på hörnet i stället, och pratade med en gammal vän i två timmar.", question: "Gick Anna till kaféet?", answer: true },
     { text: "Vår granne har en brun hund som heter Max. Varje eftermiddag väntar han vid grinden på att barnen ska komma hem från skolan. En dag sprang han ut på vägen och var borta hela natten. På morgonen satt han på trappan, våt och väldigt hungrig.", question: "Var hunden borta i en hel vecka?", answer: false },

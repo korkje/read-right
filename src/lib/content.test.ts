@@ -17,9 +17,9 @@ describe.each(LOCALES)("%s", (locale) => {
   const dictionary = dictionaries[locale];
 
   it("has the same strings and placeholders as English", () => {
-    // Stories are optional, and each language has its own.
+    // Each language has its own stories.
     const own = new Map(strings(dictionary).filter(([path]) => !path.startsWith("/stories/")));
-    const english = strings(en);
+    const english = strings(en).filter(([path]) => !path.startsWith("/stories/"));
     expect([...own.keys()].sort()).toEqual(english.map(([path]) => path).sort());
     for (const [path, text] of english) {
       expect(own.get(path)?.trim(), path).toBeTruthy();
@@ -27,8 +27,9 @@ describe.each(LOCALES)("%s", (locale) => {
     }
   });
 
-  it("has stories with different ids", () => {
-    const ids = (dictionary.stories ?? []).map((story) => story.id);
+  it("has at least three stories, with different ids", () => {
+    const ids = dictionary.stories.map((story) => story.id);
+    expect(ids.length).toBeGreaterThanOrEqual(3);
     expect(new Set(ids).size).toBe(ids.length);
   });
 

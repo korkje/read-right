@@ -1,3 +1,4 @@
+import { stories } from "./stories/da";
 import type { Dictionary } from "./types";
 
 const da: Dictionary = {
@@ -123,6 +124,7 @@ const da: Dictionary = {
     title: "Nøglen til hytten",
     text: "Hver sommer roede Ingrid ud til den lille ø, hvor familien havde en hytte. Nøglen hang altid på et søm under trappen. I år var sømmet tomt. Hun ledte under dørmåtten, i brændeskuret og i de gamle støvler ved døren. Så hørte hun en lyd fra taget. En skade sad ved skorstenen med noget blankt i næbbet. Ingrid lagde et stykke brød på trappen og satte sig ned for at vente. Efter et stykke tid fløj fuglen ned, slap nøglen og tog brødet. Siden har der altid ligget en skive brød på trappen, og nøglen har altid hængt på sit søm.",
   },
+  stories,
   checkTexts: [
     { text: "Anna går på torvet hver lørdag morgen. Hun køber brød, æbler og en lille buket blomster. I sidste uge regnede det så meget, at de fleste boder var lukket. Så gik hun på caféen på hjørnet i stedet og talte med en gammel ven i to timer.", question: "Gik Anna på caféen?", answer: true },
     { text: "Vores nabo har en brun hund, der hedder Max. Hver eftermiddag venter han ved lågen på, at børnene kommer hjem fra skole. En dag løb han ud på vejen og var væk hele natten. Om morgenen sad han på trappen, våd og meget sulten.", question: "Var hunden væk i en hel uge?", answer: false },

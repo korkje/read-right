@@ -1,3 +1,4 @@
+import { stories } from "./stories/nl";
 import type { Dictionary } from "./types";
 
 const nl: Dictionary = {
@@ -123,6 +124,7 @@ const nl: Dictionary = {
     title: "De sleutel van het huisje",
     text: "Elke zomer roeide Ingrid naar het kleine eiland waar haar familie een huisje had. De sleutel hing altijd aan een spijker onder de trap. Dit jaar was de spijker leeg. Ze zocht onder de deurmat, in de houtschuur en in de oude laarzen bij de deur. Toen hoorde ze een geluid op het dak. Een ekster zat bij de schoorsteen met iets glimmends in zijn snavel. Ingrid legde een stuk brood op de stoep en ging zitten wachten. Na een tijdje vloog de vogel naar beneden, liet de sleutel vallen en pakte het brood. Sindsdien ligt er altijd een boterham op de stoep, en hangt de sleutel altijd aan zijn spijker.",
   },
+  stories,
   checkTexts: [
     { text: "Anna gaat elke zaterdagochtend naar de markt. Ze koopt brood, appels en een klein bosje bloemen. Vorige week regende het zo hard dat de meeste kramen gesloten waren. Toen ging ze naar het café op de hoek, en praatte ze twee uur lang met een oude vriend.", question: "Ging Anna naar het café?", answer: true },
     { text: "Onze buurman heeft een bruine hond die Max heet. Elke middag wacht hij bij het hek tot de kinderen uit school komen. Op een dag rende hij de weg op en was hij de hele nacht weg. In de ochtend zat hij op de stoep, nat en erg hongerig.", question: "Was de hond een hele week weg?", answer: false },

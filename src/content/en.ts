@@ -1,3 +1,4 @@
+import { stories } from "./stories/en";
 import type { Dictionary } from "./types";
 
 const en: Dictionary = {
@@ -123,6 +124,7 @@ const en: Dictionary = {
     title: "The key to the cabin",
     text: "Every summer Ingrid rowed out to the little island where her family had a cabin. The key always hung on a nail under the stairs. This year the nail was empty. She looked under the doormat, in the woodshed and inside the old boots by the door. Then she heard a sound from the roof. A magpie was sitting by the chimney with something shiny in its beak. Ingrid put a piece of bread on the step and sat down to wait. After a while the bird flew down, dropped the key and took the bread. Since then there has always been a slice of bread on the step, and the key has always hung on its nail.",
   },
+  stories,
   checkTexts: [
     { text: "Anna goes to the market every Saturday morning. She buys bread, apples and a small bunch of flowers. Last week it rained so hard that most of the stalls were closed. She went to the café on the corner instead, and talked to an old friend for two hours.", question: "Did Anna go to the café?", answer: true },
     { text: "Our neighbour has a brown dog called Max. Every afternoon he waits by the gate for the children to come home from school. One day he ran out into the road and was gone all night. In the morning he was sitting on the steps, wet and very hungry.", question: "Was the dog gone for a whole week?", answer: false },

@@ -1,3 +1,4 @@
+import { stories } from "./stories/fr";
 import type { Dictionary } from "./types";
 
 const fr: Dictionary = {
@@ -123,6 +124,7 @@ const fr: Dictionary = {
     title: "La clé du chalet",
     text: "Chaque été, Ingrid ramait jusqu'à la petite île où sa famille avait un chalet. La clé était toujours accrochée à un clou sous l'escalier. Cette année, le clou était vide. Elle chercha sous le paillasson, dans la remise à bois et dans les vieilles bottes près de la porte. Puis elle entendit un bruit sur le toit. Une pie était posée près de la cheminée avec quelque chose de brillant dans le bec. Ingrid posa un morceau de pain sur la marche et s'assit pour attendre. Au bout d'un moment, l'oiseau descendit, lâcha la clé et prit le pain. Depuis, il y a toujours une tranche de pain sur la marche, et la clé est toujours à son clou.",
   },
+  stories,
   checkTexts: [
     { text: "Anna va au marché tous les samedis matin. Elle achète du pain, des pommes et un petit bouquet de fleurs. La semaine dernière, il pleuvait si fort que la plupart des étals étaient fermés. Elle est allée au café du coin et a parlé avec un vieil ami pendant deux heures.", question: "Anna est-elle allée au café ?", answer: true },
     { text: "Notre voisin a un chien brun qui s'appelle Max. Chaque après-midi, il attend près du portail que les enfants rentrent de l'école. Un jour, il a couru sur la route et a disparu toute la nuit. Le matin, il était assis sur les marches, mouillé et très affamé.", question: "Le chien a-t-il disparu pendant une semaine entière ?", answer: false },

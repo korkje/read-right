@@ -39,10 +39,12 @@ A push to `main` runs the checks and then deploys.
 - **Layout:** no header, one centred column, and big buttons with words on them.
   The practice screen is exactly as tall as the visible screen.
 
-The stories in `src/content/stories` are folk tales collected by Asbjørnsen and
-Moe (public domain), retold in modern Norwegian for this project and with a few
-gruesome details left out. Bokmål and Nynorsk have the same six. For the other
-languages there is only the short starter text, plus Wikipedia and your own.
+The stories in `src/content/stories` are retold in modern language for this
+project, with a few gruesome details left out. They come from folk tales and
+authors in the public domain: Asbjørnsen and Moe (Bokmål and Nynorsk), Joseph
+Jacobs and Robert Southey (English), Swedish folk tales and Zacharias Topelius,
+H.C. Andersen (Danish), the Brothers Grimm (German), Dutch legends, Charles
+Perrault (French), and Fernán Caballero, Lope de Rueda and Samaniego (Spanish).
 
 The translations, stories and check texts were written by an AI and need review by native
 speakers. The check texts are not standardised, so compare a person only with

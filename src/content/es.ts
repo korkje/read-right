@@ -1,3 +1,4 @@
+import { stories } from "./stories/es";
 import type { Dictionary } from "./types";
 
 const es: Dictionary = {
@@ -123,6 +124,7 @@ const es: Dictionary = {
     title: "La llave de la cabaña",
     text: "Cada verano, Ingrid remaba hasta la pequeña isla donde su familia tenía una cabaña. La llave siempre colgaba de un clavo debajo de la escalera. Este año el clavo estaba vacío. Buscó debajo del felpudo, en la leñera y dentro de las botas viejas junto a la puerta. Entonces oyó un ruido en el tejado. Una urraca estaba junto a la chimenea con algo brillante en el pico. Ingrid puso un trozo de pan en el escalón y se sentó a esperar. Al cabo de un rato, el pájaro bajó, soltó la llave y cogió el pan. Desde entonces siempre hay una rebanada de pan en el escalón, y la llave siempre cuelga de su clavo.",
   },
+  stories,
   checkTexts: [
     { text: "Ana va al mercado todos los sábados por la mañana. Compra pan, manzanas y un pequeño ramo de flores. La semana pasada llovió tanto que la mayoría de los puestos estaban cerrados. Entonces fue al café de la esquina y habló con un viejo amigo durante dos horas.", question: "¿Fue Ana al café?", answer: true },
     { text: "Nuestro vecino tiene un perro marrón que se llama Max. Cada tarde espera junto a la verja a que los niños vuelvan de la escuela. Un día salió corriendo a la calle y no volvió en toda la noche. Por la mañana estaba sentado en la escalera, mojado y con mucha hambre.", question: "¿Estuvo fuera el perro una semana entera?", answer: false },
