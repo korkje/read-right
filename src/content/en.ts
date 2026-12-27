@@ -115,6 +115,7 @@ const en: Dictionary = {
     cancel: "Cancel",
   },
   install: {
+    offer: "Use Read-Right as an app, even offline",
     title: "Install as an app",
     why: "It then opens like any other app, and works without a connection.",
     button: "Install",

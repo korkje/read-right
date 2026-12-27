@@ -1,8 +1,8 @@
 import { Button, Callout, Flex, Heading, Link, Text } from "@radix-ui/themes";
 import { BookOpen, ChartLine, Info, Play, Settings, Timer } from "lucide-react";
-import { checkReason, update } from "@/lib/store";
+import { checkReason } from "@/lib/store";
 import { currentText, useApp } from "./AppProvider";
-import { Install } from "./Install";
+import { InstallBanner } from "./Install";
 import { Screen } from "./Screen";
 import { Today } from "./Today";
 
@@ -60,6 +60,7 @@ export function HomeScreen() {
         );
         return (
           <>
+            <InstallBanner />
             <Flex direction="column" gap="2" className="intro">
               <Heading as="h1" size="8">
                 Read-Right
@@ -94,10 +95,6 @@ export function HomeScreen() {
                 </a>
               </Button>
             </div>
-            {/* Last, because it can appear after the rest and must not move it. */}
-            {!data.installHidden && (
-              <Install onHide={() => update(() => ({ installHidden: true }))} />
-            )}
           </>
         );
       }}

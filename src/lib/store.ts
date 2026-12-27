@@ -37,7 +37,7 @@ export type Data = {
   /** Practice milliseconds per local date (YYYY-MM-DD). */
   days: Record<string, number>;
   checks: Check[];
-  /** The front page's offer to install the app has been turned down. */
+  /** The front page no longer offers to install the app. */
   installHidden: boolean;
 };
 

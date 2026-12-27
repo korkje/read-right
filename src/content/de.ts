@@ -115,6 +115,7 @@ const de: Dictionary = {
     cancel: "Abbrechen",
   },
   install: {
+    offer: "Read-Right als App nutzen, auch ohne Internet",
     title: "Als App installieren",
     why: "Dann öffnen Sie sie wie andere Apps, und sie funktioniert ohne Internet.",
     button: "Installieren",

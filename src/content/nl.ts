@@ -115,6 +115,7 @@ const nl: Dictionary = {
     cancel: "Annuleren",
   },
   install: {
+    offer: "Gebruik Read-Right als app, ook zonder internet",
     title: "Installeren als app",
     why: "Dan open je hem net als andere apps, en hij werkt zonder internet.",
     button: "Installeren",

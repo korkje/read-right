@@ -115,6 +115,7 @@ const nn: Dictionary = {
     cancel: "Avbryt",
   },
   install: {
+    offer: "Bruk Read-Right som app, også utan nett",
     title: "Installer som app",
     why: "Då opnar du han som andre appar, og han verkar utan nett.",
     button: "Installer",

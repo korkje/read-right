@@ -115,6 +115,7 @@ const fr: Dictionary = {
     cancel: "Annuler",
   },
   install: {
+    offer: "Read-Right en application, même sans connexion",
     title: "Installer l'application",
     why: "Elle s'ouvre alors comme les autres applications et fonctionne sans connexion.",
     button: "Installer",

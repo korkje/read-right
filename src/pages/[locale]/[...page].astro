@@ -53,11 +53,9 @@ const t = dictionaries[locale];
       addEventListener("beforeinstallprompt", function (event) {
         event.preventDefault();
         window.installEvent = event;
-        dispatchEvent(new Event("installchange"));
       });
       addEventListener("appinstalled", function () {
         window.installed = true;
-        dispatchEvent(new Event("installchange"));
       });
     </script>
     <script is:inline>

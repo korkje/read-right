@@ -115,6 +115,7 @@ const sv: Dictionary = {
     cancel: "Avbryt",
   },
   install: {
+    offer: "Använd Read-Right som app, även utan internet",
     title: "Installera som app",
     why: "Då öppnar du den som andra appar, och den fungerar utan internet.",
     button: "Installera",

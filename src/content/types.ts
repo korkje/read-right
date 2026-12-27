@@ -101,6 +101,7 @@ export type Dictionary = {
     cancel: string;
   };
   install: {
+    offer: string;
     title: string;
     why: string;
     button: string;

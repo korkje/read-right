@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
+import { update } from "./store";
 
-type InstallEvent = Event & { prompt: () => Promise<unknown> };
+type InstallEvent = Event & { prompt: () => Promise<{ outcome: "accepted" | "dismissed" }> };
 
 declare global {
   interface Window {
@@ -10,35 +11,38 @@ declare global {
   }
 }
 
-/** How this browser installs the site, or "installed" when there is no need. */
-export type InstallWay = "installed" | "button" | "ios" | "menu";
-
-function way(): InstallWay {
-  const standalone =
-    matchMedia("(display-mode: standalone)").matches ||
-    (navigator as { standalone?: boolean }).standalone === true;
-  if (standalone || window.installed) return "installed";
-  if (window.installEvent) return "button";
-  // An iPad says it is a Mac, but no Mac has a touch screen.
-  const ios =
-    /iPhone|iPad|iPod/.test(navigator.userAgent) ||
-    (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1);
-  return ios ? "ios" : "menu";
-}
-
 function subscribe(listener: () => void): () => void {
-  window.addEventListener("installchange", listener);
-  return () => window.removeEventListener("installchange", listener);
+  window.addEventListener("appinstalled", listener);
+  return () => window.removeEventListener("appinstalled", listener);
 }
 
-export function useInstallWay(): InstallWay {
-  return useSyncExternalStore(subscribe, way);
+/** Whether this is the installed app, or it was installed just now. */
+export function useInstalled(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () =>
+      window.installed === true ||
+      matchMedia("(display-mode: standalone)").matches ||
+      (navigator as { standalone?: boolean }).standalone === true,
+  );
 }
 
-/** Opens the browser's own question. It can only be used once per page. */
-export function install(): void {
+export function isIos(): boolean {
+  return (
+    /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    // An iPad says it is a Mac, but no Mac has a touch screen.
+    (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1)
+  );
+}
+
+/** Opens the browser's own question. Returns false if it has none. */
+export function askToInstall(): boolean {
   const event = window.installEvent;
+  if (!event) return false;
+  // It can only be used once.
   window.installEvent = null;
-  void event?.prompt();
-  window.dispatchEvent(new Event("installchange"));
+  void event.prompt().then(({ outcome }) => {
+    if (outcome === "accepted") update(() => ({ installHidden: true }));
+  });
+  return true;
 }

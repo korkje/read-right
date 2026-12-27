@@ -115,6 +115,7 @@ const es: Dictionary = {
     cancel: "Cancelar",
   },
   install: {
+    offer: "Read-Right como aplicación, incluso sin conexión",
     title: "Instalar como aplicación",
     why: "Así se abre como las demás aplicaciones y funciona sin conexión.",
     button: "Instalar",
