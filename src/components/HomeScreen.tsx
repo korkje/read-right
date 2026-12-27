@@ -2,7 +2,6 @@ import { Button, Callout, Flex, Heading, Text } from "@radix-ui/themes";
 import { BookOpen, ChartLine, Info, Play, Settings, Timer } from "lucide-react";
 import { checkReason } from "@/lib/store";
 import { currentText, useApp } from "./AppProvider";
-import { LanguageSelect } from "./LanguageSelect";
 import { Screen } from "./Screen";
 import { Today } from "./Today";
 
@@ -87,7 +86,6 @@ export function HomeScreen() {
                   {t.home.about}
                 </a>
               </Button>
-              <LanguageSelect />
             </div>
           </>
         );
