@@ -39,7 +39,12 @@ A push to `main` runs the checks and then deploys.
 - **Layout:** no header, one centred column, and big buttons with words on them.
   The practice screen is exactly as tall as the visible screen.
 
-The translations and check texts were written by an AI and need review by native
+The stories in `src/content/stories` are folk tales collected by Asbjørnsen and
+Moe (public domain), retold in modern Norwegian for this project and with a few
+gruesome details left out. Bokmål and Nynorsk have the same six. For the other
+languages there is only the short starter text, plus Wikipedia and your own.
+
+The translations, stories and check texts were written by an AI and need review by native
 speakers. The check texts are not standardised, so compare a person only with
 themselves, in the same language.
 

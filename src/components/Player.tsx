@@ -1,18 +1,25 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Flex, Text } from "@radix-ui/themes";
-import { BookOpen, House, Minus, Pause, Play, Plus, RotateCcw, Timer } from "lucide-react";
-import { fill } from "@/lib/i18n";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Minus,
+  Pause,
+  Play,
+  Plus,
+  RotateCcw,
+  Timer,
+} from "lucide-react";
 import { Scroller } from "@/lib/scroller";
-import { checkReason, DAILY_GOAL_MS, dayKey, SIZE, SPEED, update, useData } from "@/lib/store";
+import { checkReason, clamp, dayKey, SIZE, SPEED, update, useData } from "@/lib/store";
 import { scrollDistance, splitWords } from "@/lib/text";
-import { currentText, useApp } from "./AppProvider";
+import { currentText, nextText, useApp } from "./AppProvider";
+import { Today } from "./Today";
 
 const SAVE_EVERY_MS = 5_000;
 /** A longer gap than this between frames means the page wasn't really showing. */
 const MAX_FRAME_MS = 100;
-
-const clamp = (value: number, { min, max }: { min: number; max: number }) =>
-  Math.min(max, Math.max(min, value));
 
 export function Player() {
   const app = useApp();
@@ -63,6 +70,7 @@ export function Player() {
       const { speed, size } = pace.current;
       if (!scroller.current!.advance(scrollDistance(speed, size, ms))) {
         // The cleanup below saves the time; the text starts over next time.
+        update((d) => ({ finished: [...new Set([...d.finished, text.id])] }));
         setFinished(true);
         setPlaying(false);
         return;
@@ -110,19 +118,39 @@ export function Player() {
     setPlaying(true);
   };
 
-  const today = data.days[dayKey()] ?? 0;
+  const next = finished ? nextText(app, data, text.id) : undefined;
   const reason = checkReason(data);
   const changeSpeed = (by: number) => update((d) => ({ speed: clamp(d.speed + by, SPEED) }));
   const changeSize = (by: number) => update((d) => ({ size: clamp(d.size + by, SIZE) }));
 
   return (
     <main className="player">
-      <div className="player-line" ref={viewport} style={{ fontSize: data.size }}>
+      <div className="player-top">
+        <Button asChild size="4" variant="soft">
+          <a href={`/${locale}/`}>
+            <ArrowLeft />
+            {t.common.back}
+          </a>
+        </Button>
+        <Today data={data} />
+      </div>
+      {/* The Pause button does the same for keyboards and screen readers. */}
+      <div
+        className="player-line"
+        ref={viewport}
+        style={{ fontSize: data.size }}
+        onClick={finished ? undefined : () => setPlaying(!playing)}
+      >
         {finished && (
           <Flex direction="column" align="center" gap="4" flexGrow="1" px="5">
             <Text size="8" align="center">
               {t.practice.finished}
             </Text>
+            {next && !reason && (
+              <Text size="6" align="center">
+                {t.practice.next}: <strong>{next.title}</strong>
+              </Text>
+            )}
             {reason && (
               <>
                 <Text size="6" align="center">
@@ -144,12 +172,24 @@ export function Player() {
         <div className="row">
           {finished ? (
             <>
-              <Button asChild className="primary" size="4" variant={reason ? "soft" : "solid"}>
-                <a href={`/${locale}/texts/`}>
-                  <BookOpen />
-                  {t.home.changeText}
-                </a>
-              </Button>
+              {next ? (
+                <Button
+                  className="primary"
+                  size="4"
+                  variant={reason ? "soft" : "solid"}
+                  onClick={() => update(() => ({ currentId: next.id }))}
+                >
+                  <ArrowRight />
+                  {t.practice.next}
+                </Button>
+              ) : (
+                <Button asChild className="primary" size="4" variant={reason ? "soft" : "solid"}>
+                  <a href={`/${locale}/texts/`}>
+                    <BookOpen />
+                    {t.home.changeText}
+                  </a>
+                </Button>
+              )}
               <Button size="4" variant="soft" onClick={startOver}>
                 <RotateCcw />
                 {t.practice.readAgain}
@@ -167,12 +207,6 @@ export function Player() {
               </Button>
             </>
           )}
-          <Button asChild size="4" variant="soft">
-            <a href={`/${locale}/`}>
-              <House />
-              {t.common.stop}
-            </a>
-          </Button>
         </div>
         {!finished && (
           <div className="row">
@@ -180,35 +214,48 @@ export function Player() {
               <Text size="5">
                 {t.practice.speed}: {data.speed}
               </Text>
-              <Button size="4" variant="outline" disabled={data.speed <= SPEED.min} onClick={() => changeSpeed(-SPEED.step)}>
+              <Button
+                size="4"
+                variant="outline"
+                disabled={data.speed <= SPEED.min}
+                onClick={() => changeSpeed(-SPEED.step)}
+              >
                 <Minus />
                 {t.practice.slower}
               </Button>
-              <Button size="4" variant="outline" disabled={data.speed >= SPEED.max} onClick={() => changeSpeed(SPEED.step)}>
+              <Button
+                size="4"
+                variant="outline"
+                disabled={data.speed >= SPEED.max}
+                onClick={() => changeSpeed(SPEED.step)}
+              >
                 <Plus />
                 {t.practice.faster}
               </Button>
             </div>
             <div className="group" role="group" aria-label={t.practice.size}>
               <Text size="5">{t.practice.size}</Text>
-              <Button size="4" variant="outline" disabled={data.size <= SIZE.min} onClick={() => changeSize(-SIZE.step)}>
+              <Button
+                size="4"
+                variant="outline"
+                disabled={data.size <= SIZE.min}
+                onClick={() => changeSize(-SIZE.step)}
+              >
                 <Minus />
                 {t.practice.smaller}
               </Button>
-              <Button size="4" variant="outline" disabled={data.size >= SIZE.max} onClick={() => changeSize(SIZE.step)}>
+              <Button
+                size="4"
+                variant="outline"
+                disabled={data.size >= SIZE.max}
+                onClick={() => changeSize(SIZE.step)}
+              >
                 <Plus />
                 {t.practice.larger}
               </Button>
             </div>
           </div>
         )}
-        <div className="row">
-          <Text size="5">
-            {today >= DAILY_GOAL_MS
-              ? t.practice.doneToday
-              : fill(t.home.today, { n: Math.floor(today / 60_000) })}
-          </Text>
-        </div>
       </div>
     </main>
   );

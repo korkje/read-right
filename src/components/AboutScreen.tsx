@@ -2,6 +2,8 @@ import { Flex, Heading, Link, Text } from "@radix-ui/themes";
 import { useApp } from "./AppProvider";
 import { Screen } from "./Screen";
 
+const REPOSITORY = "github.com/korkje/read-right";
+
 export function AboutScreen() {
   const { t } = useApp();
   const sections = [
@@ -30,6 +32,17 @@ export function AboutScreen() {
             </Link>
             . University College London.
           </Text>
+          <Flex direction="column" gap="2">
+            <Heading as="h2" size="6">
+              {t.about.contactTitle}
+            </Heading>
+            <Text size="5">{t.about.contact}</Text>
+            <Text size="5">
+              <Link href={`https://${REPOSITORY}`} target="_blank" rel="noreferrer">
+                {REPOSITORY}
+              </Link>
+            </Text>
+          </Flex>
         </>
       )}
     </Screen>

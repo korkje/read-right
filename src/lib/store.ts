@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import type { Locale } from "./i18n";
 
-export type SavedText = { id: string; title: string; text: string; source?: string };
+export type SavedText = { id: string; title: string; text: string; source?: string; credit?: string };
 export type Check = {
   at: number;
   locale: Locale;
@@ -18,10 +18,14 @@ export type Data = {
   speed: number;
   /** Practice text size in pixels. */
   size: number;
+  /** Text size in the reading test, in pixels at the browser's normal text size. */
+  checkSize: number;
   texts: SavedText[];
   currentId: string | null;
   /** Word index reached in each text. */
   positions: Record<string, number>;
+  /** Ids of the texts read to the end. */
+  finished: string[];
   /** Practice milliseconds per local date (YYYY-MM-DD). */
   days: Record<string, number>;
   checks: Check[];
@@ -30,15 +34,18 @@ export type Data = {
 export const DEFAULTS: Data = {
   speed: 80,
   size: 56,
+  checkSize: 28,
   texts: [],
   currentId: null,
   positions: {},
+  finished: [],
   days: {},
   checks: [],
 };
 
 export const SPEED = { min: 20, max: 300, step: 10 };
 export const SIZE = { min: 32, max: 128, step: 8 };
+export const CHECK_SIZE = { min: 24, max: 48, step: 4 };
 export const DAILY_GOAL_MS = 20 * 60_000;
 export const CHECK_INTERVAL_MS = 5 * 60 * 60_000;
 
@@ -101,6 +108,10 @@ function subscribe(listener: () => void): () => void {
 /** The saved data. Screens only render in the browser, so it is always there. */
 export function useData(): Data {
   return useSyncExternalStore(subscribe, read);
+}
+
+export function clamp(value: number, { min, max }: { min: number; max: number }): number {
+  return Math.min(max, Math.max(min, value));
 }
 
 export function dayKey(date = new Date()): string {

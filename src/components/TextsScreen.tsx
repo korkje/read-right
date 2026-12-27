@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { AlertDialog, Button, Card, Flex, Heading, Text, TextArea, TextField } from "@radix-ui/themes";
-import { BookOpen, Search, Trash2 } from "lucide-react";
+import { BookOpen, Check, Search, Trash2 } from "lucide-react";
 import { type SavedText, update } from "@/lib/store";
 import { fetchArticle, searchWikipedia, type WikiHit } from "@/lib/wikipedia";
-import { starterText, useApp } from "./AppProvider";
+import { allTexts, useApp } from "./AppProvider";
 import { Screen } from "./Screen";
 
 type WikiState = "idle" | "busy" | "empty" | "error";
@@ -40,7 +40,11 @@ export function TextsScreen() {
     update((d) => {
       const positions = { ...d.positions };
       delete positions[id];
-      return { texts: d.texts.filter((text) => text.id !== id), positions };
+      return {
+        texts: d.texts.filter((text) => text.id !== id),
+        positions,
+        finished: d.finished.filter((other) => other !== id),
+      };
     });
 
   const search = async (wanted: string) => {
@@ -81,16 +85,22 @@ export function TextsScreen() {
             <Heading as="h2" size="6">
               {t.texts.yours}
             </Heading>
-            {[...data.texts, starterText(app)].map((text) => (
+            {allTexts(app, data).map((text) => (
               <Card key={text.id} size="2">
                 <Flex direction="column" gap="3">
                   <Text size="6">{text.title}</Text>
+                  {data.finished.includes(text.id) && (
+                    <Text size="5" color="green" className="done">
+                      <Check aria-hidden />
+                      {t.texts.done}
+                    </Text>
+                  )}
                   <div className="row">
                     <Button size="4" onClick={() => choose(text.id)}>
                       <BookOpen />
                       {t.texts.read}
                     </Button>
-                    {!text.id.startsWith("starter-") && (
+                    {data.texts.includes(text) && (
                       <RemoveButton title={text.title} onRemove={() => remove(text.id)} />
                     )}
                   </div>

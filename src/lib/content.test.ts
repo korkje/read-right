@@ -17,13 +17,19 @@ describe.each(LOCALES)("%s", (locale) => {
   const dictionary = dictionaries[locale];
 
   it("has the same strings and placeholders as English", () => {
-    const own = new Map(strings(dictionary));
+    // Stories are optional, and each language has its own.
+    const own = new Map(strings(dictionary).filter(([path]) => !path.startsWith("/stories/")));
     const english = strings(en);
     expect([...own.keys()].sort()).toEqual(english.map(([path]) => path).sort());
     for (const [path, text] of english) {
       expect(own.get(path)?.trim(), path).toBeTruthy();
       expect(placeholders(own.get(path)!), path).toEqual(placeholders(text));
     }
+  });
+
+  it("has stories with different ids", () => {
+    const ids = (dictionary.stories ?? []).map((story) => story.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("has six check texts of similar length with the same answers as English", () => {

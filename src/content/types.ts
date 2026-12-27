@@ -1,3 +1,4 @@
+export type Story = { id: string; title: string; credit: string; text: string };
 export type CheckText = { text: string; question: string; answer: boolean };
 
 /** Everything one language needs. `{n}` and `{title}` are filled in by `fill`. */
@@ -13,8 +14,6 @@ export type Dictionary = {
   home: {
     text: string;
     checkFirst: string;
-    start: string;
-    continue: string;
     today: string;
     changeText: string;
     check: string;
@@ -39,6 +38,7 @@ export type Dictionary = {
     smaller: string;
     larger: string;
     finished: string;
+    next: string;
     readAgain: string;
     doneToday: string;
   };
@@ -46,6 +46,7 @@ export type Dictionary = {
     title: string;
     yours: string;
     read: string;
+    done: string;
     remove: string;
     wikiTitle: string;
     wikiLabel: string;
@@ -63,13 +64,14 @@ export type Dictionary = {
   check: {
     title: string;
     steps: string[];
+    sizeHint: string;
     start: string;
     textOf: string;
     getReady: string;
     done: string;
     yes: string;
     no: string;
-    readAgain: string;
+    problem: string;
     result: string;
     correct: string;
     previous: string;
@@ -102,8 +104,13 @@ export type Dictionary = {
     privacy: string;
     creditTitle: string;
     credit: string;
+    contactTitle: string;
+    contact: string;
   };
+  /** The text everyone starts with. */
   starter: { title: string; text: string };
+  /** More to read. Not every language has any yet. */
+  stories?: Story[];
   /** Six texts: checks alternate between the first three and the last three. */
   checkTexts: CheckText[];
 };

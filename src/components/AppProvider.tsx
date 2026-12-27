@@ -16,11 +16,29 @@ export function useApp(): App {
   return app;
 }
 
-export function starterText({ locale, t }: App): SavedText {
+function starterText({ locale, t }: App): SavedText {
   return { id: `starter-${locale}`, title: t.starter.title, text: t.starter.text };
+}
+
+/** Every text there is to read, in the order they are listed. */
+export function allTexts(app: App, data: Data): SavedText[] {
+  const stories = (app.t.stories ?? []).map((story) => ({
+    ...story,
+    id: `story-${app.locale}-${story.id}`,
+  }));
+  return [...data.texts, starterText(app), ...stories];
+}
+
+/** The first unread text after this one, going round to the start of the list. */
+export function nextText(app: App, data: Data, id: string): SavedText | undefined {
+  const all = allTexts(app, data);
+  const index = all.findIndex((text) => text.id === id);
+  return [...all.slice(index + 1), ...all.slice(0, index)].find(
+    (text) => !data.finished.includes(text.id),
+  );
 }
 
 /** The chosen text, or the built-in story when none is chosen. */
 export function currentText(app: App, data: Data): SavedText {
-  return data.texts.find((text) => text.id === data.currentId) ?? starterText(app);
+  return allTexts(app, data).find((text) => text.id === data.currentId) ?? starterText(app);
 }

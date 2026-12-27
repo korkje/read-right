@@ -1,10 +1,10 @@
 import { Button, Callout, Flex, Heading, Text } from "@radix-ui/themes";
 import { BookOpen, ChartLine, Info, Play, Settings, Timer } from "lucide-react";
-import { fill } from "@/lib/i18n";
-import { checkReason, dayKey } from "@/lib/store";
+import { checkReason } from "@/lib/store";
 import { currentText, useApp } from "./AppProvider";
 import { LanguageSelect } from "./LanguageSelect";
 import { Screen } from "./Screen";
+import { Today } from "./Today";
 
 export function HomeScreen() {
   const app = useApp();
@@ -14,21 +14,20 @@ export function HomeScreen() {
       {(data) => {
         const text = currentText(app, data);
         const started = (data.positions[text.id] ?? 0) > 0;
-        const minutes = Math.floor((data.days[dayKey()] ?? 0) / 60_000);
         const reason = checkReason(data);
         const practice = (
           <Flex direction="column" gap="3" className="block">
             <Heading as="h2" size="6">
               {t.practice.title}
             </Heading>
-            <Text size="5">{fill(t.home.today, { n: minutes })}</Text>
+            <Today data={data} />
             <Text size="5">
               {t.home.text}: <strong>{text.title}</strong>
             </Text>
             <Button asChild size="4" variant={reason ? "soft" : "solid"}>
               <a href={`/${locale}/practice/`}>
                 <Play />
-                {started ? t.home.continue : t.home.start}
+                {started ? t.practice.resume : t.practice.start}
               </a>
             </Button>
             <Button asChild size="4" variant={reason ? "outline" : "soft"}>

@@ -65,12 +65,122 @@ astro-island:empty::after {
   width: 100%;
 }
 
-/* Fixed size and width, so that results can be compared over time. */
-.check-text {
-  max-width: 36rem;
+/* The width follows the size, so the lines break in the same places. */
+.still-text {
+  max-width: 20.5em;
   margin: 0;
-  font-size: 1.75rem;
   line-height: 1.6;
+}
+.screen:has(.check-text) {
+  width: fit-content;
+  min-width: min(44rem, 100%);
+  max-width: none;
+}
+/* In view even when large text makes the page longer than the screen. */
+.check-done {
+  position: sticky;
+  bottom: 0;
+  padding-block: 0.75rem;
+  background: var(--color-background);
+}
+
+.today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  width: 100%;
+  max-width: 36rem;
+}
+.today .rt-ProgressRoot {
+  height: 1rem;
+  flex: 1 1 8rem;
+}
+
+.done {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Text beside the plot is HTML, so it stays large however narrow the chart is. */
+.chart {
+  position: relative;
+  height: 16rem;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.chart-chosen {
+  margin: 0 0 1rem;
+}
+.chart-grid {
+  position: absolute;
+  inset-inline: 3.25rem 0;
+  border-top: 1px solid var(--gray-a5);
+}
+.chart-grid span {
+  position: absolute;
+  right: calc(100% + 0.75rem);
+  translate: 0 -50%;
+  color: var(--gray-11);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+.chart-plot {
+  position: absolute;
+  inset: 0 1.75rem 0 5rem;
+}
+.chart-plot svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.chart-plot polyline {
+  fill: none;
+  stroke: var(--accent-11);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.chart-cross {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1px solid var(--gray-a8);
+}
+.chart-point {
+  position: absolute;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: var(--accent-11);
+  box-shadow: 0 0 0 2px var(--color-background);
+}
+.chart-point.chosen {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.chart-value {
+  position: absolute;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.chart-value.above {
+  translate: -50% calc(-100% - 0.9rem);
+}
+.chart-value.below {
+  translate: -50% 0.9rem;
+}
+.chart-dates {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.75rem 0 0 3.25rem;
+  color: var(--gray-11);
+  font-size: 1.125rem;
 }
 
 .countdown {
@@ -83,9 +193,25 @@ astro-island:empty::after {
 .player {
   box-sizing: border-box;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100dvh;
   overflow: hidden;
+}
+.player-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1rem 1.5rem 0;
+}
+.player-top a {
+  flex-shrink: 0;
+}
+.player-top .today {
+  justify-content: flex-end;
+  max-width: none;
+}
+.player-top .rt-ProgressRoot {
+  max-width: 16rem;
 }
 .player-line {
   display: flex;
@@ -93,6 +219,10 @@ astro-island:empty::after {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .player-track {
   display: flex;
@@ -135,11 +265,29 @@ astro-island:empty::after {
     gap: 0.5rem;
     padding-inline: 0.75rem;
   }
+  .player-top {
+    padding: 0.75rem 0.75rem 0;
+  }
   .player .rt-BaseButton {
     padding-inline: 0.75rem;
     font-size: 1.125rem;
   }
   .player .group svg {
     display: none;
+  }
+}
+
+/* The same goes for a phone held sideways. */
+@media (max-height: 30rem) {
+  .player-top {
+    padding-top: 0.5rem;
+  }
+  .player-controls {
+    gap: 0.375rem;
+    padding-block: 0.5rem;
+  }
+  .player .rt-BaseButton {
+    min-height: 2.875rem;
+    padding-block: 0.25rem;
   }
 }

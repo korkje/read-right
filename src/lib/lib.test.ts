@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { axisTicks, fraction } from "./chart";
 import { fill, matchLocale } from "./i18n";
 import { DEFAULTS, checkReason } from "./store";
 import { cleanExtract, countWords, scrollDistance, wordsPerMinute } from "./text";
@@ -42,4 +43,24 @@ it("scrolls in proportion to speed, text size and time", () => {
   expect(scrollDistance(60, 50, 1000)).toBeCloseTo(150);
   expect(scrollDistance(120, 50, 1000)).toBeCloseTo(300);
   expect(scrollDistance(60, 100, 500)).toBeCloseTo(150);
+});
+
+describe("axisTicks", () => {
+  it("gives a few round values with room around the results", () => {
+    for (const values of [[100, 115], [80, 80], [12, 14], [60, 240], [95, 310, 140]]) {
+      const ticks = axisTicks(values);
+      expect(ticks.length).toBeGreaterThanOrEqual(3);
+      expect(ticks.length).toBeLessThanOrEqual(6);
+      expect(ticks[0]).toBeLessThan(Math.min(...values));
+      expect(ticks.at(-1)).toBeGreaterThan(Math.max(...values));
+      expect(ticks.every((tick) => tick >= 0 && tick % 10 === 0)).toBe(true);
+    }
+  });
+});
+
+describe("fraction", () => {
+  it("places a value between two others", () => {
+    expect(fraction(15, 10, 20)).toBe(0.5);
+    expect(fraction(10, 10, 10)).toBe(0.5);
+  });
 });

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Flex, Heading, Text } from "@radix-ui/themes";
-import { Check, House, Play, RotateCcw, ThumbsDown, ThumbsUp, X } from "lucide-react";
+import { Check, House, Minus, Play, Plus, RotateCcw, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { fill } from "@/lib/i18n";
-import { totalPractice, update, useData } from "@/lib/store";
+import { CHECK_SIZE, clamp, totalPractice, update, useData } from "@/lib/store";
 import { countWords, wordsPerMinute } from "@/lib/text";
 import { useApp } from "./AppProvider";
 import { Screen } from "./Screen";
@@ -90,18 +90,58 @@ export function CheckScreen() {
     setPhase("result");
   };
 
+  const fontSize = `${data.checkSize / 16}rem`;
+
   if (phase === "intro") {
+    const changeSize = (by: number) =>
+      update((d) => ({ checkSize: clamp(d.checkSize + by, CHECK_SIZE) }));
+    const size = (
+      <Flex direction="column" gap="3">
+        <Heading as="h2" size="6">
+          {t.practice.size}
+        </Heading>
+        <Text size="5">{t.check.sizeHint}</Text>
+        <div className="row">
+          <Button
+            size="4"
+            variant="outline"
+            disabled={data.checkSize <= CHECK_SIZE.min}
+            onClick={() => changeSize(-CHECK_SIZE.step)}
+          >
+            <Minus />
+            {t.practice.smaller}
+          </Button>
+          <Button
+            size="4"
+            variant="outline"
+            disabled={data.checkSize >= CHECK_SIZE.max}
+            onClick={() => changeSize(CHECK_SIZE.step)}
+          >
+            <Plus />
+            {t.practice.larger}
+          </Button>
+        </div>
+        <p className="still-text" style={{ fontSize }}>
+          {/* Not one of the test's own texts, which should be new to the reader. */}
+          {t.starter.text.slice(0, t.starter.text.indexOf(".") + 1)}
+        </p>
+      </Flex>
+    );
+    // Chosen before the first test, then left alone unless it has to change.
+    const first = data.checks.length === 0;
     return (
       <Screen title={t.check.title}>
         {() => (
           <>
             <Steps steps={t.check.steps} />
+            {first && size}
             <div className="row">
               <Button className="primary" size="4" onClick={begin}>
                 <Play />
                 {t.check.start}
               </Button>
             </div>
+            {!first && size}
           </>
         )}
       </Screen>
@@ -155,8 +195,10 @@ export function CheckScreen() {
           )}
           {phase === "read" && (
             <>
-              <p className="check-text">{current.text}</p>
-              <div className="row">
+              <p className="still-text check-text" style={{ fontSize }}>
+                {current.text}
+              </p>
+              <div className="row check-done">
                 <Button className="primary" size="4" onClick={doneReading}>
                   <Check />
                   {t.check.done}
@@ -180,9 +222,10 @@ export function CheckScreen() {
                 </Button>
               </div>
               <div className="row">
+                <Text size="5">{t.check.problem}</Text>
                 <Button size="4" variant="soft" onClick={countDown}>
                   <RotateCcw />
-                  {t.check.readAgain}
+                  {t.practice.readAgain}
                 </Button>
               </div>
             </>

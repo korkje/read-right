@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Callout, Heading, Text } from "@radix-ui/themes";
 import { BookOpen, Play } from "lucide-react";
+import { useData } from "@/lib/store";
 import { currentText, useApp } from "./AppProvider";
 import { Player } from "./Player";
 import { Screen } from "./Screen";
@@ -10,9 +11,10 @@ import { Steps } from "./Steps";
 export function PracticeScreen() {
   const app = useApp();
   const { locale, t } = app;
+  const current = currentText(app, useData());
   const [playing, setPlaying] = useState(false);
   return playing ? (
-    <Player />
+    <Player key={current.id} />
   ) : (
     <Screen title={t.practice.title}>
       {(data) => {
@@ -26,6 +28,7 @@ export function PracticeScreen() {
             <Heading as="h2" size="6">
               {t.home.text}: {text.title}
             </Heading>
+            {text.credit && <Text size="4">{text.credit}</Text>}
             {text.source && (
               <Text size="4">
                 <a href={text.source} target="_blank" rel="noreferrer">
