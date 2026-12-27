@@ -18,6 +18,7 @@ const nl: Dictionary = {
     changeText: "Andere tekst kiezen",
     check: "Leessnelheid testen",
     checkHint: "Drie korte teksten, ongeveer 3 minuten",
+    checkMissed: "Doe nu een test. Dan ziet u later uw voortgang.",
     checkDue: "U hebt minstens 5 uur geoefend sinds de vorige test. Dit is een goed moment voor een nieuwe.",
     progress: "Mijn voortgang",
     settings: "Instellingen",

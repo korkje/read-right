@@ -18,6 +18,7 @@ const sv: Dictionary = {
     changeText: "Välj en annan text",
     check: "Testa läshastigheten",
     checkHint: "Tre korta texter, cirka 3 minuter",
+    checkMissed: "Gör ett test nu, så kan du se dina framsteg senare.",
     checkDue: "Du har tränat i minst 5 timmar sedan förra testet. Nu passar det bra med ett nytt.",
     progress: "Mina framsteg",
     settings: "Inställningar",

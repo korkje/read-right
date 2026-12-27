@@ -18,6 +18,7 @@ const en: Dictionary = {
     changeText: "Choose another text",
     check: "Check my reading speed",
     checkHint: "Three short texts, about 3 minutes",
+    checkMissed: "Take a test now, so you can see your progress later.",
     checkDue: "You have practised for 5 hours or more since the last check. It's a good time for a new one.",
     progress: "My progress",
     settings: "Settings",

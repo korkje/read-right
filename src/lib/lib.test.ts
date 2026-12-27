@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fill, matchLocale } from "./i18n";
-import { DEFAULTS, isCheckDue } from "./store";
+import { DEFAULTS, checkReason } from "./store";
 import { cleanExtract, countWords, wordsPerMinute } from "./text";
 
 describe("matchLocale", () => {
@@ -29,10 +29,11 @@ it("removes headings from Wikipedia text", () => {
   expect(cleanExtract("Intro.\n\n\n== History ==\nMore.\n=== See also ===\n")).toBe("Intro. More.");
 });
 
-it("asks for a new check after five more hours of practice", () => {
+it("suggests a check before practice, and after five more hours of it", () => {
   const hour = 3_600_000;
   const check = { at: 0, locale: "nb" as const, wpm: 100, correct: 3, practicedMs: 2 * hour, set: 0 as const };
-  expect(isCheckDue({ ...DEFAULTS, days: { a: 9 * hour } })).toBe(false);
-  expect(isCheckDue({ ...DEFAULTS, days: { a: 6 * hour }, checks: [check] })).toBe(false);
-  expect(isCheckDue({ ...DEFAULTS, days: { a: 7 * hour }, checks: [check] })).toBe(true);
+  expect(checkReason(DEFAULTS)).toBe("checkFirst");
+  expect(checkReason({ ...DEFAULTS, days: { a: hour } })).toBe("checkMissed");
+  expect(checkReason({ ...DEFAULTS, days: { a: 6 * hour }, checks: [check] })).toBe(null);
+  expect(checkReason({ ...DEFAULTS, days: { a: 7 * hour }, checks: [check] })).toBe("checkDue");
 });

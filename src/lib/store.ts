@@ -112,9 +112,15 @@ export function totalPractice(data: Data): number {
   return Object.values(data.days).reduce((sum, ms) => sum + ms, 0);
 }
 
-export function isCheckDue(data: Data): boolean {
+/**
+ * Why to suggest a reading test now, or null: none taken before practice
+ * started, none taken although it has, or enough practice since the last one.
+ */
+export function checkReason(data: Data): "checkFirst" | "checkMissed" | "checkDue" | null {
   const last = data.checks.at(-1);
-  return last !== undefined && totalPractice(data) - last.practicedMs >= CHECK_INTERVAL_MS;
+  const practiced = totalPractice(data);
+  if (!last) return practiced > 0 ? "checkMissed" : "checkFirst";
+  return practiced - last.practicedMs >= CHECK_INTERVAL_MS ? "checkDue" : null;
 }
 
 export function saveLocale(locale: Locale): void {

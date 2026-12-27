@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Button, Text } from "@radix-ui/themes";
+import { Button, Flex, Text } from "@radix-ui/themes";
 import { fill } from "@/lib/i18n";
 import { Scroller } from "@/lib/scroller";
-import { DAILY_GOAL_MS, dayKey, SIZE, SPEED, update, useData } from "@/lib/store";
+import { checkReason, DAILY_GOAL_MS, dayKey, SIZE, SPEED, update, useData } from "@/lib/store";
 import { splitWords } from "@/lib/text";
 import { currentText, useApp } from "./AppProvider";
 
@@ -109,6 +109,7 @@ export function Player() {
   };
 
   const today = data.days[dayKey()] ?? 0;
+  const reason = checkReason(data);
   const changeSpeed = (by: number) => update((d) => ({ speed: clamp(d.speed + by, SPEED) }));
   const changeSize = (by: number) => update((d) => ({ size: clamp(d.size + by, SIZE) }));
 
@@ -116,9 +117,21 @@ export function Player() {
     <main className="player">
       <div className="player-line" ref={viewport} style={{ fontSize: data.size }}>
         {finished && (
-          <Text size="8" align="center" style={{ flex: 1, padding: "0 1.5rem" }}>
-            {t.practice.finished}
-          </Text>
+          <Flex direction="column" align="center" gap="4" flexGrow="1" px="5">
+            <Text size="8" align="center">
+              {t.practice.finished}
+            </Text>
+            {reason && (
+              <>
+                <Text size="6" align="center">
+                  {t.home[reason]}
+                </Text>
+                <Button asChild size="4">
+                  <a href={`/${locale}/check/`}>{t.home.check}</a>
+                </Button>
+              </>
+            )}
+          </Flex>
         )}
         <div className="player-track" ref={track} hidden={finished} />
       </div>
@@ -126,7 +139,7 @@ export function Player() {
         <div className="row">
           {finished ? (
             <>
-              <Button asChild className="primary" size="4">
+              <Button asChild className="primary" size="4" variant={reason ? "soft" : "solid"}>
                 <a href={`/${locale}/texts/`}>{t.home.changeText}</a>
               </Button>
               <Button size="4" variant="soft" onClick={startOver}>

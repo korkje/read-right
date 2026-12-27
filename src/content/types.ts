@@ -19,6 +19,7 @@ export type Dictionary = {
     changeText: string;
     check: string;
     checkHint: string;
+    checkMissed: string;
     checkDue: string;
     progress: string;
     settings: string;

@@ -18,6 +18,7 @@ const nb: Dictionary = {
     changeText: "Velg en annen tekst",
     check: "Test lesehastigheten",
     checkHint: "Tre korte tekster, cirka 3 minutter",
+    checkMissed: "Ta en test nå, så kan du se framgangen senere.",
     checkDue: "Du har trent i minst 5 timer siden forrige test. Nå passer det med en ny.",
     progress: "Min framgang",
     settings: "Innstillinger",
