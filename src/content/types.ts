@@ -10,12 +10,15 @@ export type Dictionary = {
     stop: string;
     minutes: string;
     wpm: string;
+    notSaved: string;
   };
   home: {
     text: string;
     checkFirst: string;
     today: string;
+    practiceHint: string;
     changeText: string;
+    independent: string;
     check: string;
     checkHint: string;
     checkMissed: string;
@@ -40,6 +43,7 @@ export type Dictionary = {
     finished: string;
     next: string;
     readAgain: string;
+    undo: string;
     doneToday: string;
   };
   texts: {
@@ -70,6 +74,7 @@ export type Dictionary = {
     start: string;
     textOf: string;
     getReady: string;
+    interrupted: string;
     done: string;
     yes: string;
     no: string;
@@ -77,6 +82,7 @@ export type Dictionary = {
     result: string;
     correct: string;
     previous: string;
+    previousSame: string;
     resultHint: string;
     again: string;
     home: string;
@@ -113,6 +119,6 @@ export type Dictionary = {
   starter: { title: string; text: string };
   /** More to read. Each language has its own. */
   stories: Story[];
-  /** Six texts: checks alternate between the first three and the last three. */
+  /** Twelve texts: each check uses the next three. */
   checkTexts: CheckText[];
 };

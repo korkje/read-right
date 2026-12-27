@@ -2,28 +2,29 @@ import { useEffect, useRef, useState } from "react";
 import { Button, Flex, Heading, Text } from "@radix-ui/themes";
 import { Check, House, Minus, Play, Plus, RotateCcw, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { fill } from "@/lib/i18n";
-import { CHECK_SIZE, clamp, totalPractice, update, useData } from "@/lib/store";
+import { CHECK_SIZE, checksIn, clamp, totalPractice, update, useData } from "@/lib/store";
 import { countWords, wordsPerMinute } from "@/lib/text";
+import { useWakeLock } from "@/lib/wakeLock";
 import { useApp } from "./AppProvider";
 import { Screen } from "./Screen";
 import { Steps } from "./Steps";
 
 const TEXTS_PER_CHECK = 3;
-/** Nobody reads a text this fast, so an earlier press was an accident. */
-const MIN_READING_MS = 3_000;
+/** Faster than anyone reads these, so a tap by accident. */
+const MAX_WPM = 500;
 
 type Reading = { wpm: number; correct: boolean };
-type Phase = "intro" | "countdown" | "read" | "question" | "result";
+type Phase = "intro" | "countdown" | "interrupted" | "read" | "question" | "result";
 
 export function CheckScreen() {
   const { locale, t } = useApp();
   const data = useData();
   const [phase, setPhase] = useState<Phase>("intro");
-  const [set, setSet] = useState<0 | 1>(0);
+  const [set, setSet] = useState(0);
   const [index, setIndex] = useState(0);
   const [count, setCount] = useState(3);
   const [readings, setReadings] = useState<Reading[]>([]);
-  const [previous, setPrevious] = useState<number | null>(null);
+  const [previous, setPrevious] = useState<{ wpm: number; same: boolean } | null>(null);
   const [wpm, setWpm] = useState(0);
   const shownAt = useRef(0);
 
@@ -40,6 +41,18 @@ export function CheckScreen() {
     if (phase === "read") shownAt.current = performance.now();
   }, [phase]);
 
+  useWakeLock(phase === "countdown" || phase === "read" || phase === "question");
+
+  // Time spent away would count as reading time, so the text starts again.
+  useEffect(() => {
+    if (phase !== "countdown" && phase !== "read") return;
+    const interrupt = () => {
+      if (document.hidden) setPhase("interrupted");
+    };
+    document.addEventListener("visibilitychange", interrupt);
+    return () => document.removeEventListener("visibilitychange", interrupt);
+  }, [phase]);
+
   const current = t.checkTexts[set * TEXTS_PER_CHECK + index];
 
   const countDown = () => {
@@ -48,10 +61,14 @@ export function CheckScreen() {
   };
 
   const begin = () => {
-    // Results are only comparable within a language, so look at the last one here.
-    const last = data.checks.filter((check) => check.locale === locale).at(-1);
-    setPrevious(last?.wpm ?? null);
-    setSet(last?.set === 0 ? 1 : 0);
+    const checks = checksIn(data, locale);
+    const last = checks.at(-1);
+    const next = last ? (last.set + 1) % (t.checkTexts.length / TEXTS_PER_CHECK) : 0;
+    // The same texts give the fairest comparison, once they have come round again.
+    const same = checks.findLast((check) => check.set === next);
+    const compared = same ?? last;
+    setPrevious(compared ? { wpm: compared.wpm, same: compared === same } : null);
+    setSet(next);
     setIndex(0);
     setReadings([]);
     countDown();
@@ -59,8 +76,9 @@ export function CheckScreen() {
 
   const doneReading = () => {
     const ms = performance.now() - shownAt.current;
-    if (ms < MIN_READING_MS) return;
-    setWpm(wordsPerMinute(countWords(current.text), ms));
+    const speed = wordsPerMinute(countWords(current.text), ms);
+    if (speed > MAX_WPM) return;
+    setWpm(speed);
     setPhase("question");
   };
 
@@ -86,6 +104,8 @@ export function CheckScreen() {
         },
       ],
     }));
+    // Asks the browser not to clear the results when it needs room.
+    void navigator.storage?.persist?.();
     setWpm(mean);
     setPhase("result");
   };
@@ -159,7 +179,11 @@ export function CheckScreen() {
             <Text size="9" weight="bold">
               {fill(t.common.wpm, { n: wpm })}
             </Text>
-            {previous !== null && <Text size="6">{fill(t.check.previous, { n: previous })}</Text>}
+            {previous && (
+              <Text size="6">
+                {fill(previous.same ? t.check.previousSame : t.check.previous, { n: previous.wpm })}
+              </Text>
+            )}
             <Text size="6">
               {fill(t.check.correct, { n: readings.filter((reading) => reading.correct).length })}
             </Text>
@@ -202,6 +226,17 @@ export function CheckScreen() {
                 <Button className="primary" size="4" onClick={doneReading}>
                   <Check />
                   {t.check.done}
+                </Button>
+              </div>
+            </>
+          )}
+          {phase === "interrupted" && (
+            <>
+              <Text size="7">{t.check.interrupted}</Text>
+              <div className="row">
+                <Button className="primary" size="4" onClick={countDown}>
+                  <Play />
+                  {t.check.start}
                 </Button>
               </div>
             </>

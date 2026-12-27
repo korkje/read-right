@@ -34,8 +34,8 @@ A push to `main` runs the checks and then deploys.
   (`src/lib/store.ts`). It is health data, and nothing needs it elsewhere.
 - **Languages** are one file each in `src/content`. To add one: write the file,
   then add it to `src/content/index.ts` and `src/lib/i18n.ts`. The tests check
-  that nothing is missing. Right-to-left scripts also need the scroll direction
-  reversed in `src/lib/scroller.ts`.
+  that nothing is missing. Right-to-left scripts are not supported: the
+  scroller and the player's layout assume left to right.
 - **Layout:** no header, one centred column, and big buttons with words on them.
   The practice screen is exactly as tall as the visible screen.
 
@@ -61,7 +61,8 @@ syndrome-specific](https://discovery.ucl.ac.uk/id/eprint/1514493/):
 - text scrolling right to left, for loss on either side
 - user-controlled speed and content, about 20 minutes a day
 - a check of three still texts of about 49 words, each followed by a yes/no
-  question, repeated after every 5 hours of practice
+  question, repeated after every 5 hours of practice. There are twelve texts, so
+  the same three come back at every fifth check
 
 Left out: the visual field test, which needs clinical validation. Unlike the
 study, the first check is three texts, not six.

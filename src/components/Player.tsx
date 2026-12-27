@@ -10,11 +10,14 @@ import {
   Plus,
   RotateCcw,
   Timer,
+  Undo2,
 } from "lucide-react";
 import { Scroller } from "@/lib/scroller";
 import { checkReason, clamp, dayKey, SIZE, SPEED, update, useData } from "@/lib/store";
 import { scrollDistance, splitWords } from "@/lib/text";
+import { useWakeLock } from "@/lib/wakeLock";
 import { currentText, nextText, useApp } from "./AppProvider";
+import { SaveWarning } from "./SaveWarning";
 import { Today } from "./Today";
 
 const SAVE_EVERY_MS = 5_000;
@@ -35,6 +38,8 @@ export function Player() {
   const startAt = useRef(data.positions[text.id] ?? 0);
   const [playing, setPlaying] = useState(true);
   const [finished, setFinished] = useState(false);
+  /** Where the reader was before starting over. */
+  const [undoTo, setUndoTo] = useState<number | null>(null);
 
   useEffect(() => {
     pace.current = { speed: data.speed, size: data.size };
@@ -74,6 +79,7 @@ export function Player() {
         // The cleanup below saves the time; the text starts over next time.
         update((d) => ({ finished: [...new Set([...d.finished, text.id])] }));
         setFinished(true);
+        setUndoTo(null);
         setPlaying(false);
         return;
       }
@@ -90,38 +96,39 @@ export function Player() {
     const saveOnLeave = () => save(scroller.current!.position);
     window.addEventListener("pagehide", saveOnLeave);
 
-    let lock: WakeLockSentinel | null = null;
-    let ended = false;
-    navigator.wakeLock?.request("screen").then(
-      (sentinel) => {
-        if (ended) void sentinel.release();
-        else lock = sentinel;
-      },
-      () => {
-        // Low battery, for one, can refuse it. Practice works without it.
-      },
-    );
-
     return () => {
-      ended = true;
       cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", pauseWhenHidden);
       window.removeEventListener("pagehide", saveOnLeave);
-      void lock?.release();
       const position = scroller.current!.position;
       save(position >= words.length ? 0 : position);
     };
   }, [playing, text.id, words.length]);
 
+  useWakeLock(playing);
+
+  const toggle = () => {
+    // Going on after a pause settles on the new place.
+    if (!playing) setUndoTo(null);
+    setPlaying(!playing);
+  };
+
   const startOver = () => {
+    if (!finished) setUndoTo(scroller.current!.position);
     scroller.current!.seek(0);
     update((d) => ({ positions: { ...d.positions, [text.id]: 0 } }));
     setFinished(false);
     setPlaying(true);
   };
 
+  const undo = (position: number) => {
+    scroller.current!.seek(position);
+    update((d) => ({ positions: { ...d.positions, [text.id]: position } }));
+    setUndoTo(null);
+  };
+
   const next = finished ? nextText(app, data, text.id) : undefined;
-  const reason = checkReason(data);
+  const reason = checkReason(data, locale);
 
   return (
     <main className="player">
@@ -139,7 +146,7 @@ export function Player() {
         className="player-line"
         ref={viewport}
         style={{ fontSize: data.size }}
-        onClick={finished ? undefined : () => setPlaying(!playing)}
+        onClick={finished ? undefined : toggle}
       >
         {finished && (
           <Flex direction="column" align="center" gap="4" flexGrow="1" px="5">
@@ -169,6 +176,7 @@ export function Player() {
         <div className="player-track" ref={track} hidden={finished} />
       </div>
       <div className="player-controls">
+        <SaveWarning />
         <div className="row">
           {finished ? (
             <>
@@ -197,15 +205,22 @@ export function Player() {
             </>
           ) : (
             <>
-              <Button className="primary" size="4" onClick={() => setPlaying(!playing)}>
+              <Button className="primary" size="4" onClick={toggle}>
                 {playing ? <Pause /> : <Play />}
                 {playing ? t.practice.pause : t.practice.resume}
               </Button>
-              {!playing && (
-                <Button size="4" variant="soft" onClick={startOver}>
-                  <RotateCcw />
-                  {t.common.startOver}
+              {undoTo !== null ? (
+                <Button size="4" variant="soft" onClick={() => undo(undoTo)}>
+                  <Undo2 />
+                  {t.practice.undo}
                 </Button>
+              ) : (
+                !playing && (
+                  <Button size="4" variant="soft" onClick={startOver}>
+                    <RotateCcw />
+                    {t.common.startOver}
+                  </Button>
+                )
               )}
             </>
           )}

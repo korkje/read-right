@@ -13,12 +13,13 @@ export function HomeScreen() {
       {(data) => {
         const text = currentText(app, data);
         const started = (data.positions[text.id] ?? 0) > 0;
-        const reason = checkReason(data);
+        const reason = checkReason(data, locale);
         const practice = (
           <Flex direction="column" gap="3" className="block">
             <Heading as="h2" size="6">
               {t.practice.title}
             </Heading>
+            <Text size="5">{t.home.practiceHint}</Text>
             <Today data={data} />
             <Text size="5">
               {t.home.text}: <strong>{text.title}</strong>
@@ -63,6 +64,9 @@ export function HomeScreen() {
                 Read-Right
               </Heading>
               <Text size="5">{t.common.tagline}</Text>
+              <Text size="4" color="gray">
+                {t.home.independent}
+              </Text>
             </Flex>
             {/* A test that is due comes first, but never blocks practice. */}
             {reason ? check : practice}

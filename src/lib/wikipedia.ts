@@ -2,6 +2,9 @@ import type { Locale } from "./i18n";
 import type { SavedText } from "./store";
 import { cleanExtract, firstPart } from "./text";
 
+/** A connection that hangs is given up after this long. */
+const TIMEOUT_MS = 15_000;
+
 /** About a day's practice at the starting speed. */
 const FRESH_WORDS = 1500;
 
@@ -15,9 +18,15 @@ async function query<T>(locale: Locale, params: Record<string, string>): Promise
     origin: "*",
     ...params,
   });
-  const response = await fetch(`${host(locale)}/w/api.php?${search}`);
-  if (!response.ok) throw new Error(`Wikipedia answered ${response.status}`);
-  return (await response.json()) as T;
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);
+  try {
+    const response = await fetch(`${host(locale)}/w/api.php?${search}`, { signal: abort.signal });
+    if (!response.ok) throw new Error(`Wikipedia answered ${response.status}`);
+    return (await response.json()) as T;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export type WikiHit = { pageid: number; title: string };

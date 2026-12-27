@@ -33,8 +33,8 @@ describe.each(LOCALES)("%s", (locale) => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("has six check texts of similar length with the same answers as English", () => {
-    expect(dictionary.checkTexts).toHaveLength(6);
+  it("has twelve check texts of similar length with the same answers as English", () => {
+    expect(dictionary.checkTexts).toHaveLength(12);
     expect(dictionary.checkTexts.map((text) => text.answer)).toEqual(
       en.checkTexts.map((text) => text.answer),
     );

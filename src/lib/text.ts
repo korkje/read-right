@@ -11,8 +11,8 @@ export function wordsPerMinute(words: number, ms: number): number {
   return ms > 0 ? words / (ms / 60_000) : 0;
 }
 
-/** An average word with its space, relative to the text size. */
-const WORD_WIDTH_EM = 3;
+/** An average word with its space, relative to the text size. Measured in the stories. */
+const WORD_WIDTH_EM = 2.2;
 
 /**
  * How far the practice text moves. The speed is in average words per minute:

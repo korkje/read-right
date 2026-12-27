@@ -17,8 +17,8 @@ export type Check = {
   correct: number;
   /** Total practice time when the check was taken. */
   practicedMs: number;
-  /** Which three of the six texts were used. */
-  set: 0 | 1;
+  /** Which three of the texts were used. */
+  set: number;
 };
 
 export type Data = {
@@ -43,7 +43,7 @@ export type Data = {
 const onPhone = typeof screen !== "undefined" && Math.min(screen.width, screen.height) < 600;
 
 export const DEFAULTS: Data = {
-  speed: 80,
+  speed: 70,
   size: onPhone ? 40 : 56,
   checkSize: onPhone ? 24 : 28,
   texts: [],
@@ -65,12 +65,18 @@ const KEY = "next-word";
 export const LOCALE_KEY = "next-word-locale";
 
 let current: Data | null = null;
+let unsaved = false;
 const listeners = new Set<() => void>();
 
 function read(): Data {
   if (current) return current;
+  let raw: string | null = null;
   try {
-    const raw = localStorage.getItem(KEY);
+    raw = localStorage.getItem(KEY);
+  } catch {
+    unsaved = true;
+  }
+  try {
     current = raw ? { ...DEFAULTS, ...(JSON.parse(raw) as Partial<Data>) } : DEFAULTS;
   } catch {
     current = DEFAULTS;
@@ -78,18 +84,44 @@ function read(): Data {
   return current;
 }
 
-/** Saves a change. Returns false, changing nothing, if storage refused it. */
-export function update(change: (data: Data) => Partial<Data>): boolean {
-  const before = read();
-  const next = { ...before, ...change(before) };
+type Change = (data: Data) => Partial<Data>;
+
+function store(data: Data): boolean {
   try {
-    localStorage.setItem(KEY, JSON.stringify(next));
+    localStorage.setItem(KEY, JSON.stringify(data));
+    return true;
   } catch {
     return false;
   }
-  current = next;
+}
+
+function show(data: Data): void {
+  current = data;
   listeners.forEach((listener) => listener());
+}
+
+/** Makes a change and saves it. If storage refuses, it lasts as long as the page. */
+export function update(change: Change): void {
+  const next = { ...read(), ...change(read()) };
+  unsaved = !store(next);
+  show(next);
+}
+
+/** Makes a change only if it can be saved. Returns whether it was. */
+export function updateIfSaved(change: Change): boolean {
+  const next = { ...read(), ...change(read()) };
+  if (!store(next)) return false;
+  unsaved = false;
+  show(next);
   return true;
+}
+
+/** Whether the latest change is missing from storage. */
+export function useUnsaved(): boolean {
+  return useSyncExternalStore(subscribe, () => {
+    read();
+    return unsaved;
+  });
 }
 
 export function clearAll(): void {
@@ -98,8 +130,8 @@ export function clearAll(): void {
   } catch {
     // Storage is blocked, so nothing was stored either.
   }
-  current = DEFAULTS;
-  listeners.forEach((listener) => listener());
+  unsaved = false;
+  show(DEFAULTS);
 }
 
 function subscribe(listener: () => void): () => void {
@@ -134,12 +166,20 @@ export function totalPractice(data: Data): number {
   return Object.values(data.days).reduce((sum, ms) => sum + ms, 0);
 }
 
+/** The tests taken in one language. Results are only comparable within it. */
+export function checksIn(data: Data, locale: Locale): Check[] {
+  return data.checks.filter((check) => check.locale === locale);
+}
+
 /**
  * Why to suggest a reading test now, or null: none taken before practice
  * started, none taken although it has, or enough practice since the last one.
  */
-export function checkReason(data: Data): "checkFirst" | "checkMissed" | "checkDue" | null {
-  const last = data.checks.at(-1);
+export function checkReason(
+  data: Data,
+  locale: Locale,
+): "checkFirst" | "checkMissed" | "checkDue" | null {
+  const last = checksIn(data, locale).at(-1);
   const practiced = totalPractice(data);
   if (!last) return practiced > 0 ? "checkMissed" : "checkFirst";
   return practiced - last.practicedMs >= CHECK_INTERVAL_MS ? "checkDue" : null;

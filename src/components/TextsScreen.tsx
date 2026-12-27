@@ -11,7 +11,7 @@ import {
 } from "@radix-ui/themes";
 import { BookOpen, Check, Plus, Search, Sparkles, Trash2 } from "lucide-react";
 import { fill } from "@/lib/i18n";
-import { type Data, type SavedText, update } from "@/lib/store";
+import { type Data, type SavedText, update, updateIfSaved } from "@/lib/store";
 import { readingMinutes, splitWords } from "@/lib/text";
 import { fetchArticle, fetchFresh, searchWikipedia, type WikiHit } from "@/lib/wikipedia";
 import { builtInTexts, useApp } from "./AppProvider";
@@ -42,7 +42,7 @@ export function TextsScreen() {
   };
 
   const add = (text: SavedText) => {
-    const saved = update((d) => ({
+    const saved = updateIfSaved((d) => ({
       texts: [
         text,
         ...d.texts.filter(

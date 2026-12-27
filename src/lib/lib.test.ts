@@ -45,18 +45,24 @@ it("suggests a check before practice, and after five more hours of it", () => {
     wpm: 100,
     correct: 3,
     practicedMs: 2 * hour,
-    set: 0 as const,
+    set: 0,
   };
-  expect(checkReason(DEFAULTS)).toBe("checkFirst");
-  expect(checkReason({ ...DEFAULTS, days: { a: hour } })).toBe("checkMissed");
-  expect(checkReason({ ...DEFAULTS, days: { a: 6 * hour }, checks: [check] })).toBe(null);
-  expect(checkReason({ ...DEFAULTS, days: { a: 7 * hour }, checks: [check] })).toBe("checkDue");
+  expect(checkReason(DEFAULTS, "nb")).toBe("checkFirst");
+  expect(checkReason({ ...DEFAULTS, days: { a: hour } }, "nb")).toBe("checkMissed");
+  expect(checkReason({ ...DEFAULTS, days: { a: 6 * hour }, checks: [check] }, "nb")).toBe(null);
+  expect(checkReason({ ...DEFAULTS, days: { a: 7 * hour }, checks: [check] }, "nb")).toBe(
+    "checkDue",
+  );
+  // Each language has its own tests.
+  expect(checkReason({ ...DEFAULTS, days: { a: 2 * hour }, checks: [check] }, "en")).toBe(
+    "checkMissed",
+  );
 });
 
 it("scrolls in proportion to speed, text size and time", () => {
-  expect(scrollDistance(60, 50, 1000)).toBeCloseTo(150);
-  expect(scrollDistance(120, 50, 1000)).toBeCloseTo(300);
-  expect(scrollDistance(60, 100, 500)).toBeCloseTo(150);
+  expect(scrollDistance(60, 50, 1000)).toBeCloseTo(110);
+  expect(scrollDistance(120, 50, 1000)).toBeCloseTo(220);
+  expect(scrollDistance(60, 100, 500)).toBeCloseTo(110);
 });
 
 describe("axisTicks", () => {
@@ -87,8 +93,8 @@ describe("fraction", () => {
 
 describe("readingMinutes", () => {
   it("follows the speed and is never zero", () => {
-    expect(readingMinutes("a".repeat(5714), 80)).toBe(10);
-    expect(readingMinutes("a".repeat(5714), 160)).toBe(5);
+    expect(readingMinutes("a".repeat(4190), 80)).toBe(10);
+    expect(readingMinutes("a".repeat(4190), 160)).toBe(5);
     expect(readingMinutes("Hei", 80)).toBe(1);
   });
 });

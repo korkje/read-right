@@ -2,6 +2,7 @@ import { Button, Flex, Heading } from "@radix-ui/themes";
 import { ArrowLeft } from "lucide-react";
 import { type Data, useData } from "@/lib/store";
 import { useApp } from "./AppProvider";
+import { SaveWarning } from "./SaveWarning";
 
 type Props = { title?: string; children: (data: Data) => React.ReactNode };
 
@@ -27,6 +28,7 @@ export function Screen({ title, children }: Props) {
             </Heading>
           </>
         )}
+        <SaveWarning />
         {children(data)}
       </Flex>
     </main>

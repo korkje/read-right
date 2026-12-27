@@ -2,6 +2,14 @@ body {
   margin: 0;
 }
 
+/* Browsers paint the area around the page with this, so it matches the theme's. */
+html {
+  background: #fff;
+}
+html.dark {
+  background: #111113;
+}
+
 /* Shown only if the app takes more than a moment to appear. */
 astro-island:empty::after {
   content: "";

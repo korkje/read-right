@@ -1,6 +1,6 @@
 import { Flex, Heading, Table, Text } from "@radix-ui/themes";
 import { fill, LOCALE_NAMES } from "@/lib/i18n";
-import { totalPractice } from "@/lib/store";
+import { checksIn, totalPractice } from "@/lib/store";
 import { useApp } from "./AppProvider";
 import { Screen } from "./Screen";
 import { SpeedChart } from "./SpeedChart";
@@ -11,9 +11,8 @@ export function ProgressScreen() {
   return (
     <Screen title={t.progress.title}>
       {(data) => {
-        // Results are only comparable within a language.
         const languages = new Set(data.checks.map((check) => check.locale));
-        const comparable = data.checks.filter((check) => check.locale === locale);
+        const comparable = checksIn(data, locale);
         return (
           <>
             <Flex direction="column" gap="2">
@@ -40,8 +39,11 @@ export function ProgressScreen() {
                           <Text size="5">{date.format(check.at)}</Text>
                         </Table.RowHeaderCell>
                         <Table.Cell>
-                          <Text size="5" weight="bold">
+                          <Text as="div" size="5" weight="bold">
                             {fill(t.common.wpm, { n: check.wpm })}
+                          </Text>
+                          <Text as="div" size="4">
+                            {fill(t.check.correct, { n: check.correct })}
                           </Text>
                         </Table.Cell>
                         {languages.size > 1 && (
