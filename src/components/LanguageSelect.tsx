@@ -15,14 +15,14 @@ export function LanguageSelect() {
         window.location.assign(pathname.replace(/^\/[^/]+/, `/${next}`));
       }}
     >
-      <Select.Trigger aria-label={t.settings.language} style={{ height: "3.5rem", fontSize: "1.25rem" }} />
+      <Select.Trigger aria-label={t.settings.language} style={{ height: "3.5rem", fontSize: "var(--font-size-5)" }} />
       <Select.Content position="popper">
         {LOCALES.map((option) => (
           <Select.Item
             key={option}
             value={option}
             lang={option}
-            style={{ height: "3rem", fontSize: "1.25rem" }}
+            style={{ height: "3rem", fontSize: "var(--font-size-5)" }}
           >
             {LOCALE_NAMES[option]}
           </Select.Item>

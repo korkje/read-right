@@ -122,8 +122,6 @@ export function Player() {
 
   const next = finished ? nextText(app, data, text.id) : undefined;
   const reason = checkReason(data);
-  const changeSpeed = (by: number) => update((d) => ({ speed: clamp(d.speed + by, SPEED) }));
-  const changeSize = (by: number) => update((d) => ({ size: clamp(d.size + by, SIZE) }));
 
   return (
     <main className="player">
@@ -203,62 +201,76 @@ export function Player() {
                 {playing ? <Pause /> : <Play />}
                 {playing ? t.practice.pause : t.practice.resume}
               </Button>
-              <Button size="4" variant="soft" onClick={startOver}>
-                <RotateCcw />
-                {t.common.startOver}
-              </Button>
+              {!playing && (
+                <Button size="4" variant="soft" onClick={startOver}>
+                  <RotateCcw />
+                  {t.common.startOver}
+                </Button>
+              )}
             </>
           )}
         </div>
         {!finished && (
-          <div className="row">
-            <div className="group" role="group" aria-label={t.practice.speed}>
-              <Text size="5">
-                {t.practice.speed}: {data.speed}
-              </Text>
-              <Button
-                size="4"
-                variant="outline"
-                disabled={data.speed <= SPEED.min}
-                onClick={() => changeSpeed(-SPEED.step)}
-              >
-                <Minus />
-                {t.practice.slower}
-              </Button>
-              <Button
-                size="4"
-                variant="outline"
-                disabled={data.speed >= SPEED.max}
-                onClick={() => changeSpeed(SPEED.step)}
-              >
-                <Plus />
-                {t.practice.faster}
-              </Button>
-            </div>
-            <div className="group" role="group" aria-label={t.practice.size}>
-              <Text size="5">{t.practice.size}</Text>
-              <Button
-                size="4"
-                variant="outline"
-                disabled={data.size <= SIZE.min}
-                onClick={() => changeSize(-SIZE.step)}
-              >
-                <Minus />
-                {t.practice.smaller}
-              </Button>
-              <Button
-                size="4"
-                variant="outline"
-                disabled={data.size >= SIZE.max}
-                onClick={() => changeSize(SIZE.step)}
-              >
-                <Plus />
-                {t.practice.larger}
-              </Button>
-            </div>
+          <div className="steppers">
+            <Stepper
+              label={t.practice.speed}
+              value={data.speed}
+              range={SPEED}
+              less={t.practice.slower}
+              more={t.practice.faster}
+              onChange={(speed) => update(() => ({ speed }))}
+            />
+            <Stepper
+              label={t.practice.size}
+              value={data.size}
+              range={SIZE}
+              less={t.practice.smaller}
+              more={t.practice.larger}
+              onChange={(size) => update(() => ({ size }))}
+            />
           </div>
         )}
       </div>
     </main>
+  );
+}
+
+type StepperProps = {
+  label: string;
+  value: number;
+  range: { min: number; max: number; step: number };
+  less: string;
+  more: string;
+  onChange: (value: number) => void;
+};
+
+/** Two joined buttons that turn one setting down and up. */
+function Stepper({ label, value, range, less, more, onChange }: StepperProps) {
+  return (
+    <div className="stepper" role="group" aria-label={label}>
+      <Text size="5">
+        {label}: <strong>{value}</strong>
+      </Text>
+      <div className="stepper-buttons">
+        <Button
+          size="4"
+          variant="outline"
+          disabled={value <= range.min}
+          onClick={() => onChange(clamp(value - range.step, range))}
+        >
+          <Minus />
+          {less}
+        </Button>
+        <Button
+          size="4"
+          variant="outline"
+          disabled={value >= range.max}
+          onClick={() => onChange(clamp(value + range.step, range))}
+        >
+          <Plus />
+          {more}
+        </Button>
+      </div>
+    </div>
   );
 }

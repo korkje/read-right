@@ -169,7 +169,7 @@ export function TextsScreen() {
                 <TextField.Root
                   id="wiki-term"
                   size="3"
-                  style={{ height: "3.5rem", fontSize: "1.5rem" }}
+                  style={{ height: "3.5rem", fontSize: "var(--font-size-6)" }}
                   value={term}
                   onChange={(event) => setTerm(event.target.value)}
                 />
@@ -222,7 +222,7 @@ export function TextsScreen() {
                   id="own-name"
                   autoFocus
                   size="3"
-                  style={{ height: "3.5rem", fontSize: "1.5rem" }}
+                  style={{ height: "3.5rem", fontSize: "var(--font-size-6)" }}
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                 />
@@ -233,7 +233,7 @@ export function TextsScreen() {
                   id="own-text"
                   size="3"
                   rows={6}
-                  style={{ fontSize: "1.25rem" }}
+                  style={{ fontSize: "var(--font-size-5)" }}
                   value={body}
                   onChange={(event) => setBody(event.target.value)}
                 />

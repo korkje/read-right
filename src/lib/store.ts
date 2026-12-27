@@ -39,10 +39,13 @@ export type Data = {
   checks: Check[];
 };
 
+/** Phones start smaller, so that more than a couple of words fit. */
+const onPhone = typeof screen !== "undefined" && Math.min(screen.width, screen.height) < 600;
+
 export const DEFAULTS: Data = {
   speed: 80,
-  size: 56,
-  checkSize: 28,
+  size: onPhone ? 40 : 56,
+  checkSize: onPhone ? 24 : 28,
   texts: [],
   currentId: null,
   positions: {},
