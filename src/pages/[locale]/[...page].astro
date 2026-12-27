@@ -42,6 +42,50 @@ const t = dictionaries[locale];
         document.documentElement.style.colorScheme = dark ? "dark" : "light";
       })();
     </script>
+    <script is:inline>
+      // For a minute after a deploy, a page can ask for files that only another
+      // version has, and stay blank. Reload until they match, but not forever.
+      (function () {
+        var KEY = "read-right-reloads";
+        var MAX_RELOADS = 12;
+
+        function broken() {
+          var island = document.querySelector("astro-island");
+          var styles = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
+          return !island.childElementCount || styles.some(function (link) { return !link.sheet; });
+        }
+
+        function check(checksLeft) {
+          try {
+            if (!broken()) return sessionStorage.removeItem(KEY);
+            // A slow connection looks the same at first, so give it 10 seconds.
+            if (checksLeft > 0) return setTimeout(check, 1000, checksLeft - 1);
+            var reloads = Number(sessionStorage.getItem(KEY));
+            if (reloads >= MAX_RELOADS) return;
+            sessionStorage.setItem(KEY, String(reloads + 1));
+            location.reload();
+          } catch (e) {
+            // Without storage there is no way to count, so don't risk a loop.
+          }
+        }
+
+        // A file that is missing, not just slow, needs no waiting.
+        function missing() {
+          var island = document.querySelector("astro-island");
+          return fetch(island.getAttribute("component-url"), { method: "HEAD" }).then(
+            function (response) { return response.status === 404; },
+            function () { return false; },
+          );
+        }
+
+        addEventListener("load", function () {
+          setTimeout(function () {
+            if (!broken()) return check(0);
+            missing().then(function (gone) { check(gone ? 2 : 10); });
+          }, 1000);
+        });
+      })();
+    </script>
   </head>
   <body>
     <App client:only="react" locale={locale} t={t} page={page} />
