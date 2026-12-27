@@ -47,8 +47,8 @@ const sv: Dictionary = {
   },
   texts: {
     title: "Välj en text",
-    yours: "Texter",
-    read: "Läs",
+    yours: "Mina texter",
+    stories: "Berättelser",
     done: "Färdigläst",
     remove: "Ta bort",
     wikiTitle: "Hitta något på Wikipedia",

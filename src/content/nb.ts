@@ -47,8 +47,8 @@ const nb: Dictionary = {
   },
   texts: {
     title: "Velg en tekst",
-    yours: "Tekster",
-    read: "Les",
+    yours: "Mine tekster",
+    stories: "Fortellinger",
     done: "Ferdig lest",
     remove: "Fjern",
     wikiTitle: "Finn noe på Wikipedia",

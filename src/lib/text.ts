@@ -22,6 +22,14 @@ export function scrollDistance(speed: number, textSize: number, ms: number): num
   return WORD_WIDTH_EM * textSize * (speed / 60_000) * ms;
 }
 
+/** An average letter, space or sign, relative to the text size. Measured in five languages. */
+const CHARACTER_WIDTH_EM = 0.42;
+
+/** About how long the practice text takes to pass, never less than a minute. */
+export function readingMinutes(text: string, speed: number): number {
+  return Math.max(1, Math.round((text.length * CHARACTER_WIDTH_EM) / (WORD_WIDTH_EM * speed)));
+}
+
 /** Turns Wikipedia's plain-text extract into running prose. */
 export function cleanExtract(extract: string): string {
   return extract

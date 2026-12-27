@@ -45,7 +45,7 @@ export type Dictionary = {
   texts: {
     title: string;
     yours: string;
-    read: string;
+    stories: string;
     done: string;
     remove: string;
     wikiTitle: string;

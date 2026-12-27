@@ -47,8 +47,8 @@ const da: Dictionary = {
   },
   texts: {
     title: "Vælg en tekst",
-    yours: "Tekster",
-    read: "Læs",
+    yours: "Mine tekster",
+    stories: "Fortællinger",
     done: "Læst færdig",
     remove: "Fjern",
     wikiTitle: "Find noget på Wikipedia",

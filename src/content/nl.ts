@@ -47,8 +47,8 @@ const nl: Dictionary = {
   },
   texts: {
     title: "Kies een tekst",
-    yours: "Teksten",
-    read: "Lezen",
+    yours: "Mijn teksten",
+    stories: "Verhalen",
     done: "Uitgelezen",
     remove: "Verwijderen",
     wikiTitle: "Zoek iets op Wikipedia",

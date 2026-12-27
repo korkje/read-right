@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { axisTicks, fraction } from "./chart";
 import { fill, matchLocale } from "./i18n";
 import { DEFAULTS, checkReason } from "./store";
-import { cleanExtract, countWords, scrollDistance, wordsPerMinute } from "./text";
+import { cleanExtract, countWords, readingMinutes, scrollDistance, wordsPerMinute } from "./text";
 
 describe("matchLocale", () => {
   it("takes the first supported language", () => {
@@ -62,5 +62,13 @@ describe("fraction", () => {
   it("places a value between two others", () => {
     expect(fraction(15, 10, 20)).toBe(0.5);
     expect(fraction(10, 10, 10)).toBe(0.5);
+  });
+});
+
+describe("readingMinutes", () => {
+  it("follows the speed and is never zero", () => {
+    expect(readingMinutes("a".repeat(5714), 80)).toBe(10);
+    expect(readingMinutes("a".repeat(5714), 160)).toBe(5);
+    expect(readingMinutes("Hei", 80)).toBe(1);
   });
 });

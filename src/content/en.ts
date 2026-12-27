@@ -47,8 +47,8 @@ const en: Dictionary = {
   },
   texts: {
     title: "Choose a text",
-    yours: "Texts",
-    read: "Read",
+    yours: "My texts",
+    stories: "Stories",
     done: "Finished",
     remove: "Remove",
     wikiTitle: "Find something on Wikipedia",

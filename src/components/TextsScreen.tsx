@@ -1,9 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import { AlertDialog, Button, Card, Flex, Heading, Text, TextArea, TextField } from "@radix-ui/themes";
+import {
+  AlertDialog,
+  Button,
+  Card,
+  Flex,
+  Heading,
+  Text,
+  TextArea,
+  TextField,
+} from "@radix-ui/themes";
 import { BookOpen, Check, Search, Trash2 } from "lucide-react";
-import { type SavedText, update } from "@/lib/store";
+import { fill } from "@/lib/i18n";
+import { type Data, type SavedText, update } from "@/lib/store";
+import { readingMinutes, splitWords } from "@/lib/text";
 import { fetchArticle, searchWikipedia, type WikiHit } from "@/lib/wikipedia";
-import { allTexts, useApp } from "./AppProvider";
+import { builtInTexts, useApp } from "./AppProvider";
 import { Screen } from "./Screen";
 
 type WikiState = "idle" | "busy" | "empty" | "error";
@@ -81,31 +92,26 @@ export function TextsScreen() {
               {t.texts.full}
             </Text>
           )}
+          {data.texts.length > 0 && (
+            <Flex direction="column" gap="3">
+              <Heading as="h2" size="6">
+                {t.texts.yours}
+              </Heading>
+              {data.texts.map((text) => (
+                <div key={text.id} className="own-text">
+                  <TextCard text={text} data={data} onChoose={() => choose(text.id)} />
+                  <RemoveButton title={text.title} onRemove={() => remove(text.id)} />
+                </div>
+              ))}
+            </Flex>
+          )}
+
           <Flex direction="column" gap="3">
             <Heading as="h2" size="6">
-              {t.texts.yours}
+              {t.texts.stories}
             </Heading>
-            {allTexts(app, data).map((text) => (
-              <Card key={text.id} size="2">
-                <Flex direction="column" gap="3">
-                  <Text size="6">{text.title}</Text>
-                  {data.finished.includes(text.id) && (
-                    <Text size="5" color="green" className="done">
-                      <Check aria-hidden />
-                      {t.texts.done}
-                    </Text>
-                  )}
-                  <div className="row">
-                    <Button size="4" onClick={() => choose(text.id)}>
-                      <BookOpen />
-                      {t.texts.read}
-                    </Button>
-                    {data.texts.includes(text) && (
-                      <RemoveButton title={text.title} onRemove={() => remove(text.id)} />
-                    )}
-                  </div>
-                </Flex>
-              </Card>
+            {builtInTexts(app).map((text) => (
+              <TextCard key={text.id} text={text} data={data} onChoose={() => choose(text.id)} />
             ))}
           </Flex>
 
@@ -152,7 +158,13 @@ export function TextsScreen() {
             </Text>
             <Flex ref={results} direction="column" gap="2" className="block">
               {hits.map((hit) => (
-                <Button key={hit.pageid} size="4" variant="outline" disabled={wiki === "busy"} onClick={() => open(hit)}>
+                <Button
+                  key={hit.pageid}
+                  size="4"
+                  variant="outline"
+                  disabled={wiki === "busy"}
+                  onClick={() => open(hit)}
+                >
                   {hit.title}
                 </Button>
               ))}
@@ -204,6 +216,39 @@ export function TextsScreen() {
         </>
       )}
     </Screen>
+  );
+}
+
+type TextCardProps = { text: SavedText; data: Data; onChoose: () => void };
+
+/** The whole card is the button. What matters is at the left, where it is easiest to see. */
+function TextCard({ text, data, onChoose }: TextCardProps) {
+  const { t } = useApp();
+  const finished = data.finished.includes(text.id);
+  const position = data.positions[text.id] ?? 0;
+  const minutes = readingMinutes(text.text, data.speed);
+  return (
+    <Card asChild size="2" className="text-card">
+      <button type="button" onClick={onChoose}>
+        <span className={finished ? "text-icon finished" : "text-icon"}>
+          {finished ? <Check aria-hidden /> : <BookOpen aria-hidden />}
+        </span>
+        <span className="text-about">
+          <Text size="6" weight="medium">
+            {text.title}
+          </Text>
+          <Text size="5" color="gray">
+            {fill(t.common.minutes, { n: minutes })}
+            {position > 0 ? ` · ${t.practice.resume}` : finished && ` · ${t.texts.done}`}
+          </Text>
+          {position > 0 && (
+            <span className="text-progress" aria-hidden>
+              <span style={{ width: `${(100 * position) / splitWords(text.text).length}%` }} />
+            </span>
+          )}
+        </span>
+      </button>
+    </Card>
   );
 }
 
