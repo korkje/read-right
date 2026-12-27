@@ -114,6 +114,15 @@ const en: Dictionary = {
     deleteConfirm: "Yes, delete",
     cancel: "Cancel",
   },
+  install: {
+    title: "Install as an app",
+    why: "It then opens like any other app, and works without a connection.",
+    button: "Install",
+    hide: "Hide",
+    ios: "In Safari, tap Share and choose “Add to Home Screen”. If you can't see Share, tap ••• first.",
+    iosData: "The app starts from the beginning. What you have done here stays in Safari.",
+    menu: "Open the browser's menu and choose “Install” or “Add to Home screen”, if it is there.",
+  },
   about: {
     title: "About and sources",
     methodTitle: "How it works",

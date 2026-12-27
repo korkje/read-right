@@ -100,6 +100,15 @@ export type Dictionary = {
     deleteConfirm: string;
     cancel: string;
   };
+  install: {
+    title: string;
+    why: string;
+    button: string;
+    hide: string;
+    ios: string;
+    iosData: string;
+    menu: string;
+  };
   about: {
     title: string;
     methodTitle: string;

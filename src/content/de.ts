@@ -114,6 +114,15 @@ const de: Dictionary = {
     deleteConfirm: "Ja, löschen",
     cancel: "Abbrechen",
   },
+  install: {
+    title: "Als App installieren",
+    why: "Dann öffnen Sie sie wie andere Apps, und sie funktioniert ohne Internet.",
+    button: "Installieren",
+    hide: "Ausblenden",
+    ios: "Tippen Sie in Safari auf „Teilen“ und wählen Sie „Zu Home-Bildschirm hinzufügen“. Wenn Sie „Teilen“ nicht sehen, tippen Sie zuerst auf •••.",
+    iosData: "Die App fängt von vorne an. Was Sie hier gemacht haben, bleibt in Safari.",
+    menu: "Öffnen Sie das Menü des Browsers und wählen Sie „Installieren“ oder „Zum Startbildschirm hinzufügen“, falls vorhanden.",
+  },
   about: {
     title: "Über die App und Quellen",
     methodTitle: "So funktioniert es",

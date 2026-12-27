@@ -114,6 +114,15 @@ const nl: Dictionary = {
     deleteConfirm: "Ja, wissen",
     cancel: "Annuleren",
   },
+  install: {
+    title: "Installeren als app",
+    why: "Dan open je hem net als andere apps, en hij werkt zonder internet.",
+    button: "Installeren",
+    hide: "Verbergen",
+    ios: "Tik in Safari op Deel en kies ‘Zet op beginscherm’. Zie je Deel niet, tik dan eerst op •••.",
+    iosData: "De app begint opnieuw. Wat je hier hebt gedaan, blijft in Safari.",
+    menu: "Open het menu van de browser en kies ‘Installeren’ of ‘Toevoegen aan startscherm’, als dat er staat.",
+  },
   about: {
     title: "Over de app en bronnen",
     methodTitle: "Zo werkt het",

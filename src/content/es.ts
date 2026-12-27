@@ -114,6 +114,15 @@ const es: Dictionary = {
     deleteConfirm: "Sí, borrar",
     cancel: "Cancelar",
   },
+  install: {
+    title: "Instalar como aplicación",
+    why: "Así se abre como las demás aplicaciones y funciona sin conexión.",
+    button: "Instalar",
+    hide: "Ocultar",
+    ios: "En Safari, toque Compartir y elija «Añadir a pantalla de inicio». Si no ve Compartir, toque primero •••.",
+    iosData: "La aplicación empieza de cero. Lo que ha hecho aquí se queda en Safari.",
+    menu: "Abra el menú del navegador y elija «Instalar» o «Añadir a pantalla de inicio», si aparece.",
+  },
   about: {
     title: "Información y fuentes",
     methodTitle: "Cómo funciona",

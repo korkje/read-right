@@ -3,6 +3,7 @@ import { Monitor, Moon, Sun, Trash2 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { clearAll } from "@/lib/store";
 import { useApp } from "./AppProvider";
+import { Install } from "./Install";
 import { LanguageSelect } from "./LanguageSelect";
 import { Screen } from "./Screen";
 
@@ -44,7 +45,8 @@ export function SettingsScreen() {
               ))}
             </div>
           </Flex>
-          <div className="row">
+          <Install />
+          <div className="row section">
             <AlertDialog.Root>
               <AlertDialog.Trigger>
                 <Button size="4" variant="outline" color="red">

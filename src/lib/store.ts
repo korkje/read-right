@@ -37,6 +37,8 @@ export type Data = {
   /** Practice milliseconds per local date (YYYY-MM-DD). */
   days: Record<string, number>;
   checks: Check[];
+  /** The front page's offer to install the app has been turned down. */
+  installHidden: boolean;
 };
 
 /** Phones start smaller, so that more than a couple of words fit. */
@@ -52,6 +54,7 @@ export const DEFAULTS: Data = {
   finished: [],
   days: {},
   checks: [],
+  installHidden: false,
 };
 
 export const SPEED = { min: 20, max: 300, step: 10 };

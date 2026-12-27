@@ -114,6 +114,15 @@ const da: Dictionary = {
     deleteConfirm: "Ja, slet",
     cancel: "Annuller",
   },
+  install: {
+    title: "Installer som app",
+    why: "Så åbner du den som andre apps, og den virker uden internet.",
+    button: "Installer",
+    hide: "Skjul",
+    ios: "Tryk på Del i Safari, og vælg »Føj til hjemmeskærm«. Hvis du ikke kan se Del, skal du trykke på ••• først.",
+    iosData: "Appen starter forfra. Det, du har lavet her, bliver i Safari.",
+    menu: "Åbn browserens menu, og vælg »Installer« eller »Føj til startskærm«, hvis det står der.",
+  },
   about: {
     title: "Om appen og kilder",
     methodTitle: "Sådan virker det",

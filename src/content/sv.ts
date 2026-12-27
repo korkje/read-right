@@ -114,6 +114,15 @@ const sv: Dictionary = {
     deleteConfirm: "Ja, radera",
     cancel: "Avbryt",
   },
+  install: {
+    title: "Installera som app",
+    why: "Då öppnar du den som andra appar, och den fungerar utan internet.",
+    button: "Installera",
+    hide: "Dölj",
+    ios: "Tryck på Dela i Safari och välj ”Lägg till på hemskärmen”. Om du inte ser Dela trycker du på ••• först.",
+    iosData: "Appen börjar om från början. Det du har gjort här blir kvar i Safari.",
+    menu: "Öppna webbläsarens meny och välj ”Installera” eller ”Lägg till på startskärmen” om det finns där.",
+  },
   about: {
     title: "Om appen och källor",
     methodTitle: "Så fungerar det",

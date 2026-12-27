@@ -114,6 +114,15 @@ const nn: Dictionary = {
     deleteConfirm: "Ja, slett",
     cancel: "Avbryt",
   },
+  install: {
+    title: "Installer som app",
+    why: "Då opnar du han som andre appar, og han verkar utan nett.",
+    button: "Installer",
+    hide: "Gøym",
+    ios: "Trykk på Del i Safari, og vel «Legg til på Hjem-skjermen». Ser du ikkje Del, trykkjer du på ••• først.",
+    iosData: "Appen startar på nytt. Det du har gjort her, blir verande i Safari.",
+    menu: "Opne menyen i nettlesaren, og vel «Installer» eller «Legg til på startskjermen» viss det står der.",
+  },
   about: {
     title: "Om appen og kjelder",
     methodTitle: "Slik verkar det",

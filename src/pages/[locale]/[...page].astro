@@ -41,7 +41,24 @@ const t = dictionaries[locale];
           (stored !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.classList.add(dark ? "dark" : "light");
         document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        // The status bar of the installed app.
+        var bar = document.createElement("meta");
+        bar.name = "theme-color";
+        bar.content = dark ? "#111113" : "#ffffff";
+        document.head.append(bar);
       })();
+    </script>
+    <script is:inline>
+      // The browser can offer this before the app has started. See lib/install.ts.
+      addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        window.installEvent = event;
+        dispatchEvent(new Event("installchange"));
+      });
+      addEventListener("appinstalled", function () {
+        window.installed = true;
+        dispatchEvent(new Event("installchange"));
+      });
     </script>
     <script is:inline>
       // For a minute after a deploy, a page can ask for files that only another
@@ -86,6 +103,15 @@ const t = dictionaries[locale];
           }, 1000);
         });
       })();
+    </script>
+    <script>
+      if (import.meta.env.PROD && "serviceWorker" in navigator) {
+        addEventListener("load", () => {
+          navigator.serviceWorker.register(`/sw.js?locale=${document.documentElement.lang}`).catch(() => {
+            // The app then needs a connection, as it did before.
+          });
+        });
+      }
     </script>
   </head>
   <body>
