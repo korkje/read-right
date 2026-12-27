@@ -46,6 +46,9 @@ Jacobs and Robert Southey (English), Swedish folk tales and Zacharias Topelius,
 H.C. Andersen (Danish), the Brothers Grimm (German), Dutch legends, Charles
 Perrault (French), and Fernán Caballero, Lope de Rueda and Samaniego (Spanish).
 
+“Something new” picks from the pleasant, everyday subjects in
+`scripts/topics.mjs`, which finds the articles and writes `src/content/topics.json`.
+
 The translations, stories and check texts were written by an AI and need review by native
 speakers. The check texts are not standardised, so compare a person only with
 themselves, in the same language.

@@ -9,11 +9,11 @@ import {
   TextArea,
   TextField,
 } from "@radix-ui/themes";
-import { BookOpen, Check, Search, Trash2 } from "lucide-react";
+import { BookOpen, Check, Plus, Search, Sparkles, Trash2 } from "lucide-react";
 import { fill } from "@/lib/i18n";
 import { type Data, type SavedText, update } from "@/lib/store";
 import { readingMinutes, splitWords } from "@/lib/text";
-import { fetchArticle, searchWikipedia, type WikiHit } from "@/lib/wikipedia";
+import { fetchArticle, fetchFresh, searchWikipedia, type WikiHit } from "@/lib/wikipedia";
 import { builtInTexts, useApp } from "./AppProvider";
 import { Screen } from "./Screen";
 
@@ -25,6 +25,8 @@ export function TextsScreen() {
   const [term, setTerm] = useState("");
   const [hits, setHits] = useState<WikiHit[]>([]);
   const [wiki, setWiki] = useState<WikiState>("idle");
+  const [fresh, setFresh] = useState<"idle" | "busy" | "error">("idle");
+  const [adding, setAdding] = useState(false);
   const [name, setName] = useState("");
   const [body, setBody] = useState("");
   const [full, setFull] = useState(false);
@@ -41,7 +43,13 @@ export function TextsScreen() {
 
   const add = (text: SavedText) => {
     const saved = update((d) => ({
-      texts: [text, ...d.texts.filter((other) => other.id !== text.id)],
+      texts: [
+        text,
+        ...d.texts.filter(
+          (other) =>
+            other.id !== text.id && !(text.fresh && other.fresh && d.finished.includes(other.id)),
+        ),
+      ],
     }));
     setFull(!saved);
     if (saved) choose(text.id);
@@ -57,6 +65,16 @@ export function TextsScreen() {
         finished: d.finished.filter((other) => other !== id),
       };
     });
+
+  const surprise = async (data: Data) => {
+    setFresh("busy");
+    try {
+      add(await fetchFresh(locale, [...data.finished, ...data.texts.map((text) => text.id)]));
+      setFresh("idle");
+    } catch {
+      setFresh("error");
+    }
+  };
 
   const search = async (wanted: string) => {
     if (!wanted.trim()) return;
@@ -92,6 +110,18 @@ export function TextsScreen() {
               {t.texts.full}
             </Text>
           )}
+          <Flex direction="column" gap="3" className="block">
+            <Button size="4" disabled={fresh === "busy"} onClick={() => surprise(data)}>
+              <Sparkles />
+              {t.texts.fresh}
+            </Button>
+            <Text size="5" role="status">
+              {fresh === "idle" && t.texts.freshHint}
+              {fresh === "busy" && t.texts.searching}
+              {fresh === "error" && t.texts.error}
+            </Text>
+          </Flex>
+
           {data.texts.length > 0 && (
             <Flex direction="column" gap="3">
               <Heading as="h2" size="6">
@@ -171,48 +201,58 @@ export function TextsScreen() {
             </Flex>
           </Flex>
 
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              const text = body.trim();
-              if (!text) return;
-              const title = name.trim() || text.split(/\s+/).slice(0, 5).join(" ");
-              add({ id: `own-${Date.now()}`, title, text });
-            }}
-          >
-            <Flex direction="column" gap="3">
-              <Heading as="h2" size="6">
+          {adding ? (
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                const text = body.trim();
+                if (!text) return;
+                const title = name.trim() || text.split(/\s+/).slice(0, 5).join(" ");
+                add({ id: `own-${Date.now()}`, title, text });
+              }}
+            >
+              <Flex direction="column" gap="3">
+                <Heading as="h2" size="6">
+                  {t.texts.ownTitle}
+                </Heading>
+                <Text as="label" size="5" htmlFor="own-name">
+                  {t.texts.ownName}
+                </Text>
+                <TextField.Root
+                  id="own-name"
+                  autoFocus
+                  size="3"
+                  style={{ height: "3.5rem", fontSize: "1.5rem" }}
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                />
+                <Text as="label" size="5" htmlFor="own-text">
+                  {t.texts.ownText}
+                </Text>
+                <TextArea
+                  id="own-text"
+                  size="3"
+                  rows={6}
+                  style={{ fontSize: "1.25rem" }}
+                  value={body}
+                  onChange={(event) => setBody(event.target.value)}
+                />
+                <div className="row">
+                  <Button size="4" type="submit" disabled={!body.trim()}>
+                    <BookOpen />
+                    {t.texts.ownSave}
+                  </Button>
+                </div>
+              </Flex>
+            </form>
+          ) : (
+            <div className="row section">
+              <Button size="4" variant="soft" onClick={() => setAdding(true)}>
+                <Plus />
                 {t.texts.ownTitle}
-              </Heading>
-              <Text as="label" size="5" htmlFor="own-name">
-                {t.texts.ownName}
-              </Text>
-              <TextField.Root
-                id="own-name"
-                size="3"
-                style={{ height: "3.5rem", fontSize: "1.5rem" }}
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-              />
-              <Text as="label" size="5" htmlFor="own-text">
-                {t.texts.ownText}
-              </Text>
-              <TextArea
-                id="own-text"
-                size="3"
-                rows={6}
-                style={{ fontSize: "1.25rem" }}
-                value={body}
-                onChange={(event) => setBody(event.target.value)}
-              />
-              <div className="row">
-                <Button size="4" type="submit" disabled={!body.trim()}>
-                  <BookOpen />
-                  {t.texts.ownSave}
-                </Button>
-              </div>
-            </Flex>
-          </form>
+              </Button>
+            </div>
+          )}
         </>
       )}
     </Screen>

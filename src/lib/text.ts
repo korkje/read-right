@@ -39,3 +39,11 @@ export function cleanExtract(extract: string): string {
     .replace(/\s+/g, " ")
     .trim();
 }
+
+/** The start of an extract: whole paragraphs, up to the one that reaches `words`. */
+export function firstPart(extract: string, words: number): string {
+  const lines = extract.split("\n");
+  let count = 0;
+  const end = lines.findIndex((line) => (count += splitWords(line).length) >= words);
+  return end < 0 ? extract : lines.slice(0, end + 1).join("\n");
+}

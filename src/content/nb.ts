@@ -47,6 +47,8 @@ const nb: Dictionary = {
   },
   texts: {
     title: "Velg en tekst",
+    fresh: "Noe nytt",
+    freshHint: "Få en tekst fra Wikipedia om noe hyggelig.",
     yours: "Mine tekster",
     stories: "Fortellinger",
     done: "Ferdig lest",
@@ -114,7 +116,7 @@ const nb: Dictionary = {
     limitsTitle: "Hva dette ikke er",
     limits: "Dette er et treningsverktøy, ikke medisinsk utstyr, og det kan ikke stille diagnoser. Det er ikke testet i en studie. Spør legen eller en synspedagog om treningen passer for deg. Søk hjelp med en gang hvis synet plutselig endrer seg.",
     privacyTitle: "Personvern",
-    privacy: "Tekster, treningstid og resultater lagres bare på denne enheten. Hvis du søker på Wikipedia, sendes søket til Wikipedia.",
+    privacy: "Tekster, treningstid og resultater lagres bare på denne enheten. Når du søker eller henter tekster på Wikipedia, kan Wikipedia se hva.",
     creditTitle: "Takk til",
     credit: "Metoden bygger på publisert forskning fra gruppen bak det opprinnelige Read-Right ved University College London (UCL). Dette er et uavhengig prosjekt som ikke er laget eller godkjent av UCL.",
     contactTitle: "Kontakt",

@@ -47,6 +47,8 @@ const es: Dictionary = {
   },
   texts: {
     title: "Elegir un texto",
+    fresh: "Algo nuevo",
+    freshHint: "Reciba un texto de Wikipedia sobre algo agradable.",
     yours: "Mis textos",
     stories: "Cuentos",
     done: "Terminado",
@@ -114,7 +116,7 @@ const es: Dictionary = {
     limitsTitle: "Qué no es",
     limits: "Es una herramienta de práctica, no un producto sanitario, y no puede dar un diagnóstico. No se ha probado en ningún estudio. Pregunte a su médico o a un especialista en rehabilitación visual si esta práctica es adecuada para usted. Busque ayuda de inmediato si su vista cambia de repente.",
     privacyTitle: "Privacidad",
-    privacy: "Sus textos, el tiempo de práctica y los resultados se guardan solo en este dispositivo. Si busca en Wikipedia, la búsqueda se envía a Wikipedia.",
+    privacy: "Sus textos, el tiempo de práctica y los resultados se guardan solo en este dispositivo. Cuando busca en Wikipedia o descarga un texto, Wikipedia puede ver lo que ha pedido.",
     creditTitle: "Agradecimientos",
     credit: "El método se basa en investigaciones publicadas por el equipo del Read-Right original en University College London (UCL). Este es un proyecto independiente, no realizado ni aprobado por UCL.",
     contactTitle: "Contacto",

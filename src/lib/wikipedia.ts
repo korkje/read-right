@@ -1,6 +1,9 @@
 import type { Locale } from "./i18n";
 import type { SavedText } from "./store";
-import { cleanExtract } from "./text";
+import { cleanExtract, firstPart } from "./text";
+
+/** About a day's practice at the starting speed. */
+const FRESH_WORDS = 1500;
 
 const host = (locale: Locale) => `https://${locale === "nb" ? "no" : locale}.wikipedia.org`;
 
@@ -28,16 +31,32 @@ export async function searchWikipedia(locale: Locale, term: string): Promise<Wik
   return result.query?.search ?? [];
 }
 
-export async function fetchArticle(locale: Locale, hit: WikiHit): Promise<SavedText> {
+const articleId = (locale: Locale, pageid: number) => `wiki-${locale}-${pageid}`;
+
+/** The start of an article on a pleasant subject, one not read before if any is left. */
+export async function fetchFresh(locale: Locale, seen: string[]): Promise<SavedText> {
+  const { default: topics } = await import("@/content/topics.json");
+  const all: WikiHit[] = topics[locale];
+  const unseen = all.filter((hit) => !seen.includes(articleId(locale, hit.pageid)));
+  const choices = unseen.length > 0 ? unseen : all;
+  const hit = choices[Math.floor(Math.random() * choices.length)];
+  return { ...(await fetchArticle(locale, hit, FRESH_WORDS)), fresh: true };
+}
+
+export async function fetchArticle(
+  locale: Locale,
+  hit: WikiHit,
+  words = Infinity,
+): Promise<SavedText> {
   const result = await query<{ query: { pages: { extract?: string }[] } }>(locale, {
     prop: "extracts",
     explaintext: "1",
     pageids: String(hit.pageid),
   });
-  const text = cleanExtract(result.query.pages[0]?.extract ?? "");
+  const text = cleanExtract(firstPart(result.query.pages[0]?.extract ?? "", words));
   if (!text) throw new Error("The article has no text");
   return {
-    id: `wiki-${locale}-${hit.pageid}`,
+    id: articleId(locale, hit.pageid),
     title: hit.title,
     text,
     source: `${host(locale)}/?curid=${hit.pageid}`,

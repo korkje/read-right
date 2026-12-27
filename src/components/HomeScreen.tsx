@@ -67,7 +67,7 @@ export function HomeScreen() {
             {/* A test that is due comes first, but never blocks practice. */}
             {reason ? check : practice}
             {reason ? practice : check}
-            <div className="row">
+            <div className="row menu section">
               <Button asChild size="4" variant="outline">
                 <a href={`/${locale}/progress/`}>
                   <ChartLine />

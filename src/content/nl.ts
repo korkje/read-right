@@ -47,6 +47,8 @@ const nl: Dictionary = {
   },
   texts: {
     title: "Kies een tekst",
+    fresh: "Iets nieuws",
+    freshHint: "Krijg een tekst van Wikipedia over iets leuks.",
     yours: "Mijn teksten",
     stories: "Verhalen",
     done: "Uitgelezen",
@@ -114,7 +116,7 @@ const nl: Dictionary = {
     limitsTitle: "Wat dit niet is",
     limits: "Dit is een oefenprogramma, geen medisch hulpmiddel, en het kan geen diagnose stellen. Het is niet in een studie getest. Vraag uw arts of een specialist in visuele revalidatie of deze training bij u past. Zoek direct hulp als uw zicht plotseling verandert.",
     privacyTitle: "Privacy",
-    privacy: "Teksten, oefentijd en resultaten worden alleen op dit apparaat bewaard. Als u op Wikipedia zoekt, wordt de zoekopdracht naar Wikipedia gestuurd.",
+    privacy: "Teksten, oefentijd en resultaten worden alleen op dit apparaat bewaard. Als u op Wikipedia zoekt of er teksten ophaalt, kan Wikipedia zien welke.",
     creditTitle: "Met dank aan",
     credit: "De methode is gebaseerd op gepubliceerd onderzoek van het team achter het oorspronkelijke Read-Right aan University College London (UCL). Dit is een onafhankelijk project dat niet door UCL is gemaakt of goedgekeurd.",
     contactTitle: "Contact",

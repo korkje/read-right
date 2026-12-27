@@ -47,6 +47,8 @@ const en: Dictionary = {
   },
   texts: {
     title: "Choose a text",
+    fresh: "Something new",
+    freshHint: "Get a text from Wikipedia about something pleasant.",
     yours: "My texts",
     stories: "Stories",
     done: "Finished",
@@ -114,7 +116,7 @@ const en: Dictionary = {
     limitsTitle: "What this is not",
     limits: "This is a practice tool, not a medical device, and it can't diagnose anything. It has not been tested in a study. Ask your doctor or a vision rehabilitation specialist whether this practice suits you. Get help straight away if your vision suddenly changes.",
     privacyTitle: "Privacy",
-    privacy: "Your texts, practice time and results are stored only on this device. If you search Wikipedia, the search is sent to Wikipedia.",
+    privacy: "Your texts, practice time and results are stored only on this device. When you search Wikipedia or get a text from it, Wikipedia can see what you asked for.",
     creditTitle: "Credit",
     credit: "The method is based on published research by the team behind the original Read-Right at University College London (UCL). This is an independent project, not made or approved by UCL.",
     contactTitle: "Contact",

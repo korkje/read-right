@@ -1,17 +1,18 @@
-export const LOCALES = ["en", "nb", "nn", "sv", "da", "de", "nl", "fr", "es"] as const;
+/** In alphabetical order by name, which is how they are listed. */
+export const LOCALES = ["da", "de", "en", "es", "fr", "nl", "nb", "nn", "sv"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /** Each language in its own words, so it can be found from any other one. */
 export const LOCALE_NAMES: Record<Locale, string> = {
+  da: "Dansk",
+  de: "Deutsch",
   en: "English",
+  es: "Español",
+  fr: "Français",
+  nl: "Nederlands",
   nb: "Norsk bokmål",
   nn: "Norsk nynorsk",
   sv: "Svenska",
-  da: "Dansk",
-  de: "Deutsch",
-  nl: "Nederlands",
-  fr: "Français",
-  es: "Español",
 };
 
 export function isLocale(value: string): value is Locale {

@@ -45,6 +45,16 @@ astro-island:empty::after {
   gap: 0.75rem;
 }
 
+/* Every line of the menu ends where the buttons above it do. */
+.menu > * {
+  flex: 1 1 auto;
+}
+
+/* More room between sections than inside them. */
+.screen > .rt-Flex > :not(h1) + :is(:has(h2), .section) {
+  margin-top: 1.5rem;
+}
+
 /* Bigger targets than Radix's largest size, and room for labels that wrap. */
 .screen .rt-BaseButton,
 .player .rt-BaseButton {
@@ -90,7 +100,6 @@ astro-island:empty::after {
   align-items: center;
   gap: 0.5rem 1rem;
   width: 100%;
-  max-width: 36rem;
 }
 .today .rt-ProgressRoot {
   height: 1rem;
@@ -258,7 +267,6 @@ astro-island:empty::after {
 }
 .player-top .today {
   justify-content: flex-end;
-  max-width: none;
 }
 .player-top .rt-ProgressRoot {
   max-width: 16rem;

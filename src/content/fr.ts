@@ -47,6 +47,8 @@ const fr: Dictionary = {
   },
   texts: {
     title: "Choisir un texte",
+    fresh: "Du nouveau",
+    freshHint: "Recevez un texte de Wikipédia sur un sujet agréable.",
     yours: "Mes textes",
     stories: "Histoires",
     done: "Terminé",
@@ -114,7 +116,7 @@ const fr: Dictionary = {
     limitsTitle: "Ce que ce n'est pas",
     limits: "C'est un outil d'entraînement, pas un dispositif médical, et il ne peut pas poser de diagnostic. Il n'a pas été testé dans une étude. Demandez à votre médecin ou à un spécialiste de la rééducation visuelle si cet entraînement vous convient. Consultez en urgence si votre vue change brusquement.",
     privacyTitle: "Vie privée",
-    privacy: "Vos textes, votre temps d'entraînement et vos résultats restent sur cet appareil. Si vous cherchez sur Wikipédia, la recherche est envoyée à Wikipédia.",
+    privacy: "Vos textes, votre temps d'entraînement et vos résultats restent sur cet appareil. Quand vous cherchez sur Wikipédia ou chargez un texte, Wikipédia peut voir ce que vous avez demandé.",
     creditTitle: "Remerciements",
     credit: "La méthode s'appuie sur les recherches publiées par l'équipe du Read-Right original à University College London (UCL). Ce projet est indépendant : il n'est ni réalisé ni approuvé par UCL.",
     contactTitle: "Contact",

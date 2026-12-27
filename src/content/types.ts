@@ -44,6 +44,8 @@ export type Dictionary = {
   };
   texts: {
     title: string;
+    fresh: string;
+    freshHint: string;
     yours: string;
     stories: string;
     done: string;

@@ -1,7 +1,15 @@
 import { useSyncExternalStore } from "react";
 import type { Locale } from "./i18n";
 
-export type SavedText = { id: string; title: string; text: string; source?: string; credit?: string };
+export type SavedText = {
+  id: string;
+  title: string;
+  text: string;
+  source?: string;
+  credit?: string;
+  /** Picked by the app, so it can make room for the next one once it is read. */
+  fresh?: boolean;
+};
 export type Check = {
   at: number;
   locale: Locale;

@@ -47,6 +47,8 @@ const de: Dictionary = {
   },
   texts: {
     title: "Text wählen",
+    fresh: "Etwas Neues",
+    freshHint: "Einen Text aus Wikipedia über etwas Schönes lesen.",
     yours: "Meine Texte",
     stories: "Geschichten",
     done: "Zu Ende gelesen",
@@ -114,7 +116,7 @@ const de: Dictionary = {
     limitsTitle: "Was dies nicht ist",
     limits: "Dies ist ein Übungsprogramm, kein Medizinprodukt, und es kann keine Diagnosen stellen. Es wurde nicht in einer Studie geprüft. Fragen Sie Ihre Ärztin, Ihren Arzt oder eine Fachkraft für Sehrehabilitation, ob das Training für Sie geeignet ist. Holen Sie sofort Hilfe, wenn sich Ihr Sehen plötzlich verändert.",
     privacyTitle: "Datenschutz",
-    privacy: "Texte, Trainingszeit und Ergebnisse werden nur auf diesem Gerät gespeichert. Wenn Sie auf Wikipedia suchen, wird die Suche an Wikipedia gesendet.",
+    privacy: "Texte, Trainingszeit und Ergebnisse werden nur auf diesem Gerät gespeichert. Wenn Sie auf Wikipedia suchen oder Texte von dort laden, sieht Wikipedia, was Sie suchen oder laden.",
     creditTitle: "Dank an",
     credit: "Die Methode beruht auf veröffentlichter Forschung des Teams hinter dem ursprünglichen Read-Right am University College London (UCL). Dies ist ein unabhängiges Projekt, das nicht vom UCL stammt oder geprüft wurde.",
     contactTitle: "Kontakt",

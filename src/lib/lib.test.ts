@@ -2,7 +2,14 @@ import { describe, expect, it } from "vitest";
 import { axisTicks, fraction } from "./chart";
 import { fill, matchLocale } from "./i18n";
 import { DEFAULTS, checkReason } from "./store";
-import { cleanExtract, countWords, readingMinutes, scrollDistance, wordsPerMinute } from "./text";
+import {
+  cleanExtract,
+  countWords,
+  firstPart,
+  readingMinutes,
+  scrollDistance,
+  wordsPerMinute,
+} from "./text";
 
 describe("matchLocale", () => {
   it("takes the first supported language", () => {
@@ -32,7 +39,14 @@ it("removes headings from Wikipedia text", () => {
 
 it("suggests a check before practice, and after five more hours of it", () => {
   const hour = 3_600_000;
-  const check = { at: 0, locale: "nb" as const, wpm: 100, correct: 3, practicedMs: 2 * hour, set: 0 as const };
+  const check = {
+    at: 0,
+    locale: "nb" as const,
+    wpm: 100,
+    correct: 3,
+    practicedMs: 2 * hour,
+    set: 0 as const,
+  };
   expect(checkReason(DEFAULTS)).toBe("checkFirst");
   expect(checkReason({ ...DEFAULTS, days: { a: hour } })).toBe("checkMissed");
   expect(checkReason({ ...DEFAULTS, days: { a: 6 * hour }, checks: [check] })).toBe(null);
@@ -47,7 +61,13 @@ it("scrolls in proportion to speed, text size and time", () => {
 
 describe("axisTicks", () => {
   it("gives a few round values with room around the results", () => {
-    for (const values of [[100, 115], [80, 80], [12, 14], [60, 240], [95, 310, 140]]) {
+    for (const values of [
+      [100, 115],
+      [80, 80],
+      [12, 14],
+      [60, 240],
+      [95, 310, 140],
+    ]) {
       const ticks = axisTicks(values);
       expect(ticks.length).toBeGreaterThanOrEqual(3);
       expect(ticks.length).toBeLessThanOrEqual(6);
@@ -70,5 +90,13 @@ describe("readingMinutes", () => {
     expect(readingMinutes("a".repeat(5714), 80)).toBe(10);
     expect(readingMinutes("a".repeat(5714), 160)).toBe(5);
     expect(readingMinutes("Hei", 80)).toBe(1);
+  });
+});
+
+describe("firstPart", () => {
+  it("stops after the paragraph that reaches the limit", () => {
+    expect(firstPart("a b c\nd e f\ng h", 4)).toBe("a b c\nd e f");
+    expect(firstPart("a b c\nd e f", 3)).toBe("a b c");
+    expect(firstPart("a b\nc", 10)).toBe("a b\nc");
   });
 });
