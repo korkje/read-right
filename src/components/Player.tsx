@@ -17,12 +17,15 @@ import { checkReason, clamp, dayKey, SIZE, SPEED, update, useData } from "@/lib/
 import { scrollDistance, splitWords } from "@/lib/text";
 import { useWakeLock } from "@/lib/wakeLock";
 import { currentText, nextText, useApp } from "./AppProvider";
+import { Countdown } from "./Countdown";
 import { SaveWarning } from "./SaveWarning";
 import { Today } from "./Today";
 
 const SAVE_EVERY_MS = 5_000;
 /** A longer gap than this between frames means the page wasn't really showing. */
 const MAX_FRAME_MS = 100;
+/** Time to reach full speed, so the eyes can catch up with the text. */
+const RAMP_MS = 800;
 
 export function Player() {
   const app = useApp();
@@ -37,6 +40,8 @@ export function Player() {
   const pace = useRef({ speed: data.speed, size: data.size });
   const startAt = useRef(data.positions[text.id] ?? 0);
   const [playing, setPlaying] = useState(true);
+  /** The text stands still until the countdown is over. */
+  const [counting, setCounting] = useState(true);
   const [finished, setFinished] = useState(false);
   /** Where the reader was before starting over. */
   const [undoTo, setUndoTo] = useState<number | null>(null);
@@ -56,7 +61,17 @@ export function Player() {
 
   useEffect(() => {
     if (!playing) return;
+    const pauseWhenHidden = () => {
+      if (document.hidden) setPlaying(false);
+    };
+    document.addEventListener("visibilitychange", pauseWhenHidden);
+    return () => document.removeEventListener("visibilitychange", pauseWhenHidden);
+  }, [playing]);
+
+  useEffect(() => {
+    if (!playing || counting) return;
     let frame = 0;
+    let moved = 0;
     let last: number | null = null;
     let unsaved = 0;
 
@@ -74,8 +89,10 @@ export function Player() {
       const ms = last === null ? 0 : Math.min(now - last, MAX_FRAME_MS);
       last = now;
       unsaved += ms;
+      moved += ms;
       const { speed, size } = pace.current;
-      if (!scroller.current!.advance(scrollDistance(speed, size, ms))) {
+      const distance = scrollDistance(speed, size, ms) * Math.min(1, moved / RAMP_MS);
+      if (!scroller.current!.advance(distance)) {
         // The cleanup below saves the time; the text starts over next time.
         update((d) => ({ finished: [...new Set([...d.finished, text.id])] }));
         setFinished(true);
@@ -88,22 +105,17 @@ export function Player() {
     };
     frame = requestAnimationFrame(tick);
 
-    const pauseWhenHidden = () => {
-      if (document.hidden) setPlaying(false);
-    };
-    document.addEventListener("visibilitychange", pauseWhenHidden);
     // Leaving the page doesn't run the cleanup below, so save here too.
     const saveOnLeave = () => save(scroller.current!.position);
     window.addEventListener("pagehide", saveOnLeave);
 
     return () => {
       cancelAnimationFrame(frame);
-      document.removeEventListener("visibilitychange", pauseWhenHidden);
       window.removeEventListener("pagehide", saveOnLeave);
       const position = scroller.current!.position;
       save(position >= words.length ? 0 : position);
     };
-  }, [playing, text.id, words.length]);
+  }, [playing, counting, text.id, words.length]);
 
   useWakeLock(playing);
 
@@ -118,6 +130,7 @@ export function Player() {
     scroller.current!.seek(0);
     update((d) => ({ positions: { ...d.positions, [text.id]: 0 } }));
     setFinished(false);
+    setCounting(true);
     setPlaying(true);
   };
 
@@ -172,6 +185,11 @@ export function Player() {
               </>
             )}
           </Flex>
+        )}
+        {playing && counting && (
+          <div className="player-count">
+            <Countdown onDone={() => setCounting(false)} />
+          </div>
         )}
         <div className="player-track" ref={track} hidden={finished} />
       </div>

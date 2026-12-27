@@ -17,7 +17,7 @@ const sv: Dictionary = {
     today: "{n} av 20 minuter i dag",
     practiceHint: "Läs en rad med text som rör sig, upp till 20 minuter om dagen. Ta paus när du vill.",
     changeText: "Välj text",
-    independent: "Ett oberoende projekt, inte programmet från UCL.",
+    independent: "Ett oberoende projekt baserat på forskning",
     check: "Gör testet",
     checkHint: "Tre korta texter, cirka 3 minuter",
     checkMissed: "Gör ett test nu, så kan du se dina framsteg senare.",

@@ -6,6 +6,7 @@ import { CHECK_SIZE, checksIn, clamp, totalPractice, update, useData } from "@/l
 import { countWords, wordsPerMinute } from "@/lib/text";
 import { useWakeLock } from "@/lib/wakeLock";
 import { useApp } from "./AppProvider";
+import { Countdown } from "./Countdown";
 import { Screen } from "./Screen";
 import { Steps } from "./Steps";
 
@@ -22,20 +23,11 @@ export function CheckScreen() {
   const [phase, setPhase] = useState<Phase>("intro");
   const [set, setSet] = useState(0);
   const [index, setIndex] = useState(0);
-  const [count, setCount] = useState(3);
+  const [attempt, setAttempt] = useState(0);
   const [readings, setReadings] = useState<Reading[]>([]);
   const [previous, setPrevious] = useState<{ wpm: number; same: boolean } | null>(null);
   const [wpm, setWpm] = useState(0);
   const shownAt = useRef(0);
-
-  useEffect(() => {
-    if (phase !== "countdown") return;
-    const timer = setTimeout(() => {
-      if (count > 1) setCount(count - 1);
-      else setPhase("read");
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, [phase, count]);
 
   useEffect(() => {
     if (phase === "read") shownAt.current = performance.now();
@@ -56,7 +48,7 @@ export function CheckScreen() {
   const current = t.checkTexts[set * TEXTS_PER_CHECK + index];
 
   const countDown = () => {
-    setCount(3);
+    setAttempt(attempt + 1);
     setPhase("countdown");
   };
 
@@ -214,7 +206,7 @@ export function CheckScreen() {
           {phase === "countdown" && (
             <Flex direction="column" gap="2">
               <Text size="7">{t.check.getReady}</Text>
-              <span className="countdown">{count}</span>
+              <Countdown key={attempt} onDone={() => setPhase("read")} />
             </Flex>
           )}
           {phase === "read" && (

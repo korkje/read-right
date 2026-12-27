@@ -23,13 +23,13 @@ export class Scroller {
     private words: string[],
   ) {}
 
-  /** Goes on from `word`, past mid-screen, with the words before it faded. */
+  /** Goes on from `word`, at mid-screen, with the words before it faded. */
   seek(word: number): void {
     this.track.replaceChildren();
     this.chunks = [];
     this.from = Math.max(0, Math.min(word, this.words.length - 1));
     this.nextWord = this.from;
-    this.x = this.viewport.clientWidth * 0.6;
+    this.x = this.viewport.clientWidth / 2;
     this.fill();
     this.fillLeft();
     this.draw();

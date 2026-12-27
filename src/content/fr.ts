@@ -17,7 +17,7 @@ const fr: Dictionary = {
     today: "{n} minutes sur 20 aujourd'hui",
     practiceHint: "Lisez une ligne de texte qui défile, jusqu'à 20 minutes par jour. Faites une pause quand vous voulez.",
     changeText: "Choisir un texte",
-    independent: "Un projet indépendant, et non le programme de l'UCL.",
+    independent: "Un projet indépendant fondé sur la recherche",
     check: "Faire le test",
     checkHint: "Trois textes courts, environ 3 minutes",
     checkMissed: "Faites un test maintenant pour voir vos progrès plus tard.",

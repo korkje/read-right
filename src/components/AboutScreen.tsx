@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Flex, Heading, Link, Text } from "@radix-ui/themes";
 import { useApp } from "./AppProvider";
 import { Screen } from "./Screen";
@@ -6,19 +7,25 @@ const REPOSITORY = "github.com/korkje/read-right";
 
 export function AboutScreen() {
   const { t } = useApp();
+
+  // The browser looks for the section before the page has been drawn.
+  useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, []);
+
   const sections = [
     [t.about.methodTitle, t.about.method],
     [t.about.evidenceTitle, t.about.evidence],
     [t.about.limitsTitle, t.about.limits],
     [t.about.privacyTitle, t.about.privacy],
-    [t.about.creditTitle, t.about.credit],
+    [t.about.creditTitle, t.about.credit, "credit"],
   ];
   return (
     <Screen title={t.about.title}>
       {() => (
         <>
-          {sections.map(([title, text]) => (
-            <Flex key={title} direction="column" gap="2">
+          {sections.map(([title, text, id]) => (
+            <Flex key={title} id={id} direction="column" gap="2">
               <Heading as="h2" size="6">
                 {title}
               </Heading>

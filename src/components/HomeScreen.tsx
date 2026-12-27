@@ -1,4 +1,4 @@
-import { Button, Callout, Flex, Heading, Text } from "@radix-ui/themes";
+import { Button, Callout, Flex, Heading, Link, Text } from "@radix-ui/themes";
 import { BookOpen, ChartLine, Info, Play, Settings, Timer } from "lucide-react";
 import { checkReason } from "@/lib/store";
 import { currentText, useApp } from "./AppProvider";
@@ -59,13 +59,15 @@ export function HomeScreen() {
         );
         return (
           <>
-            <Flex direction="column" gap="2">
+            <Flex direction="column" gap="2" className="intro">
               <Heading as="h1" size="8">
                 Read-Right
               </Heading>
               <Text size="5">{t.common.tagline}</Text>
-              <Text size="4" color="gray">
-                {t.home.independent}
+              <Text size="4">
+                <Link href={`/${locale}/about/#credit`} underline="always">
+                  {t.home.independent}
+                </Link>
               </Text>
             </Flex>
             {/* A test that is due comes first, but never blocks practice. */}

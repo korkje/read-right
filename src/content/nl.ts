@@ -17,7 +17,7 @@ const nl: Dictionary = {
     today: "{n} van 20 minuten vandaag",
     practiceHint: "Lees een regel tekst die beweegt, tot 20 minuten per dag. Neem pauze wanneer u wilt.",
     changeText: "Tekst kiezen",
-    independent: "Een onafhankelijk project, niet het programma van UCL.",
+    independent: "Een onafhankelijk project op basis van onderzoek",
     check: "Test doen",
     checkHint: "Drie korte teksten, ongeveer 3 minuten",
     checkMissed: "Doe nu een test. Dan ziet u later uw voortgang.",

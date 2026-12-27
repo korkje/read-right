@@ -17,7 +17,7 @@ const nb: Dictionary = {
     today: "{n} av 20 minutter i dag",
     practiceHint: "Les en linje med tekst som beveger seg, opptil 20 minutter om dagen. Ta pause når du vil.",
     changeText: "Velg tekst",
-    independent: "Et uavhengig prosjekt, ikke programmet fra UCL.",
+    independent: "Et uavhengig prosjekt basert på forskning",
     check: "Ta testen",
     checkHint: "Tre korte tekster, cirka 3 minutter",
     checkMissed: "Ta en test nå, så kan du se framgangen senere.",

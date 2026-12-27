@@ -44,6 +44,11 @@ astro-island:empty::after {
   min-height: 100dvh;
   margin-inline: auto;
   padding: 1rem 1.5rem 2rem;
+  text-wrap: pretty;
+}
+/* No single word on a line of its own. */
+.screen :is(h1, h2, .intro) {
+  text-wrap: balance;
 }
 
 .row {
@@ -85,6 +90,7 @@ astro-island:empty::after {
 
 /* The width follows the size, so the lines break in the same places. */
 .still-text {
+  text-wrap: wrap;
   max-width: 20.5em;
   margin: 0;
   line-height: 1.6;
@@ -287,6 +293,8 @@ astro-island:empty::after {
   max-width: 16rem;
 }
 .player-line {
+  position: relative;
+  container-type: size;
   display: flex;
   align-items: center;
   min-width: 0;
@@ -296,6 +304,18 @@ astro-island:empty::after {
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
+}
+/* Right above where the text begins, and smaller if there is little room. */
+.player-count {
+  position: absolute;
+  left: 50%;
+  bottom: calc(50% + 0.75em);
+  line-height: 1;
+}
+.player-count .countdown {
+  display: block;
+  font-size: min(1.25em, 50cqh - 0.75em);
+  line-height: 1;
 }
 .player-track {
   display: flex;

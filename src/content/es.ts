@@ -17,7 +17,7 @@ const es: Dictionary = {
     today: "{n} de 20 minutos hoy",
     practiceHint: "Lea una línea de texto que se mueve, hasta 20 minutos al día. Descanse cuando quiera.",
     changeText: "Elegir texto",
-    independent: "Un proyecto independiente, no el programa de UCL.",
+    independent: "Un proyecto independiente basado en la investigación",
     check: "Hacer la prueba",
     checkHint: "Tres textos cortos, unos 3 minutos",
     checkMissed: "Haga una prueba ahora para ver después su progreso.",
