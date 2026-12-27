@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fill, matchLocale } from "./i18n";
 import { DEFAULTS, checkReason } from "./store";
-import { cleanExtract, countWords, wordsPerMinute } from "./text";
+import { cleanExtract, countWords, scrollDistance, wordsPerMinute } from "./text";
 
 describe("matchLocale", () => {
   it("takes the first supported language", () => {
@@ -36,4 +36,10 @@ it("suggests a check before practice, and after five more hours of it", () => {
   expect(checkReason({ ...DEFAULTS, days: { a: hour } })).toBe("checkMissed");
   expect(checkReason({ ...DEFAULTS, days: { a: 6 * hour }, checks: [check] })).toBe(null);
   expect(checkReason({ ...DEFAULTS, days: { a: 7 * hour }, checks: [check] })).toBe("checkDue");
+});
+
+it("scrolls in proportion to speed, text size and time", () => {
+  expect(scrollDistance(60, 50, 1000)).toBeCloseTo(150);
+  expect(scrollDistance(120, 50, 1000)).toBeCloseTo(300);
+  expect(scrollDistance(60, 100, 500)).toBeCloseTo(150);
 });

@@ -42,12 +42,9 @@ export class Scroller {
     return this.words.length;
   }
 
-  /** Advances the text. Returns false when all of it has left the screen. */
-  advance(ms: number, wordsPerMinute: number): boolean {
-    const width = this.chunks.reduce((sum, chunk) => sum + chunk.width, 0);
-    const count = this.chunks.reduce((sum, chunk) => sum + chunk.count, 0);
-    if (count === 0) return false;
-    this.x -= (width / count) * (wordsPerMinute / 60_000) * ms;
+  /** Moves the text left. Returns false when all of it has left the screen. */
+  advance(pixels: number): boolean {
+    this.x -= pixels;
     while (this.chunks.length > 0 && this.x + this.chunks[0].width < 0) {
       const gone = this.chunks.shift()!;
       this.x += gone.width;

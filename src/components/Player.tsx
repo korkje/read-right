@@ -4,7 +4,7 @@ import { BookOpen, House, Minus, Pause, Play, Plus, RotateCcw, Timer } from "luc
 import { fill } from "@/lib/i18n";
 import { Scroller } from "@/lib/scroller";
 import { checkReason, DAILY_GOAL_MS, dayKey, SIZE, SPEED, update, useData } from "@/lib/store";
-import { splitWords } from "@/lib/text";
+import { scrollDistance, splitWords } from "@/lib/text";
 import { currentText, useApp } from "./AppProvider";
 
 const SAVE_EVERY_MS = 5_000;
@@ -24,14 +24,14 @@ export function Player() {
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const scroller = useRef<Scroller | null>(null);
-  const speed = useRef(data.speed);
+  const pace = useRef({ speed: data.speed, size: data.size });
   const startAt = useRef(data.positions[text.id] ?? 0);
   const [playing, setPlaying] = useState(true);
   const [finished, setFinished] = useState(false);
 
   useEffect(() => {
-    speed.current = data.speed;
-  }, [data.speed]);
+    pace.current = { speed: data.speed, size: data.size };
+  }, [data.speed, data.size]);
 
   // Chunk widths depend on the text size, so a new size means measuring again.
   useEffect(() => {
@@ -60,7 +60,8 @@ export function Player() {
       const ms = last === null ? 0 : Math.min(now - last, MAX_FRAME_MS);
       last = now;
       unsaved += ms;
-      if (!scroller.current!.advance(ms, speed.current)) {
+      const { speed, size } = pace.current;
+      if (!scroller.current!.advance(scrollDistance(speed, size, ms))) {
         // The cleanup below saves the time; the text starts over next time.
         setFinished(true);
         setPlaying(false);

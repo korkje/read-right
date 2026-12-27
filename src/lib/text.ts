@@ -11,6 +11,17 @@ export function wordsPerMinute(words: number, ms: number): number {
   return ms > 0 ? words / (ms / 60_000) : 0;
 }
 
+/** An average word with its space, relative to the text size. */
+const WORD_WIDTH_EM = 3;
+
+/**
+ * How far the practice text moves. The speed is in average words per minute:
+ * following the real words instead would make the text rush past at long ones.
+ */
+export function scrollDistance(speed: number, textSize: number, ms: number): number {
+  return WORD_WIDTH_EM * textSize * (speed / 60_000) * ms;
+}
+
 /** Turns Wikipedia's plain-text extract into running prose. */
 export function cleanExtract(extract: string): string {
   return extract

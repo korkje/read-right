@@ -14,7 +14,7 @@ export type Check = {
 };
 
 export type Data = {
-  /** Practice speed in words per minute. */
+  /** Practice speed in average-length words per minute. */
   speed: number;
   /** Practice text size in pixels. */
   size: number;
