@@ -106,7 +106,7 @@ export function TextsScreen() {
       {(data) => (
         <>
           {full && (
-            <Text size="5" color="red" role="alert">
+            <Text size="4" color="red" role="alert">
               {t.texts.full}
             </Text>
           )}
@@ -115,7 +115,7 @@ export function TextsScreen() {
               <Sparkles />
               {t.texts.fresh}
             </Button>
-            <Text size="5" role="status">
+            <Text size="4" role="status">
               {fresh === "idle" && t.texts.freshHint}
               {fresh === "busy" && t.texts.searching}
               {fresh === "error" && t.texts.error}
@@ -124,7 +124,7 @@ export function TextsScreen() {
 
           {data.texts.length > 0 && (
             <Flex direction="column" gap="3">
-              <Heading as="h2" size="6">
+              <Heading as="h2" size="5">
                 {t.texts.yours}
               </Heading>
               {data.texts.map((text) => (
@@ -137,7 +137,7 @@ export function TextsScreen() {
           )}
 
           <Flex direction="column" gap="3">
-            <Heading as="h2" size="6">
+            <Heading as="h2" size="5">
               {t.texts.stories}
             </Heading>
             {builtInTexts(app).map((text) => (
@@ -146,7 +146,7 @@ export function TextsScreen() {
           </Flex>
 
           <Flex direction="column" gap="3">
-            <Heading as="h2" size="6">
+            <Heading as="h2" size="5">
               {t.texts.wikiTitle}
             </Heading>
             <div className="row">
@@ -163,13 +163,13 @@ export function TextsScreen() {
               }}
             >
               <Flex direction="column" gap="3">
-                <Text as="label" size="5" htmlFor="wiki-term">
+                <Text as="label" size="4" htmlFor="wiki-term">
                   {t.texts.wikiLabel}
                 </Text>
                 <TextField.Root
                   id="wiki-term"
                   size="3"
-                  style={{ height: "3.5rem", fontSize: "var(--font-size-6)" }}
+                  style={{ height: "var(--space-8)", fontSize: "var(--font-size-4)" }}
                   value={term}
                   onChange={(event) => setTerm(event.target.value)}
                 />
@@ -181,7 +181,7 @@ export function TextsScreen() {
                 </div>
               </Flex>
             </form>
-            <Text size="5" role="status">
+            <Text size="4" role="status">
               {wiki === "busy" && t.texts.searching}
               {wiki === "empty" && t.texts.noResults}
               {wiki === "error" && t.texts.error}
@@ -212,28 +212,28 @@ export function TextsScreen() {
               }}
             >
               <Flex direction="column" gap="3">
-                <Heading as="h2" size="6">
+                <Heading as="h2" size="5">
                   {t.texts.ownTitle}
                 </Heading>
-                <Text as="label" size="5" htmlFor="own-name">
+                <Text as="label" size="4" htmlFor="own-name">
                   {t.texts.ownName}
                 </Text>
                 <TextField.Root
                   id="own-name"
                   autoFocus
                   size="3"
-                  style={{ height: "3.5rem", fontSize: "var(--font-size-6)" }}
+                  style={{ height: "var(--space-8)", fontSize: "var(--font-size-4)" }}
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                 />
-                <Text as="label" size="5" htmlFor="own-text">
+                <Text as="label" size="4" htmlFor="own-text">
                   {t.texts.ownText}
                 </Text>
                 <TextArea
                   id="own-text"
                   size="3"
                   rows={6}
-                  style={{ fontSize: "var(--font-size-5)" }}
+                  style={{ fontSize: "var(--font-size-4)" }}
                   value={body}
                   onChange={(event) => setBody(event.target.value)}
                 />
@@ -274,10 +274,10 @@ function TextCard({ text, data, onChoose }: TextCardProps) {
           {finished ? <Check aria-hidden /> : <BookOpen aria-hidden />}
         </span>
         <span className="text-about">
-          <Text size="6" weight="medium">
+          <Text size="5" weight="medium">
             {text.title}
           </Text>
-          <Text size="5" color="gray">
+          <Text size="4" color="gray">
             {fill(t.common.minutes, { n: minutes })}
             {position > 0 ? ` · ${t.practice.resume}` : finished && ` · ${t.texts.done}`}
           </Text>
@@ -304,7 +304,7 @@ function RemoveButton({ title, onRemove }: { title: string; onRemove: () => void
         </Button>
       </AlertDialog.Trigger>
       <AlertDialog.Content maxWidth="32rem" aria-describedby={undefined}>
-        <AlertDialog.Title size="7">
+        <AlertDialog.Title size="6">
           {t.texts.remove}: {title}
         </AlertDialog.Title>
         <Flex gap="3" mt="5" wrap="wrap">

@@ -109,10 +109,10 @@ export function CheckScreen() {
       update((d) => ({ checkSize: clamp(d.checkSize + by, CHECK_SIZE) }));
     const size = (
       <Flex direction="column" gap="3">
-        <Heading as="h2" size="6">
+        <Heading as="h2" size="5">
           {t.practice.size}
         </Heading>
-        <Text size="5">{t.check.sizeHint}</Text>
+        <Text size="4">{t.check.sizeHint}</Text>
         <div className="row">
           <Button
             size="4"
@@ -165,21 +165,21 @@ export function CheckScreen() {
       <Screen>
         {() => (
           <>
-            <Heading as="h1" size="7">
+            <Heading as="h1" size="6">
               {t.check.result}
             </Heading>
-            <Text size="9" weight="bold">
+            <Text size="8" weight="bold">
               {fill(t.common.wpm, { n: wpm })}
             </Text>
             {previous && (
-              <Text size="6">
+              <Text size="5">
                 {fill(previous.same ? t.check.previousSame : t.check.previous, { n: previous.wpm })}
               </Text>
             )}
-            <Text size="6">
+            <Text size="5">
               {fill(t.check.correct, { n: readings.filter((reading) => reading.correct).length })}
             </Text>
-            <Text size="5">{t.check.resultHint}</Text>
+            <Text size="4">{t.check.resultHint}</Text>
             <div className="row">
               <Button asChild size="4">
                 <a href={`/${locale}/`}>
@@ -202,10 +202,10 @@ export function CheckScreen() {
     <Screen>
       {() => (
         <>
-          <Text size="5">{fill(t.check.textOf, { n: index + 1 })}</Text>
+          <Text size="4">{fill(t.check.textOf, { n: index + 1 })}</Text>
           {phase === "countdown" && (
             <Flex direction="column" gap="2">
-              <Text size="7">{t.check.getReady}</Text>
+              <Text size="6">{t.check.getReady}</Text>
               <Countdown key={attempt} onDone={() => setPhase("read")} />
             </Flex>
           )}
@@ -224,7 +224,7 @@ export function CheckScreen() {
           )}
           {phase === "interrupted" && (
             <>
-              <Text size="7">{t.check.interrupted}</Text>
+              <Text size="6">{t.check.interrupted}</Text>
               <div className="row">
                 <Button className="primary" size="4" onClick={countDown}>
                   <Play />
@@ -235,7 +235,7 @@ export function CheckScreen() {
           )}
           {phase === "question" && (
             <>
-              <Heading as="h1" size="8">
+              <Heading as="h1" size="7">
                 {current.question}
               </Heading>
               <div className="row">
@@ -249,7 +249,7 @@ export function CheckScreen() {
                 </Button>
               </div>
               <div className="row">
-                <Text size="5">{t.check.problem}</Text>
+                <Text size="4">{t.check.problem}</Text>
                 <Button size="4" variant="soft" onClick={countDown}>
                   <RotateCcw />
                   {t.practice.readAgain}

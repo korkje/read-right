@@ -2,6 +2,7 @@ import { Theme } from "@radix-ui/themes";
 import { ThemeProvider } from "next-themes";
 import type { Dictionary } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
+import { onPhone } from "@/lib/store";
 import { AboutScreen } from "./AboutScreen";
 import { AppProvider } from "./AppProvider";
 import { CheckScreen } from "./CheckScreen";
@@ -32,7 +33,7 @@ export function App({ locale, t, page }: Props) {
   const CurrentScreen = SCREENS[page];
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-      <Theme accentColor="indigo" grayColor="slate" radius="large" scaling="110%">
+      <Theme accentColor="indigo" grayColor="slate" radius="large" scaling={onPhone ? "95%" : "100%"}>
         <AppProvider locale={locale} t={t}>
           <CurrentScreen />
         </AppProvider>

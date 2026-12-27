@@ -8,7 +8,7 @@ export function SaveWarning() {
   if (!useUnsaved()) return null;
   return (
     <Callout.Root size="2" color="red" highContrast role="alert">
-      <Callout.Text size="5">{t.common.notSaved}</Callout.Text>
+      <Callout.Text size="4">{t.common.notSaved}</Callout.Text>
     </Callout.Root>
   );
 }

@@ -30,10 +30,10 @@ export function YourData() {
 
   return (
     <Flex direction="column" gap="3">
-      <Heading as="h2" size="6">
+      <Heading as="h2" size="5">
         {t.settings.data}
       </Heading>
-      <Text size="5">{t.about.privacy}</Text>
+      <Text size="4">{t.about.privacy}</Text>
       <div className="row">
         <Button size="4" variant="soft" onClick={() => saveFile(backupName(), toBackup(data))}>
           <Download />
@@ -70,7 +70,7 @@ export function YourData() {
           if (file) void open(file);
         }}
       />
-      <Text size="5" role="status">
+      <Text size="4" role="status">
         {message}
       </Text>
       <Confirm
@@ -102,8 +102,8 @@ function Confirm({ title, explain, yes, onYes, open, onOpenChange, children }: C
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       {children && <AlertDialog.Trigger>{children}</AlertDialog.Trigger>}
       <AlertDialog.Content maxWidth="32rem">
-        <AlertDialog.Title size="7">{title}</AlertDialog.Title>
-        <AlertDialog.Description size="5">{explain}</AlertDialog.Description>
+        <AlertDialog.Title size="6">{title}</AlertDialog.Title>
+        <AlertDialog.Description size="4">{explain}</AlertDialog.Description>
         <Flex gap="3" mt="5" wrap="wrap">
           <AlertDialog.Cancel>
             <Button size="4" variant="soft">

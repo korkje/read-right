@@ -16,7 +16,7 @@ export function InstallBanner() {
   if (useInstalled() || data.installHidden) return null;
   return (
     <aside className="install-banner">
-      <Text size="5">{t.install.offer}</Text>
+      <Text size="4">{t.install.offer}</Text>
       <div className="row">
         <InstallButton />
         <Button size="4" variant="outline" onClick={() => update(() => ({ installHidden: true }))}>
@@ -33,10 +33,10 @@ export function InstallSection() {
   if (useInstalled()) return null;
   return (
     <Flex direction="column" gap="3">
-      <Heading as="h2" size="6">
+      <Heading as="h2" size="5">
         {t.install.title}
       </Heading>
-      <Text size="5">{t.install.why}</Text>
+      <Text size="4">{t.install.why}</Text>
       <div className="row">
         <InstallButton />
       </div>
@@ -58,10 +58,10 @@ function InstallButton() {
       </Button>
       <Dialog.Root open={explaining} onOpenChange={setExplaining}>
         <Dialog.Content maxWidth="32rem">
-          <Dialog.Title size="7">{t.install.title}</Dialog.Title>
-          <Dialog.Description size="5">{ios ? t.install.ios : t.install.menu}</Dialog.Description>
+          <Dialog.Title size="6">{t.install.title}</Dialog.Title>
+          <Dialog.Description size="4">{ios ? t.install.ios : t.install.menu}</Dialog.Description>
           {ios && hasUsed(data) && (
-            <Text as="p" size="5" mt="3">
+            <Text as="p" size="4" mt="3">
               {t.install.iosData}
             </Text>
           )}

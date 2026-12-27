@@ -23,9 +23,9 @@ export function PracticeScreen() {
           <>
             <Steps steps={t.practice.steps} />
             <Callout.Root size="2" color="amber" highContrast>
-              <Callout.Text size="5">{t.practice.warning}</Callout.Text>
+              <Callout.Text size="4">{t.practice.warning}</Callout.Text>
             </Callout.Root>
-            <Heading as="h2" size="6">
+            <Heading as="h2" size="5">
               {t.home.text}: {text.title}
             </Heading>
             {text.credit && <Text size="4">{text.credit}</Text>}

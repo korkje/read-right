@@ -163,17 +163,17 @@ export function Player() {
       >
         {finished && (
           <Flex direction="column" align="center" gap="4" flexGrow="1" px="5">
-            <Text size="8" align="center">
+            <Text size="7" align="center">
               {t.practice.finished}
             </Text>
             {next && !reason && (
-              <Text size="6" align="center">
+              <Text size="5" align="center">
                 {t.practice.next}: <strong>{next.title}</strong>
               </Text>
             )}
             {reason && (
               <>
-                <Text size="6" align="center">
+                <Text size="5" align="center">
                   {t.home[reason]}
                 </Text>
                 <Button asChild size="4">
@@ -281,7 +281,7 @@ type StepperProps = {
 function Stepper({ label, value, range, less, more, onChange }: StepperProps) {
   return (
     <div className="stepper" role="group" aria-label={label}>
-      <Text size="5">
+      <Text size="4">
         {label}: <strong>{value}</strong>
       </Text>
       <div className="stepper-buttons">

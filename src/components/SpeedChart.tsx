@@ -50,7 +50,7 @@ export function SpeedChart({ checks }: { checks: Check[] }) {
 
   return (
     <div>
-      <Text as="p" size="5" className="chart-chosen">
+      <Text as="p" size="4" className="chart-chosen">
         {full.format(chosen.at)}: <strong>{fill(t.common.wpm, { n: chosen.wpm })}</strong>
       </Text>
       {/* The table below the chart has the same numbers. */}

@@ -23,7 +23,7 @@ export function Screen({ title, children }: Props) {
                 </a>
               </Button>
             </div>
-            <Heading as="h1" size="8">
+            <Heading as="h1" size="7">
               {title}
             </Heading>
           </>

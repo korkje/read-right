@@ -17,12 +17,12 @@ export function HomeScreen() {
         const reason = checkReason(data, locale);
         const practice = (
           <Flex direction="column" gap="3" className="block">
-            <Heading as="h2" size="6">
+            <Heading as="h2" size="5">
               {t.practice.title}
             </Heading>
-            <Text size="5">{t.home.practiceHint}</Text>
+            <Text size="4">{t.home.practiceHint}</Text>
             <Today data={data} />
-            <Text size="5">
+            <Text size="4">
               {t.home.text}: <strong>{text.title}</strong>
             </Text>
             <Button asChild size="4" variant={reason ? "soft" : "solid"}>
@@ -41,15 +41,15 @@ export function HomeScreen() {
         );
         const check = (
           <Flex direction="column" gap="3" className="block">
-            <Heading as="h2" size="6">
+            <Heading as="h2" size="5">
               {t.check.title}
             </Heading>
             {reason && (
               <Callout.Root size="2" highContrast>
-                <Callout.Text size="5">{t.home[reason]}</Callout.Text>
+                <Callout.Text size="4">{t.home[reason]}</Callout.Text>
               </Callout.Root>
             )}
-            <Text size="5">{t.home.checkHint}</Text>
+            <Text size="4">{t.home.checkHint}</Text>
             <Button asChild size="4" variant={reason ? "solid" : "soft"}>
               <a href={`/${locale}/check/`}>
                 <Timer />
@@ -62,10 +62,10 @@ export function HomeScreen() {
           <>
             <InstallBanner />
             <Flex direction="column" gap="2" className="intro">
-              <Heading as="h1" size="8">
+              <Heading as="h1" size="7">
                 Read-Right
               </Heading>
-              <Text size="5">{t.common.tagline}</Text>
+              <Text size="4">{t.common.tagline}</Text>
               <Text size="4">
                 <Link href={`/${locale}/about/#research`} underline="always">
                   {t.home.independent}

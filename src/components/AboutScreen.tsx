@@ -18,11 +18,11 @@ export function AboutScreen() {
       {() => (
         <>
           <Section title={t.about.methodTitle}>
-            <Text size="5">{t.about.method}</Text>
+            <Text size="4">{t.about.method}</Text>
           </Section>
           <Section title={t.about.evidenceTitle} id="research">
-            <Text size="5">{t.about.credit}</Text>
-            <Text size="5">{t.about.evidence}</Text>
+            <Text size="4">{t.about.credit}</Text>
+            <Text size="4">{t.about.evidence}</Text>
             <Text size="4" lang="en">
               Woodhead ZVJ, Ong Y-H, Leff AP.{" "}
               <Link href="https://discovery.ucl.ac.uk/id/eprint/1514493/" target="_blank" rel="noreferrer">
@@ -32,14 +32,14 @@ export function AboutScreen() {
             </Text>
           </Section>
           <Section title={t.about.limitsTitle}>
-            <Text size="5">{t.about.limits}</Text>
+            <Text size="4">{t.about.limits}</Text>
           </Section>
           <Section title={t.about.privacyTitle}>
-            <Text size="5">{t.about.privacy}</Text>
+            <Text size="4">{t.about.privacy}</Text>
           </Section>
           <Section title={t.about.contactTitle}>
-            <Text size="5">{t.about.contact}</Text>
-            <Text size="5">
+            <Text size="4">{t.about.contact}</Text>
+            <Text size="4">
               <Link href={`https://${REPOSITORY}`} target="_blank" rel="noreferrer">
                 {REPOSITORY}
               </Link>
@@ -56,7 +56,7 @@ type SectionProps = { title: string; id?: string; children: React.ReactNode };
 function Section({ title, id, children }: SectionProps) {
   return (
     <Flex id={id} direction="column" gap="3">
-      <Heading as="h2" size="6">
+      <Heading as="h2" size="5">
         {title}
       </Heading>
       {children}

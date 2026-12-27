@@ -21,13 +21,13 @@ export function SettingsScreen() {
       {() => (
         <>
           <Flex direction="column" gap="3" align="start">
-            <Heading as="h2" size="6">
+            <Heading as="h2" size="5">
               {t.settings.language}
             </Heading>
             <LanguageSelect />
           </Flex>
           <Flex direction="column" gap="3">
-            <Heading as="h2" size="6">
+            <Heading as="h2" size="5">
               {t.settings.appearance}
             </Heading>
             <div className="row">

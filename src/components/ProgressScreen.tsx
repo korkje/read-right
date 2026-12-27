@@ -16,30 +16,30 @@ export function ProgressScreen() {
         return (
           <>
             <Flex direction="column" gap="2">
-              <Heading as="h2" size="6">
+              <Heading as="h2" size="5">
                 {t.progress.total}
               </Heading>
-              <Text size="8" weight="bold">
+              <Text size="7" weight="bold">
                 {fill(t.common.minutes, { n: Math.floor(totalPractice(data) / 60_000) })}
               </Text>
             </Flex>
             <Flex direction="column" gap="2">
-              <Heading as="h2" size="6">
+              <Heading as="h2" size="5">
                 {t.progress.checks}
               </Heading>
               {comparable.length > 1 && <SpeedChart checks={comparable} />}
               {data.checks.length === 0 ? (
-                <Text size="5">{t.progress.none}</Text>
+                <Text size="4">{t.progress.none}</Text>
               ) : (
                 <Table.Root size="3">
                   <Table.Body>
                     {data.checks.toReversed().map((check) => (
                       <Table.Row key={check.at}>
                         <Table.RowHeaderCell>
-                          <Text size="5">{date.format(check.at)}</Text>
+                          <Text size="4">{date.format(check.at)}</Text>
                         </Table.RowHeaderCell>
                         <Table.Cell>
-                          <Text as="div" size="5" weight="bold">
+                          <Text as="div" size="4" weight="bold">
                             {fill(t.common.wpm, { n: check.wpm })}
                           </Text>
                           <Text as="div" size="4">

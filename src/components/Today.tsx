@@ -11,7 +11,7 @@ export function Today({ data }: { data: Data }) {
     ms >= DAILY_GOAL_MS ? t.practice.doneToday : fill(t.home.today, { n: Math.floor(ms / 60_000) });
   return (
     <div className="today">
-      <Text size="5">{text}</Text>
+      <Text size="4">{text}</Text>
       <Progress
         size="3"
         value={Math.min(ms, DAILY_GOAL_MS)}
