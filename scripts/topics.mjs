@@ -22,7 +22,23 @@ Paris|Rome|Venice|Lofoten|Iceland|Svalbard|Eiffel Tower|Astrid Lindgren|Pippi Lo
   .split(/[|\n]/)
   .filter(Boolean);
 
-const LOCALES = ["da", "de", "en", "es", "fr", "nl", "nb", "nn", "sv"];
+const LOCALES = [
+  "da",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it",
+  "nl",
+  "nb",
+  "nn",
+  "pl",
+  "pt",
+  "fi",
+  "sv",
+  "tr",
+  "uk",
+];
 /** Bytes of wikitext. Shorter articles are over too soon. */
 const MIN_LENGTH = 6000;
 
@@ -56,16 +72,25 @@ for (const titles of batches(TOPICS)) {
   });
   const found = await ask("www.wikidata.org", {
     action: "wbgetentities",
-    props: "sitelinks",
+    props: "sitelinks|claims",
     ids: query.pages.flatMap((page) => page.pageprops?.wikibase_item ?? []).join("|"),
   });
   entities.push(...Object.values(found.entities));
 }
 
+/** Some Wikipedias file animals and plants under their Latin names, and are as dry to read. */
+function isLatin(title, entity) {
+  const names = (entity.claims?.P225 ?? []).map((claim) => claim.mainsnak.datavalue?.value);
+  return names.some((name) => name?.split(" ")[0] === title.split(" ")[0]);
+}
+
 const result = {};
 for (const locale of LOCALES) {
   const wiki = locale === "nb" ? "no" : locale;
-  const titles = entities.flatMap((entity) => entity.sitelinks?.[`${wiki}wiki`]?.title ?? []);
+  const titles = entities.flatMap((entity) => {
+    const title = entity.sitelinks?.[`${wiki}wiki`]?.title;
+    return title && !isLatin(title, entity) ? title : [];
+  });
   result[locale] = [];
   for (const batch of batches(titles)) {
     const { query } = await ask(`${wiki}.wikipedia.org`, {

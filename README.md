@@ -50,7 +50,10 @@ project, with a few gruesome details left out. They come from folk tales and
 authors in the public domain: Asbjørnsen and Moe (Bokmål and Nynorsk), Joseph
 Jacobs and Robert Southey (English), Swedish folk tales and Zacharias Topelius,
 H.C. Andersen (Danish), the Brothers Grimm (German), Dutch legends, Charles
-Perrault (French), and Fernán Caballero, Lope de Rueda and Samaniego (Spanish).
+Perrault (French), Fernán Caballero, Lope de Rueda and Samaniego (Spanish),
+Giuseppe Pitrè, Vittorio Imbriani and Carlo Collodi (Italian), Sílvio Romero and
+Couto de Magalhães (Brazilian Portuguese), Polish legends, Finnish and Ukrainian
+folk tales, and Nasreddin Hodja and Ignác Kúnos (Turkish).
 
 “Something new” picks from the pleasant, everyday subjects in
 `scripts/topics.mjs`, which finds the articles and writes `src/content/topics.json`.

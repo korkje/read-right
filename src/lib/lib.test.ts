@@ -13,7 +13,7 @@ import {
 
 describe("matchLocale", () => {
   it("takes the first supported language", () => {
-    expect(matchLocale(["fi-FI", "sv-SE", "en"])).toBe("sv");
+    expect(matchLocale(["is-IS", "sv-SE", "en"])).toBe("sv");
   });
   it("tells bokmål and nynorsk apart, with bokmål for plain Norwegian", () => {
     for (const tag of ["no", "nb-NO"]) expect(matchLocale([tag])).toBe("nb");

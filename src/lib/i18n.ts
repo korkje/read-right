@@ -1,5 +1,21 @@
 /** In alphabetical order by name, which is how they are listed. */
-export const LOCALES = ["da", "de", "en", "es", "fr", "nl", "nb", "nn", "sv"] as const;
+export const LOCALES = [
+  "da",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it",
+  "nl",
+  "nb",
+  "nn",
+  "pl",
+  "pt",
+  "fi",
+  "sv",
+  "tr",
+  "uk",
+] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /** Each language in its own words, so it can be found from any other one. */
@@ -9,10 +25,16 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   en: "English",
   es: "Español",
   fr: "Français",
+  it: "Italiano",
   nl: "Nederlands",
   nb: "Norsk bokmål",
   nn: "Norsk nynorsk",
+  pl: "Polski",
+  pt: "Português (Brasil)",
+  fi: "Suomi",
   sv: "Svenska",
+  tr: "Türkçe",
+  uk: "Українська",
 };
 
 export function isLocale(value: string): value is Locale {
