@@ -30,7 +30,7 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   nb: "Norsk bokmål",
   nn: "Norsk nynorsk",
   pl: "Polski",
-  pt: "Português (Brasil)",
+  pt: "Português",
   fi: "Suomi",
   sv: "Svenska",
   tr: "Türkçe",
