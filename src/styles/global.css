@@ -300,7 +300,12 @@ astro-island:empty::after {
   align-self: center;
   justify-content: flex-end;
 }
+/* On two lines, the text and the bar are together as tall as the button beside them. */
+.player-top .today .rt-Text {
+  line-height: 1.25rem;
+}
 .player-top .rt-ProgressRoot {
+  height: 0.75rem;
   max-width: 16rem;
 }
 .player-line {
