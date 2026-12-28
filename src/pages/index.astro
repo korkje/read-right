@@ -11,6 +11,40 @@ import { LOCALE_NAMES, LOCALES } from "@/lib/i18n";
     <title>Read-Right</title>
     <link rel="icon" href="/icon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <style is:inline>
+      html {
+        background: #fff;
+      }
+      html.dark {
+        background: #111113;
+      }
+      /* The installed app opens here, and must not flash this on its way on. */
+      body {
+        margin: 1.5rem;
+        font: 1.5rem system-ui, sans-serif;
+        visibility: hidden;
+        animation: appear 0s 3s forwards;
+      }
+      @keyframes appear {
+        to {
+          visibility: visible;
+        }
+      }
+    </style>
+    <script is:inline>
+      // The same colour as the page that follows.
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (e) {}
+        var dark =
+          stored === "dark" ||
+          (stored !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      })();
+    </script>
     <script>
       import { isLocale, matchLocale } from "@/lib/i18n";
       import { LOCALE_KEY } from "@/lib/store";
@@ -25,8 +59,8 @@ import { LOCALE_NAMES, LOCALES } from "@/lib/i18n";
       window.location.replace(`/${locale}/`);
     </script>
   </head>
-  <body style="font: 1.5rem system-ui, sans-serif; margin: 1.5rem">
-    <!-- Only seen if the script above can't run. -->
+  <body>
+    <!-- Only seen if the last script above can't run. -->
     {LOCALES.map((locale) => <p><a href={`/${locale}/`} lang={locale}>{LOCALE_NAMES[locale]}</a></p>)}
   </body>
 </html>

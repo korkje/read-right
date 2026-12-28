@@ -45,6 +45,8 @@ async function removeOthers() {
 async function page(request) {
   const cache = await caches.open(NAME);
   const saved = await cache.match(request, { ignoreSearch: true });
+  // The start address only leads to a language, so there is nothing new to wait for.
+  if (saved && new URL(request.url).pathname === "/") return saved;
   const latest = fetch(request);
   if (!saved) return latest.catch(() => Response.redirect(`/${LOCALE}/`));
   return Promise.race([
