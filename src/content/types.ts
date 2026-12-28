@@ -44,6 +44,8 @@ export type Dictionary = {
     next: string;
     readAgain: string;
     undo: string;
+    /** Shown when paused. {n} is a number of minutes. */
+    left: string;
     doneToday: string;
   };
   texts: {

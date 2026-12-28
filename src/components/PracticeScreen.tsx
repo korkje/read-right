@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, Callout, Heading, Link, Text } from "@radix-ui/themes";
-import { BookOpen, Play } from "lucide-react";
+import { BookOpen, Play, TriangleAlert } from "lucide-react";
 import { useData } from "@/lib/store";
 import { currentText, useApp } from "./AppProvider";
 import { Player } from "./Player";
@@ -23,6 +23,9 @@ export function PracticeScreen() {
           <>
             <Steps steps={t.practice.steps} />
             <Callout.Root size="2" color="amber" highContrast>
+              <Callout.Icon>
+                <TriangleAlert />
+              </Callout.Icon>
               <Callout.Text size="4">{t.practice.warning}</Callout.Text>
             </Callout.Root>
             <Heading as="h2" size="5">
@@ -40,7 +43,7 @@ export function PracticeScreen() {
             <div className="row">
               <Button className="primary" size="3" onClick={() => setPlaying(true)}>
                 <Play />
-                {t.practice.start}
+                {(data.positions[text.id] ?? 0) > 0 ? t.practice.resume : t.practice.start}
               </Button>
               <Button asChild size="3" variant="soft">
                 <a href={`/${locale}/texts/`}>

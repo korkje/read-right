@@ -4,10 +4,15 @@ import { type Data, useData } from "@/lib/store";
 import { useApp } from "./AppProvider";
 import { SaveWarning } from "./SaveWarning";
 
-type Props = { title?: string; children: (data: Data) => React.ReactNode };
+type Props = {
+  title?: string;
+  /** Where the way back leads, if not to the front page. */
+  back?: string;
+  children: (data: Data) => React.ReactNode;
+};
 
 /** A page: a way back, a title and the content. */
-export function Screen({ title, children }: Props) {
+export function Screen({ title, back, children }: Props) {
   const { locale, t } = useApp();
   const data = useData();
   return (
@@ -17,7 +22,7 @@ export function Screen({ title, children }: Props) {
           <>
             <div className="row">
               <Button asChild size="3" variant="soft">
-                <a href={`/${locale}/`}>
+                <a href={back ?? `/${locale}/`}>
                   <ArrowLeft />
                   {t.common.back}
                 </a>

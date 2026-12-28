@@ -48,6 +48,7 @@ const nb: Dictionary = {
     next: "Neste tekst",
     readAgain: "Les igjen",
     undo: "Angre",
+    left: "Cirka {n} min igjen",
     doneToday: "Du har trent i 20 minutter i dag. Bra jobbet!",
   },
   texts: {

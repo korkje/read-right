@@ -48,6 +48,7 @@ const da: Dictionary = {
     next: "Næste tekst",
     readAgain: "Læs igen",
     undo: "Fortryd",
+    left: "Cirka {n} min. tilbage",
     doneToday: "Du har trænet i 20 minutter i dag. Godt gået!",
   },
   texts: {

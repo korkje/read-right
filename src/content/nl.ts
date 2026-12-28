@@ -48,6 +48,7 @@ const nl: Dictionary = {
     next: "Volgende tekst",
     readAgain: "Opnieuw lezen",
     undo: "Ongedaan maken",
+    left: "Nog ongeveer {n} min",
     doneToday: "U hebt vandaag 20 minuten geoefend. Goed gedaan!",
   },
   texts: {

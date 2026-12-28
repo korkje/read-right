@@ -48,6 +48,7 @@ const sv: Dictionary = {
     next: "Nästa text",
     readAgain: "Läs igen",
     undo: "Ångra",
+    left: "Cirka {n} min kvar",
     doneToday: "Du har tränat i 20 minuter i dag. Bra jobbat!",
   },
   texts: {

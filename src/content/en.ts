@@ -48,6 +48,7 @@ const en: Dictionary = {
     next: "Next text",
     readAgain: "Read again",
     undo: "Undo",
+    left: "About {n} min left",
     doneToday: "You've done 20 minutes today. Well done!",
   },
   texts: {

@@ -22,6 +22,9 @@ type WikiState = "idle" | "busy" | "empty" | "error";
 export function TextsScreen() {
   const app = useApp();
   const { locale, t } = app;
+  // The one page that is reached from two others.
+  const practice = `/${locale}/practice/`;
+  const back = document.referrer === location.origin + practice ? practice : undefined;
   const [term, setTerm] = useState("");
   const [hits, setHits] = useState<WikiHit[]>([]);
   const [wiki, setWiki] = useState<WikiState>("idle");
@@ -38,7 +41,7 @@ export function TextsScreen() {
 
   const choose = (id: string) => {
     update(() => ({ currentId: id }));
-    window.location.assign(`/${locale}/practice/`);
+    window.location.assign(practice);
   };
 
   const add = (text: SavedText) => {
@@ -102,7 +105,7 @@ export function TextsScreen() {
   };
 
   return (
-    <Screen title={t.texts.title}>
+    <Screen title={t.texts.title} back={back}>
       {(data) => (
         <>
           {full && (

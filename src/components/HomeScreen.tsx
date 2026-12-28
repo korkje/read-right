@@ -46,6 +46,9 @@ export function HomeScreen() {
             </Heading>
             {reason && (
               <Callout.Root size="2" highContrast>
+                <Callout.Icon>
+                  <Info />
+                </Callout.Icon>
                 <Callout.Text size="4">{t.home[reason]}</Callout.Text>
               </Callout.Root>
             )}
@@ -62,9 +65,12 @@ export function HomeScreen() {
           <>
             <InstallBanner />
             <Flex direction="column" gap="2" className="intro">
-              <Heading as="h1" size="7">
-                Read-Right
-              </Heading>
+              <Flex align="center" gap="3">
+                <img className="logo" src="/icon.svg" alt="" />
+                <Heading as="h1" size="7">
+                  Read-Right
+                </Heading>
+              </Flex>
               <Text size="4">{t.common.tagline}</Text>
               <Text size="4">
                 <Link href={`/${locale}/about/#research`} underline="always">

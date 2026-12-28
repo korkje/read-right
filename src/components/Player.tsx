@@ -12,9 +12,10 @@ import {
   Timer,
   Undo2,
 } from "lucide-react";
+import { fill } from "@/lib/i18n";
 import { Scroller } from "@/lib/scroller";
 import { checkReason, clamp, dayKey, SIZE, SPEED, update, useData } from "@/lib/store";
-import { scrollDistance, splitWords } from "@/lib/text";
+import { readingMinutes, scrollDistance, splitWords } from "@/lib/text";
 import { useWakeLock } from "@/lib/wakeLock";
 import { currentText, nextText, useApp } from "./AppProvider";
 import { Countdown } from "./Countdown";
@@ -142,6 +143,8 @@ export function Player() {
 
   const next = finished ? nextText(app, data, text.id) : undefined;
   const reason = checkReason(data, locale);
+  // Saved every few seconds and at every pause.
+  const position = data.positions[text.id] ?? 0;
 
   return (
     <main className="player">
@@ -192,8 +195,23 @@ export function Player() {
           </div>
         )}
         <div className="player-track" ref={track} hidden={finished} />
+        {/* Not while the text moves: a number that changes draws the eyes away from it. */}
+        {!playing && !finished && (
+          <Text size="4" className="player-left">
+            {fill(t.practice.left, {
+              n: readingMinutes(words.slice(position).join(" "), data.speed),
+            })}
+          </Text>
+        )}
       </div>
       <div className="player-controls">
+        {!finished && (
+          <div
+            className="player-progress"
+            aria-hidden
+            style={{ width: `${(100 * position) / words.length}%` }}
+          />
+        )}
         <SaveWarning />
         <div className="row">
           {finished ? (
