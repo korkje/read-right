@@ -25,7 +25,12 @@ export function AboutScreen() {
             <Text size="4">{t.about.evidence}</Text>
             <Text size="4" lang="en">
               Woodhead ZVJ, Ong Y-H, Leff AP.{" "}
-              <Link href="https://discovery.ucl.ac.uk/id/eprint/1514493/" target="_blank" rel="noreferrer">
+              <Link
+                href="https://discovery.ucl.ac.uk/id/eprint/1514493/"
+                underline="always"
+                target="_blank"
+                rel="noreferrer"
+              >
                 Web-based therapy for hemianopic alexia is syndrome-specific
               </Link>
               . University College London.
@@ -40,7 +45,12 @@ export function AboutScreen() {
           <Section title={t.about.contactTitle}>
             <Text size="4">{t.about.contact}</Text>
             <Text size="4">
-              <Link href={`https://${REPOSITORY}`} target="_blank" rel="noreferrer">
+              <Link
+                href={`https://${REPOSITORY}`}
+                underline="always"
+                target="_blank"
+                rel="noreferrer"
+              >
                 {REPOSITORY}
               </Link>
             </Text>

@@ -32,7 +32,7 @@ export function App({ locale, t, page }: Props) {
   const CurrentScreen = SCREENS[page];
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-      <Theme accentColor="indigo" grayColor="slate" radius="large">
+      <Theme accentColor="blue" grayColor="slate" radius="large">
         <AppProvider locale={locale} t={t}>
           <CurrentScreen />
         </AppProvider>

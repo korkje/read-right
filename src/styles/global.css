@@ -10,6 +10,12 @@ html.dark {
   background: #111113;
 }
 
+/* The logo's blue. White text is hard to read on Radix's own, which is lighter. */
+.radix-themes[data-accent-color="blue"] {
+  --accent-9: #0d74ce;
+  --accent-10: #0b65b5;
+}
+
 /* Shown only if the app takes more than a moment to appear. */
 astro-island:empty::after {
   content: "";

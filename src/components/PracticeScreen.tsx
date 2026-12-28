@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Callout, Heading, Text } from "@radix-ui/themes";
+import { Button, Callout, Heading, Link, Text } from "@radix-ui/themes";
 import { BookOpen, Play } from "lucide-react";
 import { useData } from "@/lib/store";
 import { currentText, useApp } from "./AppProvider";
@@ -31,9 +31,9 @@ export function PracticeScreen() {
             {text.credit && <Text size="4">{text.credit}</Text>}
             {text.source && (
               <Text size="4">
-                <a href={text.source} target="_blank" rel="noreferrer">
+                <Link underline="always" href={text.source} target="_blank" rel="noreferrer">
                   Wikipedia
-                </a>
+                </Link>
                 , CC BY-SA 4.0
               </Text>
             )}
