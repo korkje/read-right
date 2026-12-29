@@ -107,6 +107,7 @@ export function CheckScreen() {
   if (phase === "intro") {
     const changeSize = (by: number) =>
       update((d) => ({ checkSize: clamp(d.checkSize + by, CHECK_SIZE) }));
+    const steps = <Steps steps={t.check.steps} />;
     const size = (
       <Flex direction="column" gap="3">
         <Heading as="h2" size="5">
@@ -150,14 +151,16 @@ export function CheckScreen() {
       <Screen title={t.check.title}>
         {() => (
           <>
-            <Steps steps={t.check.steps} />
-            {first && size}
-            <div className="row">
-              <Button className="primary" size="3" onClick={begin}>
-                <Play />
-                {t.check.start}
-              </Button>
-            </div>
+            {first && steps}
+            <Flex direction="column" gap="5">
+              {first ? size : steps}
+              <div className="row">
+                <Button className="primary" size="3" onClick={begin}>
+                  <Play />
+                  {t.check.start}
+                </Button>
+              </div>
+            </Flex>
             {!first && size}
           </>
         )}
@@ -169,7 +172,7 @@ export function CheckScreen() {
     return (
       <Screen>
         {() => (
-          <>
+          <Flex direction="column" gap="5">
             <Heading as="h1" size="6">
               {t.check.result}
             </Heading>
@@ -197,7 +200,7 @@ export function CheckScreen() {
                 {t.check.again}
               </Button>
             </div>
-          </>
+          </Flex>
         )}
       </Screen>
     );
@@ -206,7 +209,7 @@ export function CheckScreen() {
   return (
     <Screen>
       {() => (
-        <>
+        <Flex direction="column" gap="5">
           <Text size="4">{fill(t.check.textOf, { n: index + 1 })}</Text>
           {phase === "countdown" && (
             <Flex direction="column" gap="2">
@@ -272,7 +275,7 @@ export function CheckScreen() {
               {t.common.stop}
             </Button>
           </div>
-        </>
+        </Flex>
       )}
     </Screen>
   );

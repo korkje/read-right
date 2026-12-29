@@ -108,21 +108,23 @@ export function TextsScreen() {
     <Screen title={t.texts.title} back={back}>
       {(data) => (
         <>
-          {full && (
-            <Text size="4" color="red" role="alert">
-              {t.texts.full}
-            </Text>
-          )}
-          <Flex direction="column" gap="3" className="block">
-            <Button size="3" disabled={fresh === "busy"} onClick={() => surprise(data)}>
-              <Sparkles />
-              {t.texts.fresh}
-            </Button>
-            <Text size="4" role="status">
-              {fresh === "idle" && t.texts.freshHint}
-              {fresh === "busy" && t.texts.searching}
-              {fresh === "error" && t.texts.error}
-            </Text>
+          <Flex direction="column" gap="5">
+            {full && (
+              <Text size="4" color="red" role="alert">
+                {t.texts.full}
+              </Text>
+            )}
+            <Flex direction="column" gap="3" className="block">
+              <Button size="3" disabled={fresh === "busy"} onClick={() => surprise(data)}>
+                <Sparkles />
+                {t.texts.fresh}
+              </Button>
+              <Text size="4" role="status">
+                {fresh === "idle" && t.texts.freshHint}
+                {fresh === "busy" && t.texts.searching}
+                {fresh === "error" && t.texts.error}
+              </Text>
+            </Flex>
           </Flex>
 
           {data.texts.length > 0 && (
@@ -246,7 +248,7 @@ export function TextsScreen() {
               </Flex>
             </form>
           ) : (
-            <div className="row section">
+            <div className="row">
               <Button size="3" variant="soft" onClick={() => setAdding(true)}>
                 <Plus />
                 {t.texts.ownTitle}

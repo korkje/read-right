@@ -8,6 +8,7 @@ type Props = {
   title?: string;
   /** Where the way back leads, if not to the front page. */
   back?: string;
+  /** The sections of the page. What belongs together goes in one element. */
   children: (data: Data) => React.ReactNode;
 };
 
@@ -34,7 +35,9 @@ export function Screen({ title, back, children }: Props) {
           </>
         )}
         <SaveWarning />
-        {children(data)}
+        <Flex direction="column" gap="7">
+          {children(data)}
+        </Flex>
       </Flex>
     </main>
   );

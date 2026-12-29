@@ -63,25 +63,27 @@ export function HomeScreen() {
         );
         return (
           <>
-            <InstallBanner />
-            <Flex direction="column" gap="2" className="intro">
-              <Flex align="center" gap="3">
-                <img className="logo" src="/icon.svg" alt="" />
-                <Heading as="h1" size="7">
-                  Read-Right
-                </Heading>
+            <Flex direction="column" gap="5">
+              <InstallBanner />
+              <Flex direction="column" gap="2" className="intro">
+                <Flex align="center" gap="3">
+                  <img className="logo" src="/icon.svg" alt="" />
+                  <Heading as="h1" size="7">
+                    Read-Right
+                  </Heading>
+                </Flex>
+                <Text size="4">{t.common.tagline}</Text>
+                <Text size="4">
+                  <Link href={`/${locale}/about/#research`} underline="always">
+                    {t.home.independent}
+                  </Link>
+                </Text>
               </Flex>
-              <Text size="4">{t.common.tagline}</Text>
-              <Text size="4">
-                <Link href={`/${locale}/about/#research`} underline="always">
-                  {t.home.independent}
-                </Link>
-              </Text>
             </Flex>
             {/* A test that is due comes first, but never blocks practice. */}
             {reason ? check : practice}
             {reason ? practice : check}
-            <div className="row menu section">
+            <div className="row menu">
               <Button asChild size="3" variant="outline">
                 <a href={`/${locale}/progress/`}>
                   <ChartLine />

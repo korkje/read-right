@@ -75,11 +75,6 @@ astro-island:empty::after {
   flex: 1 1 auto;
 }
 
-/* More room between sections than inside them. */
-.screen > .rt-Flex > :not(h1) + :is(:has(h2), .section) {
-  margin-top: 1.5rem;
-}
-
 .install-banner {
   display: flex;
   flex-wrap: wrap;
