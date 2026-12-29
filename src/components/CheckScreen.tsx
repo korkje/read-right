@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Button, Flex, Heading, Text } from "@radix-ui/themes";
+import { Button, Card, Flex, Heading, Text } from "@radix-ui/themes";
 import { Check, House, Minus, Play, Plus, RotateCcw, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { fill } from "@/lib/i18n";
 import { CHECK_SIZE, checksIn, clamp, totalPractice, update, useData } from "@/lib/store";
@@ -133,7 +133,7 @@ export function CheckScreen() {
             {t.practice.larger}
           </Button>
         </div>
-        <div className="size-preview">
+        <Card size="2">
           <Text as="p" size="4" color="gray" mb="2">
             {t.check.sizePreview}
           </Text>
@@ -141,7 +141,7 @@ export function CheckScreen() {
             {/* Not one of the test's own texts, which should be new to the reader. */}
             {t.starter.text.slice(0, t.starter.text.indexOf(".") + 1)}
           </p>
-        </div>
+        </Card>
       </Flex>
     );
     // Chosen before the first test, then left alone unless it has to change.
