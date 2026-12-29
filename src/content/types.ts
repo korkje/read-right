@@ -73,6 +73,7 @@ export type Dictionary = {
     title: string;
     steps: string[];
     sizeHint: string;
+    sizePreview: string;
     start: string;
     textOf: string;
     getReady: string;

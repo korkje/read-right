@@ -86,6 +86,7 @@ const fr: Dictionary = {
     ],
     sizeHint:
       "Choisissez une taille facile à lire. Gardez la même à chaque fois, pour pouvoir comparer les résultats.",
+    sizePreview: "Aperçu",
     start: "Démarrer",
     textOf: "Texte {n} sur 3",
     getReady: "Préparez-vous",

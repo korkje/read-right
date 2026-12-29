@@ -81,6 +81,7 @@ const tr: Dictionary = {
       "Ardından metinle ilgili bir soruya evet veya hayır diye cevap verin.",
     ],
     sizeHint: "Kolay okunan bir boyut seçin. Sonuçları karşılaştırabilmek için her seferinde aynı boyutu kullanın.",
+    sizePreview: "Önizleme",
     start: "Başla",
     textOf: "Metin {n} / 3",
     getReady: "Hazırlanın",

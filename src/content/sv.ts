@@ -81,6 +81,7 @@ const sv: Dictionary = {
       "Svara sedan ja eller nej på en fråga om texten.",
     ],
     sizeHint: "Välj en storlek som är lätt att läsa. Använd samma storlek varje gång, så att resultaten kan jämföras.",
+    sizePreview: "Förhandsvisning",
     start: "Starta",
     textOf: "Text {n} av 3",
     getReady: "Gör dig redo",

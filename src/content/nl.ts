@@ -81,6 +81,7 @@ const nl: Dictionary = {
       "Beantwoord daarna één vraag over de tekst met ja of nee.",
     ],
     sizeHint: "Kies een grootte die u makkelijk kunt lezen. Gebruik elke keer dezelfde, zodat u de resultaten kunt vergelijken.",
+    sizePreview: "Voorbeeld",
     start: "Start",
     textOf: "Tekst {n} van 3",
     getReady: "Maak u klaar",

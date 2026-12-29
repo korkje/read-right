@@ -81,6 +81,7 @@ const da: Dictionary = {
       "Svar derefter ja eller nej på ét spørgsmål om teksten.",
     ],
     sizeHint: "Vælg en størrelse, der er let at læse. Brug den samme hver gang, så resultaterne kan sammenlignes.",
+    sizePreview: "Forhåndsvisning",
     start: "Start",
     textOf: "Tekst {n} af 3",
     getReady: "Gør dig klar",

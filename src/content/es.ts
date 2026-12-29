@@ -81,6 +81,7 @@ const es: Dictionary = {
       "Después responda sí o no a una pregunta sobre el texto.",
     ],
     sizeHint: "Elija un tamaño fácil de leer. Use siempre el mismo, para poder comparar los resultados.",
+    sizePreview: "Vista previa",
     start: "Empezar",
     textOf: "Texto {n} de 3",
     getReady: "Prepárese",

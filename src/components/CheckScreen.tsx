@@ -133,10 +133,15 @@ export function CheckScreen() {
             {t.practice.larger}
           </Button>
         </div>
-        <p className="still-text" style={{ fontSize }}>
-          {/* Not one of the test's own texts, which should be new to the reader. */}
-          {t.starter.text.slice(0, t.starter.text.indexOf(".") + 1)}
-        </p>
+        <div className="size-preview">
+          <Text as="p" size="4" color="gray" mb="2">
+            {t.check.sizePreview}
+          </Text>
+          <p className="still-text" style={{ fontSize }}>
+            {/* Not one of the test's own texts, which should be new to the reader. */}
+            {t.starter.text.slice(0, t.starter.text.indexOf(".") + 1)}
+          </p>
+        </div>
       </Flex>
     );
     // Chosen before the first test, then left alone unless it has to change.

@@ -81,6 +81,7 @@ const nb: Dictionary = {
       "Svar så ja eller nei på ett spørsmål om teksten.",
     ],
     sizeHint: "Velg en størrelse som er lett å lese. Bruk den samme hver gang, så resultatene kan sammenlignes.",
+    sizePreview: "Forhåndsvisning",
     start: "Start",
     textOf: "Tekst {n} av 3",
     getReady: "Gjør deg klar",

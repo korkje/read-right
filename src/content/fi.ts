@@ -81,6 +81,7 @@ const fi: Dictionary = {
       "Vastaa sitten kyllä tai ei yhteen kysymykseen tekstistä.",
     ],
     sizeHint: "Valitse koko, jota on helppo lukea. Käytä joka kerta samaa kokoa, jotta tuloksia voi verrata.",
+    sizePreview: "Esikatselu",
     start: "Aloita",
     textOf: "Teksti {n} / 3",
     getReady: "Valmistaudu",

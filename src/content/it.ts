@@ -81,6 +81,7 @@ const it: Dictionary = {
       "Poi rispondi sì o no a una domanda sul testo.",
     ],
     sizeHint: "Scegli una dimensione facile da leggere. Usa sempre la stessa, così i risultati si possono confrontare.",
+    sizePreview: "Anteprima",
     start: "Inizia",
     textOf: "Testo {n} di 3",
     getReady: "Preparati",
